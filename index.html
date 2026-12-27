@@ -247,10 +247,11 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 #feetWrap{
   position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12vh);z-index:19;width:min(44vh,72vw);
   pointer-events:none;
-  transform:translate(-50%,135%);
-  transition:transform 3s cubic-bezier(.22,.82,.26,1);
+  opacity:0;visibility:hidden;
+  transform:translate(-50%,140%);
+  transition:transform 3s cubic-bezier(.22,.82,.26,1),opacity 1.2s ease,visibility 1.2s ease;
 }
-#feetWrap.on{transform:translate(-50%,0%)}
+#feetWrap.on{opacity:1;visibility:visible;transform:translate(-50%,0%)}
 
 /* Poetic narration caption & bloom CTA bar */
 #caption{
@@ -402,12 +403,12 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 }
 #cd.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;visibility:visible}
 .cdBox{
-  background:linear-gradient(180deg,rgba(12,22,52,.9),rgba(24,38,82,.86));
-  border:1px solid rgba(243,201,105,.48);
+  background:linear-gradient(180deg,rgba(12,22,52,.94),rgba(24,38,82,.92));
+  border:1px solid rgba(243,201,105,.52);
   border-radius:22px;padding:20px 28px 18px;text-align:center;
   color:var(--gold2);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:0 18px 52px rgba(0,0,0,.52);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 18px 52px rgba(0,0,0,.58);
 }
 .cdTitle{font-size:13px;letter-spacing:.12em;color:var(--gold);margin-bottom:4px}
 .cdSubDate{font-size:13.5px;color:rgba(255,232,173,.86);margin-bottom:10px;font-variant-numeric:tabular-nums}
@@ -917,7 +918,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   <ellipse cx="1200" cy="760" rx="342" ry="64" fill="#992e28" stroke="#f3c969" stroke-width="3" stroke-dasharray="10 8"/>
 
   <!-- Cozy Sleeping Cat curled up on the rug! -->
-  <g id="inCat" class="tap" transform="translate(1355,668)">
+  <g id="inCat" class="tap" transform="translate(1395,650)">
     <ellipse cx="52" cy="54" rx="54" ry="15" fill="#3a100c" opacity=".42"/>
     <g id="catBody">
       <!-- Tail -->
