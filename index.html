@@ -1,0 +1,3268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1029">
+<meta name="description" content="The Cozy Transition 2026 → 2027 ค่ำคืนส่งท้ายปีเก่าต้อนรับปีใหม่แบบค่อยๆ เดินช้าๆ พร้อมนาฬิกานับถอยหลังตรงกับเวลาจริงของประเทศไทย (UTC+7)">
+<title>The Cozy Transition · 2026 → 2027 (คืนข้ามปีแสนอบอุ่น)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1535'/%3E%3Cpath d='M12 36L32 18L52 36Z' fill='%23a93028'/%3E%3Crect x='18' y='35' width='28' height='18' rx='2' fill='%236f4128'/%3E%3Crect x='28' y='40' width='8' height='13' fill='%23ffe394'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23f3c969'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. DESIGN TOKENS ===== */
+:root{
+  --cream:#fff4e3;
+  --cream-soft:#f6e6ce;
+  --ink:#462715;
+  --ink-soft:#754a2e;
+  --ember:#ff8a3d;
+  --berry:#a93028;
+  --pine:#27523c;
+  --navy:#0c1533;
+  --navy2:#1a2755;
+  --gold:#f3c969;
+  --gold2:#ffe8ad;
+  --font-main:'Mali','Thonburi','Noto Sans Thai','Sarabun',system-ui,-apple-system,sans-serif;
+  --font-title:'Itim','Mali','Thonburi','Noto Sans Thai',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  width:100%;height:100%;height:100dvh;overflow:hidden;
+  background:#0c0d1f;
+  font-family:var(--font-main);
+  color:var(--cream);
+  -webkit-user-select:none;user-select:none;
+  touch-action:manipulation;overscroll-behavior:none;
+}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
+
+/* ===== 2. WORLDS & SVG MOTION ===== */
+.world{
+  position:fixed;inset:0;z-index:1;
+  opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity 1.6s ease,visibility 1.6s ease;
+}
+.world.on{opacity:1;pointer-events:auto;visibility:visible}
+.world svg{width:100%;height:100%;display:block}
+#camExt{transform-box:view-box;transform-origin:800px 450px;will-change:transform}
+#camIn{transform-box:view-box;transform-origin:1200px 450px;will-change:transform}
+.tap{cursor:pointer;transition:filter .35s ease}
+.tap:hover{filter:brightness(1.08)}
+
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.35s ease-in-out infinite alternate}
+.flame.f2{animation-duration:1.75s;animation-delay:-.6s}
+.flame.f3{animation-duration:1.1s;animation-delay:-.35s}
+@keyframes flick{
+  0%{transform:scale(1,1) skewX(0)}
+  45%{transform:scale(.94,1.07) skewX(2.6deg)}
+  100%{transform:scale(1.04,.95) skewX(-2.4deg)}
+}
+.candle-flame{transform-box:fill-box;transform-origin:50% 100%;animation:candleFlick 1.5s ease-in-out infinite alternate}
+@keyframes candleFlick{from{transform:scale(.92,1) rotate(-2deg)}to{transform:scale(1.06,1.1) rotate(3deg)}}
+.glow{animation:glow 3.8s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.58}to{opacity:.98}}
+.fire-bounce{animation:fireBounce 4.4s ease-in-out infinite alternate}
+@keyframes fireBounce{from{opacity:.14}to{opacity:.28}}
+.bulb{animation:twinkle 3.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.38}to{opacity:1}}
+.aurora{animation:auroraDrift 16s ease-in-out infinite alternate}
+@keyframes auroraDrift{
+  0%{transform:translateX(-30px) scaleY(1);opacity:.26}
+  50%{transform:translateX(20px) scaleY(1.12);opacity:.44}
+  100%{transform:translateX(55px) scaleY(.96);opacity:.28}
+}
+.cloud{animation:cloudDrift 48s linear infinite alternate}
+@keyframes cloudDrift{from{transform:translateX(-45px)}to{transform:translateX(45px)}}
+.lantern-sway{transform-box:fill-box;transform-origin:50% 0%;animation:sway 4.8s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.curtain-l{transform-box:fill-box;transform-origin:50% 0%;animation:curtainSway 7.5s ease-in-out infinite alternate}
+.curtain-r{transform-box:fill-box;transform-origin:50% 0%;animation:curtainSway 8.6s ease-in-out infinite alternate-reverse}
+@keyframes curtainSway{from{transform:skewX(0deg)}to{transform:skewX(1.6deg)}}
+.steam{transform-box:fill-box;transform-origin:50% 100%;animation:steam 5s ease-in-out infinite;opacity:0}
+@keyframes steam{
+  0%{opacity:0;transform:translateY(8px) scaleX(.85)}
+  35%{opacity:.55}
+  100%{opacity:0;transform:translateY(-48px) scaleX(1.25)}
+}
+.smoke{transform-box:fill-box;transform-origin:50% 50%;animation:smoke 8.5s linear infinite;opacity:0}
+@keyframes smoke{
+  0%{opacity:0;transform:translate(0,0) scale(.65)}
+  25%{opacity:.4}
+  100%{opacity:0;transform:translate(58px,-175px) scale(2.15)}
+}
+.win-flake{animation:winSnow linear infinite}
+@keyframes winSnow{
+  0%{transform:translate(0,-10px);opacity:0}
+  15%{opacity:.85}
+  85%{opacity:.75}
+  100%{transform:translate(-18px,235px);opacity:0}
+}
+.hint{transform-box:fill-box;transform-origin:50% 50%;animation:hint 2.8s ease-out infinite;pointer-events:none}
+@keyframes hint{
+  0%{transform:scale(.76);opacity:.9}
+  100%{transform:scale(1.48);opacity:0}
+}
+.door{transform-box:fill-box;transform-origin:0% 50%;transition:transform 2.6s cubic-bezier(.42,0,.2,1)}
+.door.opened{transform:scaleX(.085)}
+.door .shade{opacity:0;transition:opacity 2.6s}
+.door.opened .shade{opacity:.52}
+.fadeEl{transition:opacity 2.8s ease}
+#fire{transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.25,1.25,.45,1)}
+#fire.flare{transform:scale(1.42,1.72)}
+#pendulum{transform-box:view-box;transform-origin:1535px 330px;animation:pend 2s ease-in-out infinite alternate}
+@keyframes pend{from{transform:rotate(-8.5deg)}to{transform:rotate(8.5deg)}}
+#catBody{transform-box:fill-box;transform-origin:50% 95%;animation:catBreathe 4.2s ease-in-out infinite alternate}
+@keyframes catBreathe{from{transform:scale(1,1)}to{transform:scale(1.03,1.06)}}
+#catTail{transform-box:fill-box;transform-origin:0% 50%;animation:tailWag 5.5s ease-in-out infinite alternate}
+@keyframes tailWag{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+#catEar{transform-box:fill-box;transform-origin:50% 100%;animation:earTwitch 9s ease-in-out infinite}
+@keyframes earTwitch{0%,91%,100%{transform:rotate(0)}94%{transform:rotate(-16deg)}96%{transform:rotate(6deg)}}
+.cat-purr{animation:catPurr .25s ease-in-out 5 alternate !important}
+@keyframes catPurr{from{transform:scale(1.03,1.05)}to{transform:scale(1.06,1.02)}}
+#snowmanBody{transform-box:fill-box;transform-origin:50% 95%;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+#snowmanBody.wobble{animation:snowWobble 1.1s ease-in-out}
+@keyframes snowWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+#mailFlag{transform-box:fill-box;transform-origin:15% 85%;transition:transform .8s cubic-bezier(.25,1.4,.4,1)}
+#mailFlag.up{transform:rotate(-78deg)}
+.record-spin{transform-box:fill-box;transform-origin:50% 50%;animation:spinSlow 8s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.record-paused{animation-play-state:paused}
+
+/* ===== 3. ATMOSPHERE OVERLAYS & HUD ===== */
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none}
+#hearthFlash{
+  position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 62%,rgba(255,165,70,.42),rgba(255,110,30,.12) 45%,transparent 75%);
+  transition:opacity 1.2s ease;
+}
+#hearthFlash.on{opacity:1}
+#vignette{
+  position:fixed;inset:0;z-index:7;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 48%,rgba(16,8,3,.58) 100%);
+  transition:background 2.2s ease;
+}
+#vignette.night{background:radial-gradient(ellipse at 50% 45%,transparent 48%,rgba(3,8,30,.62) 100%)}
+
+/* Top-left discreet clock & chapter dots */
+#hudTopLeft{
+  position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:55;
+  display:flex;flex-direction:column;gap:8px;align-items:flex-start;
+  pointer-events:none;opacity:0;transition:opacity 1s ease;
+}
+#hudTopLeft.on{opacity:1}
+#thClockPill{
+  pointer-events:auto;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(16,12,26,.52);
+  border:1px solid rgba(243,201,105,.32);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  color:var(--gold2);font-size:12.5px;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 6px 24px rgba(0,0,0,.28);
+  transition:background .3s,border-color .3s,transform .2s;
+}
+#thClockPill:hover{background:rgba(24,20,42,.72);border-color:rgba(243,201,105,.6)}
+#thClockPill:active{transform:scale(.97)}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;background:#6fe3a5;
+  box-shadow:0 0 8px rgba(111,227,165,.85);
+  animation:dotPulse 2.4s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+#chapterDots{
+  display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:rgba(16,12,26,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.cdot{
+  width:6px;height:6px;border-radius:50%;background:rgba(255,244,227,.28);
+  transition:all .7s ease;
+}
+.cdot.done{background:rgba(243,201,105,.65)}
+.cdot.now{width:18px;border-radius:999px;background:var(--gold);box-shadow:0 0 10px rgba(243,201,105,.65)}
+
+/* Top-right audio controls */
+#hudTopRight{
+  position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:60;
+  display:flex;gap:8px;align-items:center;
+}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,244,227,.28);
+  background:rgba(14,12,24,.45);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#fff4e3;font-size:17px;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:opacity .3s,background .3s,transform .18s;
+}
+.icon-btn:hover{background:rgba(28,22,42,.68)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn.off{opacity:.42}
+
+/* Gentle whisper toast (for cocoa sip, cat purr, mailbox, shooting star) */
+#whisper{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);
+  transform:translate(-50%,-10px);z-index:48;pointer-events:none;
+  max-width:min(88vw,520px);text-align:center;
+  padding:10px 20px;border-radius:999px;
+  background:rgba(24,14,9,.72);border:1px solid rgba(243,201,105,.38);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:var(--gold2);font-size:clamp(13.5px,2vh,16px);line-height:1.5;
+  opacity:0;transition:opacity .8s ease,transform .8s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+#whisper.on{opacity:1;transform:translate(-50%,0)}
+
+/* Slow breathing guide ring */
+#breathRing{
+  position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:25;
+  pointer-events:none;opacity:0;transition:opacity 1s ease;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+#breathRing.on{opacity:1}
+.b-circle{
+  width:150px;height:150px;border-radius:50%;
+  border:2px solid rgba(255,232,173,.6);
+  background:radial-gradient(circle,rgba(255,198,118,.22),rgba(255,138,61,.04) 70%);
+  box-shadow:0 0 40px rgba(255,180,95,.25),inset 0 0 30px rgba(255,232,173,.16);
+  transition:transform 4s cubic-bezier(.35,0,.35,1);
+}
+.b-circle.inhale{transform:scale(1.38)}
+.b-circle.hold{transform:scale(1.38)}
+.b-circle.exhale{transform:scale(.82)}
+#breathText{
+  font-size:17px;color:var(--gold2);letter-spacing:.04em;
+  text-shadow:0 2px 14px rgba(0,0,0,.7);
+}
+
+/* Hand & Feet */
+#hand{
+  position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:0;
+  overflow:visible;transform-origin:15% 25%;will-change:transform,opacity;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.4));
+}
+#feetWrap{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12vh);z-index:19;width:min(44vh,72vw);
+  pointer-events:none;
+  transform:translate(-50%,135%);
+  transition:transform 3s cubic-bezier(.22,.82,.26,1);
+}
+#feetWrap.on{transform:translate(-50%,0%)}
+
+/* Poetic narration caption & bloom CTA bar */
+#caption{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10.2vh);
+  transform:translate(-50%,10px);z-index:30;
+  width:max-content;max-width:min(90vw,700px);
+  text-align:center;
+  font-size:clamp(14.5px,2.2vh,19px);line-height:1.68;
+  padding:.58em 1.3em;border-radius:24px;
+  background:rgba(24,11,5,.7);border:1px solid rgba(255,228,185,.18);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 12px 32px rgba(0,0,0,.32);
+  opacity:0;transition:opacity 1s ease,transform 1s ease,background 1.5s ease,color 1.5s ease;
+  pointer-events:auto;cursor:pointer;
+}
+#caption.on{opacity:1;transform:translate(-50%,0)}
+#caption.night{background:rgba(7,15,42,.74);border-color:rgba(243,201,105,.24);color:var(--gold2)}
+#ctaBar{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2.8vh);
+  transform:translate(-50%,12px);z-index:31;
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  width:max-content;max-width:94vw;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .7s ease,transform .85s cubic-bezier(.22,.85,.3,1),visibility .7s ease;
+}
+#ctaBar.on{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+
+.btn{
+  border:none;border-radius:999px;padding:11px 22px;
+  font-size:15px;font-weight:600;letter-spacing:.01em;
+  color:#fff8ee;
+  background:linear-gradient(180deg,#cc5131,#9a2f20);
+  box-shadow:0 8px 24px rgba(154,47,32,.42);
+  transition:transform .2s ease,filter .2s ease,opacity .3s ease;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.gold{
+  color:#23180c;
+  background:linear-gradient(180deg,#ffebb5,#e7b24c);
+  box-shadow:0 8px 26px rgba(243,201,105,.38);
+}
+.btn.ghost{
+  background:rgba(255,244,227,.1);color:var(--cream);
+  border:1.3px solid rgba(255,244,227,.45);box-shadow:none;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.btn.soft{
+  background:rgba(24,14,9,.58);color:var(--gold2);
+  border:1px solid rgba(243,201,105,.38);box-shadow:none;
+  font-size:13.5px;padding:9px 16px;
+}
+
+/* Floating keepsake orb (for good memory / 2027 wish) */
+.floating-orb{
+  position:fixed;width:24px;height:24px;border-radius:50%;z-index:82;pointer-events:none;
+  background:radial-gradient(circle,#fff9dc 0%,#ffd77a 42%,rgba(255,175,65,0) 72%);
+  box-shadow:0 0 24px 10px rgba(255,212,115,.55);
+}
+
+/* ===== 4. LETTER PAPER MODAL ===== */
+#panel{
+  position:fixed;inset:0;z-index:38;
+  display:flex;align-items:center;justify-content:center;
+  padding:4vh 4vw;
+  background:rgba(14,7,3,.58);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+#panel.on{opacity:1;pointer-events:auto;visibility:visible}
+.paper{
+  position:relative;width:min(580px,92vw);max-height:86vh;overflow:auto;
+  color:var(--ink);border-radius:8px;
+  padding:clamp(22px,4vh,36px) clamp(20px,4vw,36px);
+  background-color:#fdf2dc;
+  background-image:
+    radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.5),transparent 55%),
+    repeating-linear-gradient(transparent 0 31px,rgba(125,82,42,.085) 31px 32px);
+  box-shadow:0 24px 70px rgba(0,0,0,.56),inset 0 0 65px rgba(155,95,38,.18);
+  border:1px solid rgba(175,130,82,.42);
+  transform:translateY(34px) rotate(-.7deg) scale(.97);
+  transition:transform 1s cubic-bezier(.2,.85,.25,1),opacity .6s ease;
+}
+#panel.on .paper{transform:translateY(0) rotate(-.5deg) scale(1)}
+.paper-kicker{
+  font-size:12.5px;letter-spacing:.12em;color:#9b653c;margin-bottom:6px;text-transform:uppercase;
+}
+.paper h2{font-family:var(--font-title);font-size:clamp(22px,3.3vh,29px);color:#8a2c24;margin-bottom:.42em;font-weight:400}
+.paper p{line-height:1.8;margin-bottom:.7em;font-size:clamp(14.5px,2.1vh,17px);color:#5c3720}
+.paper label{display:block;font-weight:600;margin:.9em 0 .4em;font-size:14.5px;color:#6c3b20}
+.paper input,.paper textarea{
+  width:100%;border:none;border-bottom:2px dashed #c89d71;
+  background:rgba(255,255,255,.72);border-radius:6px;
+  padding:.7em .85em;font-size:15.5px;line-height:1.6;color:var(--ink);
+  outline:none;resize:none;transition:border-color .3s,background .3s;
+}
+.paper input:focus,.paper textarea:focus{border-bottom-color:#9e3c28;background:rgba(255,255,255,.92)}
+.paper textarea{min-height:92px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{
+  border:1px solid #d7b185;background:#fff8eb;color:#734224;
+  border-radius:999px;padding:6px 13px;font-size:13px;
+  transition:background .25s,border-color .25s,transform .15s;
+}
+.chip:hover{background:#ffeed1;border-color:#b97f46}
+.chip.picked{background:#8a2c24;color:#fff6e8;border-color:#8a2c24}
+.chip:active{transform:scale(.96)}
+.paper-extra{margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.row-right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* Paper flight layer */
+#paperFlight{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:visible}
+.flight-paper{
+  position:fixed;left:0;top:0;width:82px;height:68px;opacity:0;transform-origin:50% 50%;
+  border:1px solid rgba(116,78,39,.45);border-radius:46% 52% 43% 56%;
+  background:
+    linear-gradient(28deg,transparent 43%,rgba(110,76,43,.26) 44%,transparent 47%),
+    linear-gradient(143deg,transparent 35%,rgba(255,255,255,.6) 36%,transparent 40%),
+    linear-gradient(78deg,transparent 58%,rgba(105,71,39,.2) 59%,transparent 63%),
+    radial-gradient(ellipse at 32% 25%,#fff9e9 0,#ead9b8 48%,#b89b70 100%);
+  box-shadow:inset -8px -9px 13px rgba(74,43,18,.24),inset 5px 4px 10px rgba(255,255,255,.55),0 10px 24px rgba(0,0,0,.32);
+  will-change:left,top,width,height,transform,opacity,filter;
+}
+.paper-ash{
+  position:fixed;width:5px;height:5px;border-radius:50%;
+  background:#ffd792;box-shadow:0 0 12px 4px rgba(255,148,54,.68);
+  pointer-events:none;will-change:transform,opacity;
+}
+.paper-release-caption{
+  position:fixed;left:50%;top:22%;transform:translate(-50%,10px);z-index:81;
+  color:#ffebc0;font-size:clamp(15px,2.35vh,20px);text-align:center;
+  max-width:88vw;padding:.45em 1.2em;border-radius:999px;
+  background:rgba(24,10,3,.52);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  text-shadow:0 2px 14px #160900;opacity:0;
+  transition:opacity .9s ease,transform .9s ease;
+}
+.paper-release-caption.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 5. REAL-TIME THAILAND COUNTDOWN ===== */
+#cd{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10vh);
+  transform:translate(-50%,-18px);z-index:34;
+  opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity .9s ease,transform .9s ease,visibility .9s ease;
+  width:min(92vw,680px);
+}
+#cd.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;visibility:visible}
+.cdBox{
+  background:linear-gradient(180deg,rgba(12,22,52,.9),rgba(24,38,82,.86));
+  border:1px solid rgba(243,201,105,.48);
+  border-radius:22px;padding:20px 28px 18px;text-align:center;
+  color:var(--gold2);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 18px 52px rgba(0,0,0,.52);
+}
+.cdTitle{font-size:13px;letter-spacing:.12em;color:var(--gold);margin-bottom:4px}
+.cdSubDate{font-size:13.5px;color:rgba(255,232,173,.86);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.cdTime{
+  font-size:clamp(26px,5.2vh,46px);font-weight:700;
+  font-variant-numeric:tabular-nums;color:var(--gold);
+  text-shadow:0 0 22px rgba(243,201,105,.4);
+  line-height:1.25;
+}
+.cdTime small{font-size:.38em;margin:0 .48em 0 .14em;color:var(--gold2);font-weight:500}
+.cdSync{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  font-size:12px;color:rgba(255,244,227,.76);
+  background:rgba(255,255,255,.07);padding:4px 12px;border-radius:999px;
+}
+.cdNote{font-size:13.5px;line-height:1.68;color:rgba(255,238,200,.9);margin:10px auto 4px;max-width:560px}
+#cdBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#cdBtns .btn{font-size:13.5px;padding:9px 16px}
+#bigNum{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  z-index:35;pointer-events:none;
+  font-size:clamp(115px,30vh,280px);font-weight:700;color:var(--gold);
+  text-shadow:0 0 44px rgba(243,201,105,.78),0 0 96px rgba(243,201,105,.38);
+  opacity:0;
+}
+#bigNum.pop{animation:pop 1.05s ease-out}
+@keyframes pop{
+  0%{opacity:0;transform:scale(1.45)}
+  18%{opacity:1;transform:scale(1)}
+  76%{opacity:1;transform:scale(.96)}
+  100%{opacity:0;transform:scale(.88)}
+}
+#hny{
+  position:fixed;left:0;right:0;top:5.5vh;z-index:32;text-align:center;
+  pointer-events:none;opacity:0;transform:translateY(14px) scale(.95);
+  transition:opacity 1.6s ease,transform 2s cubic-bezier(.2,.85,.28,1);
+}
+#hny.on{opacity:1;transform:translateY(0) scale(1)}
+#hny .t0{font-size:clamp(12px,1.8vh,15px);letter-spacing:.22em;color:rgba(255,232,173,.88);margin-bottom:2px}
+#hny .t1{font-family:var(--font-title);font-size:clamp(26px,4.8vh,46px);color:var(--gold2);text-shadow:0 0 24px rgba(243,201,105,.62)}
+#hny .t2{
+  font-size:clamp(54px,12.5vh,118px);font-weight:700;line-height:.98;
+  color:#ffe39a;text-shadow:0 0 32px rgba(243,201,105,.55),0 8px 28px rgba(0,0,0,.55);
+}
+#hny .t3{
+  display:inline-block;margin-top:8px;padding:4px 16px;border-radius:999px;
+  background:rgba(8,12,32,.48);
+  font-size:clamp(13px,2vh,16.5px);color:rgba(255,244,227,.95);
+  text-shadow:0 2px 10px rgba(0,0,0,.6);
+}
+
+/* ===== 6. RECAP BOOK & POSTCARD ===== */
+.ov{
+  position:fixed;inset:0;z-index:42;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3vh 3vw;opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity .9s ease,visibility .9s ease;
+  background:rgba(6,10,28,.64);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.ov.on{opacity:1;pointer-events:auto;visibility:visible}
+#bookWrap{position:relative;width:min(94vw,880px,138vh);perspective:2200px}
+.bPages{
+  background:linear-gradient(90deg,#f7ebd2 0%,#fcf4e3 48%,#e9d8b5 50%,#fbf2df 52%,#f4e6ca 100%);
+  color:#3b2416;border-radius:10px;
+  padding:clamp(16px,2.8vw,28px);
+  box-shadow:0 32px 84px rgba(0,0,0,.62),inset 0 0 0 9px #e3d1ae;
+  max-height:86vh;overflow-y:auto;
+}
+.bHeader{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;border-bottom:1px dashed rgba(110,72,38,.35);padding-bottom:10px;
+}
+.bHead{font-family:var(--font-title);font-size:clamp(20px,3vh,27px);color:#26503b}
+.bTabs{display:flex;gap:6px}
+.bTab{
+  border:1px solid #bda177;background:rgba(255,255,255,.55);color:#5c3a21;
+  border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;
+}
+.bTab.active{background:#26503b;color:#fff4dc;border-color:#26503b}
+.bSpread{display:none}
+.bSpread.on{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+@media(max-width:680px){.bSpread.on{grid-template-columns:1fr}}
+.recap-card{
+  background:rgba(255,252,244,.75);border:1px solid rgba(168,125,75,.28);
+  border-radius:8px;padding:14px 16px;
+}
+.recap-card h3{font-size:13.5px;color:#8a2c24;margin-bottom:6px;letter-spacing:.02em}
+.recap-card p{font-size:15px;line-height:1.72;color:#3d2415;white-space:pre-wrap;word-break:break-word}
+.recap-tag{
+  display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;
+  background:#efe0c1;color:#6c4120;font-size:12px;
+}
+.bMediaSpread{display:none;text-align:center}
+.bMediaSpread.on{display:block}
+.vidBox{position:relative;aspect-ratio:16/9;background:#111;border-radius:8px;overflow:hidden;margin:0 auto;max-width:640px}
+.vidBox video,.vidBox img{width:100%;height:100%;object-fit:contain;display:block;background:#111}
+#vidMissing{
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;
+  align-items:center;justify-content:center;text-align:center;color:#f3e6cf;
+  padding:20px;line-height:1.7;font-size:14.5px;
+}
+.bFooter{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.bCover{
+  position:absolute;inset:0;border-radius:10px;
+  background:linear-gradient(135deg,#2a5640,#183628);
+  box-shadow:inset 0 0 0 7px #1e4231,inset 0 0 0 10px #cca24d,0 32px 84px rgba(0,0,0,.62);
+  transform-origin:left center;
+  transition:transform 2s cubic-bezier(.55,.04,.28,1);
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--gold);cursor:pointer;padding:24px;text-align:center;
+}
+#bookWrap.open .bCover{transform:rotateY(-178deg);pointer-events:none}
+.bTitle{font-family:var(--font-title);font-size:clamp(42px,9vh,82px);line-height:1;letter-spacing:.04em}
+.bTitle span{display:block;font-family:var(--font-main);font-size:.42em;letter-spacing:.26em;margin-top:8px}
+.bSub{margin-top:16px;color:var(--gold2);font-size:15px}
+.bYearTh{margin-top:8px;font-size:13px;color:rgba(255,232,173,.72);letter-spacing:.12em}
+
+/* Postcard overlay */
+#pcOv{gap:12px;overflow-y:auto}
+#pcImg{
+  width:min(92vw,880px,120vh);border-radius:12px;
+  box-shadow:0 28px 80px rgba(0,0,0,.62);
+  transform:translateY(28px) rotate(-2deg) scale(.94);
+  transition:transform 1.3s cubic-bezier(.2,.85,.28,1);
+  -webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;
+}
+#pcOv.on #pcImg{transform:none}
+.pcThemes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.theme-pill{
+  border:1px solid rgba(255,244,227,.35);background:rgba(16,22,42,.55);
+  color:var(--cream);border-radius:999px;padding:6px 14px;font-size:13px;
+}
+.theme-pill.active{border-color:var(--gold);background:rgba(243,201,105,.22);color:var(--gold2)}
+.pcBtns{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+#pcOv small{opacity:.78;font-size:12.5px;text-align:center;max-width:90vw;line-height:1.6}
+
+/* ===== 7. SCREEN FADE & WELCOME THRESHOLD ===== */
+#fade{position:fixed;inset:0;z-index:46;pointer-events:none;opacity:0;background:#120a05;transition:opacity 1.5s ease}
+#start{
+  position:fixed;inset:0;z-index:52;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 56%,rgba(14,12,26,.48),rgba(8,8,20,.78));
+  transition:opacity .95s ease,visibility .95s ease;
+}
+#start.off{opacity:0;visibility:hidden;pointer-events:none}
+.start-card{max-width:560px}
+.stYear{font-size:clamp(12px,2vh,15px);color:var(--gold2);letter-spacing:.26em;opacity:.92}
+#start h1{
+  font-family:var(--font-title);font-weight:400;
+  font-size:clamp(38px,7.6vh,72px);margin:.18em 0 .12em;
+  color:#ffe2a8;text-shadow:0 0 36px rgba(255,168,78,.5),0 6px 24px rgba(0,0,0,.55);
+}
+.start-th-sub{font-size:14px;color:rgba(255,232,173,.84);letter-spacing:.14em;margin-bottom:14px}
+#start p{opacity:.94;margin-bottom:18px;font-size:clamp(15px,2.25vh,18.5px);line-height:1.75;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.start-clock{
+  display:inline-flex;flex-direction:column;gap:3px;
+  margin-bottom:22px;padding:10px 22px;border-radius:16px;
+  background:rgba(12,16,36,.62);border:1px solid rgba(243,201,105,.38);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-variant-numeric:tabular-nums;
+}
+.start-clock .sc-now{font-size:13px;color:var(--gold2)}
+.start-clock .sc-left{font-size:16px;font-weight:600;color:var(--gold)}
+#start small{
+  display:inline-block;margin-top:16px;padding:6px 14px;border-radius:12px;
+  background:rgba(10,12,24,.48);
+  opacity:.86;font-size:12.5px;line-height:1.68;text-shadow:0 1px 8px rgba(0,0,0,.65);
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.25s !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== WORLD A: EXTERIOR WINTER CABIN ===== -->
+<div class="world on" id="wExt">
+<svg id="svgExt" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gExSky" gradientUnits="userSpaceOnUse" x1="0" y1="-260" x2="0" y2="720">
+    <stop offset="0" stop-color="#090c21"/>
+    <stop offset=".5" stop-color="#1e1c44"/>
+    <stop offset=".85" stop-color="#45335e"/>
+    <stop offset="1" stop-color="#5d4264"/>
+  </linearGradient>
+  <linearGradient id="gAurora" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#4fd1c5" stop-opacity="0"/>
+    <stop offset=".35" stop-color="#6ee7b7" stop-opacity=".28"/>
+    <stop offset=".65" stop-color="#93c5fd" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#f9a8d4" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gSnow" gradientUnits="userSpaceOnUse" x1="0" y1="670" x2="0" y2="1040">
+    <stop offset="0" stop-color="#adb2d4"/>
+    <stop offset=".55" stop-color="#d7d8ec"/>
+    <stop offset="1" stop-color="#f2eff8"/>
+  </linearGradient>
+  <linearGradient id="gWin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffe29a"/>
+    <stop offset="1" stop-color="#ff9942"/>
+  </linearGradient>
+  <radialGradient id="gWarm"><stop offset="0" stop-color="#ffbe6a" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gMoon"><stop offset="0" stop-color="#fff4d8" stop-opacity=".5"/><stop offset=".45" stop-color="#ffe8b0" stop-opacity=".16"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+  <pattern id="pLogs" width="64" height="26" patternUnits="userSpaceOnUse">
+    <rect width="64" height="26" fill="#704229"/>
+    <rect y="21" width="64" height="5" fill="#4f2d1a"/>
+    <circle cx="12" cy="11" r="2" fill="#5a341e"/>
+    <circle cx="44" cy="9" r="1.6" fill="#5a341e"/>
+  </pattern>
+</defs>
+<g id="camExt">
+  <!-- Sky & aurora -->
+  <rect x="-900" y="-900" width="3400" height="2900" fill="url(#gExSky)"/>
+  <g class="aurora" style="pointer-events:none">
+    <path d="M-200 220 Q280 95 760 190 T1780 120 L1780 300 Q1200 230 760 310 T-200 320 Z" fill="url(#gAurora)"/>
+  </g>
+  <g id="exStars"></g>
+  <!-- Moon (clickable wish hint!) -->
+  <g id="exMoon" class="tap">
+    <circle cx="1310" cy="148" r="155" fill="url(#gMoon)"/>
+    <circle cx="1310" cy="148" r="40" fill="#fff2d2"/>
+    <circle cx="1298" cy="140" r="8" fill="#ebd9b0" opacity=".32"/>
+    <circle cx="1322" cy="160" r="5" fill="#ebd9b0" opacity=".28"/>
+  </g>
+  <!-- Soft clouds -->
+  <g class="cloud" opacity=".22" fill="#9ea4d0">
+    <ellipse cx="320" cy="210" rx="140" ry="22"/>
+    <ellipse cx="390" cy="204" rx="90" ry="18"/>
+    <ellipse cx="1160" cy="290" rx="160" ry="20"/>
+  </g>
+  <!-- Distant rolling hills & pine forest -->
+  <path d="M-900 660 Q-320 555 180 612 T920 594 T1620 610 T2500 658 V1000 H-900Z" fill="#2e2d54"/>
+  <path d="M-900 692 Q-80 622 460 662 T1380 644 T2500 688 V1000 H-900Z" fill="#3a3963" opacity=".68"/>
+  <g id="exPines"></g>
+
+  <!-- Snow ground & stone path -->
+  <path d="M-900 706 Q320 664 800 676 T2500 708 V2000 H-900Z" fill="url(#gSnow)"/>
+  <polygon points="705,802 895,802 2140,1520 -540,1520" fill="#9d9abc" opacity=".62"/>
+  <g id="exFootprints" fill="#8986aa" opacity=".65">
+    <ellipse cx="786" cy="828" rx="8" ry="4.5"/>
+    <ellipse cx="816" cy="848" rx="9" ry="5"/>
+    <ellipse cx="784" cy="874" rx="10" ry="5.5"/>
+    <ellipse cx="818" cy="898" rx="11" ry="6"/>
+  </g>
+
+  <!-- Warm glows on snow -->
+  <ellipse cx="800" cy="784" rx="370" ry="28" fill="#261f3d" opacity=".36"/>
+  <ellipse cx="635" cy="804" rx="145" ry="24" fill="#ffb764" opacity=".24" class="glow"/>
+  <ellipse cx="965" cy="804" rx="145" ry="24" fill="#ffb764" opacity=".24" class="glow"/>
+
+  <!-- Chimney & curling smoke -->
+  <rect x="960" y="246" width="62" height="145" fill="#6b3929"/>
+  <rect x="950" y="236" width="82" height="17" rx="6" fill="#eff1fa"/>
+  <g id="exSmoke"></g>
+
+  <!-- Cabin walls & roof -->
+  <rect x="520" y="430" width="560" height="345" fill="url(#pLogs)"/>
+  <polygon points="468,452 800,228 1132,452" fill="#462417"/>
+  <rect x="520" y="452" width="560" height="15" fill="#000" opacity=".24"/>
+  <polyline points="464,455 800,224 1136,455" fill="none" stroke="#f2f3fb" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="exLights"></g>
+
+  <!-- Left window with curtain silhouette -->
+  <circle cx="635" cy="580" r="128" fill="url(#gWarm)" class="glow"/>
+  <rect x="568" y="518" width="134" height="124" rx="6" fill="#3a1f10"/>
+  <rect x="578" y="528" width="114" height="104" fill="url(#gWin)"/>
+  <path d="M578 528 Q598 580 578 632 Z M692 528 Q672 580 692 632 Z" fill="#8f3622" opacity=".5"/>
+  <path d="M635 528V632M578 580H692" stroke="#3a1f10" stroke-width="6"/>
+  <rect x="560" y="638" width="150" height="12" rx="5" fill="#f1f2fb"/>
+
+  <!-- Right window -->
+  <circle cx="965" cy="580" r="128" fill="url(#gWarm)" class="glow"/>
+  <rect x="898" y="518" width="134" height="124" rx="6" fill="#3a1f10"/>
+  <rect x="908" y="528" width="114" height="104" fill="url(#gWin)"/>
+  <path d="M908 528 Q928 580 908 632 Z M1022 528 Q1002 580 1022 632 Z" fill="#8f3622" opacity=".5"/>
+  <path d="M965 528V632M908 580H1022" stroke="#3a1f10" stroke-width="6"/>
+  <rect x="890" y="638" width="150" height="12" rx="5" fill="#f1f2fb"/>
+
+  <!-- Door warm interior spill -->
+  <circle id="exLightIn" class="fadeEl" cx="800" cy="680" r="220" fill="url(#gWarm)" style="opacity:0"/>
+  <rect x="736" y="553" width="128" height="222" rx="4" fill="#3a1f10"/>
+  <rect x="748" y="565" width="104" height="210" fill="#ffd998"/>
+  <g id="exDoor" class="door">
+    <rect x="748" y="565" width="104" height="210" fill="#992e28"/>
+    <rect x="762" y="660" width="76" height="42" rx="4" fill="#83261e"/>
+    <rect x="762" y="712" width="76" height="52" rx="4" fill="#83261e"/>
+    <!-- Wreath -->
+    <circle cx="800" cy="612" r="28" fill="none" stroke="#2f6b3a" stroke-width="13"/>
+    <circle cx="786" cy="596" r="3.5" fill="#e74c3c"/>
+    <circle cx="818" cy="604" r="3.5" fill="#e74c3c"/>
+    <circle cx="792" cy="630" r="3.5" fill="#e74c3c"/>
+    <circle cx="813" cy="624" r="2.8" fill="#f3c969"/>
+    <path d="M800 638 l-14 10 l4 -14z M800 638 l14 10 l-4 -14z" fill="#c0392b"/>
+    <circle cx="836" cy="680" r="6.5" fill="#f3c969"/>
+    <rect class="shade" x="748" y="565" width="104" height="210" fill="#000"/>
+  </g>
+
+  <!-- Hanging lantern beside door -->
+  <g class="lantern-sway">
+    <line x1="888" y1="538" x2="888" y2="558" stroke="#3a1f10" stroke-width="3"/>
+    <rect x="877" y="558" width="22" height="32" rx="5" fill="#3a1f10"/>
+    <rect x="881" y="563" width="14" height="22" rx="3" fill="#ffd27a"/>
+    <circle cx="888" cy="574" r="46" fill="url(#gWarm)" class="glow"/>
+  </g>
+
+  <polygon id="exSpill" class="fadeEl" points="748,775 852,775 1040,920 560,920" fill="#ffcf8a" style="opacity:0"/>
+
+  <!-- Porch steps & wooden railing -->
+  <rect x="716" y="772" width="168" height="16" rx="3" fill="#5a3320"/>
+  <rect x="700" y="786" width="200" height="20" rx="3" fill="#4a2a17"/>
+  <path d="M704 788H896" stroke="#f1f2fb" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Snow-covered bushes -->
+  <ellipse cx="556" cy="770" rx="72" ry="38" fill="#1d3c2a"/><ellipse cx="556" cy="751" rx="59" ry="18" fill="#eef0fa"/>
+  <ellipse cx="1044" cy="770" rx="72" ry="38" fill="#1d3c2a"/><ellipse cx="1044" cy="751" rx="59" ry="18" fill="#eef0fa"/>
+
+  <!-- Cute Interactive Mailbox on Left Path -->
+  <g id="exMailbox" class="tap" transform="translate(382,664)">
+    <rect x="18" y="42" width="12" height="92" rx="3" fill="#4a2a17"/>
+    <path d="M0 44 V20 A22 22 0 0 1 44 20 V44 Z" fill="#9e3129" stroke="#5b1a15" stroke-width="2.5"/>
+    <path d="M2 16 Q22 -3 42 16 Z" fill="#f2f3fb"/>
+    <g id="mailFlag">
+      <line x1="34" y1="36" x2="34" y2="10" stroke="#f3c969" stroke-width="4" stroke-linecap="round"/>
+      <rect x="34" y="8" width="14" height="10" rx="2" fill="#f3c969"/>
+    </g>
+    <circle cx="22" cy="70" r="36" fill="none" stroke="rgba(255,232,173,.0)" />
+  </g>
+
+  <!-- 2026 Recap Book resting gently by the porch during celebration -->
+  <g id="exBookGroup" class="tap" style="display:none">
+    <ellipse cx="642" cy="798" rx="50" ry="12" fill="#140c24" opacity=".48"/>
+    <polygon points="598,786 674,775 690,796 614,807" fill="#1a3a2c" stroke="#f3c969" stroke-width="3"/>
+    <polygon points="606,781 670,772 683,789 619,798" fill="#2a5741"/>
+    <text x="644" y="788" fill="#ffe7a8" font-size="11" font-weight="700" text-anchor="middle">2026 RECAP</text>
+    <circle class="hint" cx="644" cy="788" r="52" fill="none" stroke="#ffe7a8" stroke-width="3"/>
+  </g>
+
+  <!-- Cute Interactive Snowman -->
+  <g id="exSnowman" class="tap">
+    <ellipse cx="1272" cy="792" rx="64" ry="13" fill="#261e3e" opacity=".32"/>
+    <g id="snowmanBody">
+      <circle cx="1272" cy="750" r="43" fill="#f4f3fb"/>
+      <circle cx="1272" cy="692" r="30" fill="#f6f5fc"/>
+      <circle cx="1272" cy="648" r="22" fill="#faf9ff"/>
+      <path d="M1251 666 Q1272 677 1293 666 L1295 676 Q1272 686 1249 676Z" fill="#b8322a"/>
+      <rect x="1283" y="672" width="11" height="27" rx="3" fill="#b8322a"/>
+      <circle cx="1265" cy="643" r="2.7" fill="#2a1a14"/>
+      <circle cx="1279" cy="643" r="2.7" fill="#2a1a14"/>
+      <circle cx="1261" cy="651" r="3" fill="#f2a6a6" opacity=".55"/>
+      <circle cx="1283" cy="651" r="3" fill="#f2a6a6" opacity=".55"/>
+      <path d="M1272 650 l17 4 l-17 3z" fill="#ff8a3d"/>
+      <path d="M1244 692 l-38 -22 M1300 692 l36 -26" stroke="#4a2a17" stroke-width="4" stroke-linecap="round"/>
+      <!-- Little knit hat -->
+      <path d="M1252 634 Q1272 612 1292 634 Z" fill="#27523c"/>
+      <rect x="1249" y="631" width="46" height="8" rx="4" fill="#fff4e3"/>
+      <circle cx="1272" cy="612" r="6" fill="#fff4e3"/>
+    </g>
+  </g>
+
+  <circle id="exDoorHint" class="hint" cx="800" cy="668" r="88" fill="none" stroke="#ffe7a8" stroke-width="4" style="display:none"/>
+  <rect id="exDoorHit" class="tap" x="720" y="540" width="160" height="250" fill="transparent"/>
+</g>
+</svg>
+</div>
+
+<!-- ===== WORLD B: COZY INTERIOR ===== -->
+<div class="world" id="wIn">
+<svg id="svgIn" viewBox="400 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64321a"/><stop offset="1" stop-color="#96522d"/></linearGradient>
+  <linearGradient id="gFloor" gradientUnits="userSpaceOnUse" x1="0" y1="640" x2="0" y2="1120"><stop offset="0" stop-color="#3e1f0e"/><stop offset="1" stop-color="#6d3a1e"/></linearGradient>
+  <linearGradient id="gWinSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131738"/><stop offset="1" stop-color="#392d57"/></linearGradient>
+  <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a22"/><stop offset="1" stop-color="#1b285e"/></linearGradient>
+  <radialGradient id="gFire"><stop offset="0" stop-color="#ffbb5e" stop-opacity=".68"/><stop offset=".45" stop-color="#ff8a3d" stop-opacity=".24"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gLamp"><stop offset="0" stop-color="#ffd594" stop-opacity=".76"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".55" stop-color="#ffab3d"/><stop offset="1" stop-color="#ffebb0"/></linearGradient>
+  <pattern id="pBrick" width="56" height="28" patternUnits="userSpaceOnUse"><rect width="56" height="28" fill="#864732"/><path d="M0 1H56M0 15H56M1 1V15M29 15V28" stroke="#562a1b" stroke-width="2"/></pattern>
+  <clipPath id="winClip"><rect x="600" y="210" width="200" height="220"/></clipPath>
+</defs>
+<g id="camIn">
+  <polygon points="-900,-900 3300,-900 3300,-420 1900,140 500,140 -900,-420" fill="#2a1509"/>
+  <g id="inBeams"></g>
+  <polygon points="-900,-420 500,140 500,640 -900,1080" fill="#542d17"/>
+  <polygon points="3300,-420 1900,140 1900,640 3300,1080" fill="#542d17"/>
+  <rect x="500" y="140" width="1400" height="500" fill="url(#gWall)"/>
+  <g id="inLogs"></g>
+  <polygon points="500,640 1900,640 3300,1080 3300,2000 -900,2000 -900,1080" fill="url(#gFloor)"/>
+  <g id="inBoards"></g>
+  <rect x="500" y="630" width="1400" height="12" fill="#291308"/>
+  <!-- Soft warm firelight wash bouncing off back wall -->
+  <ellipse cx="1200" cy="480" rx="580" ry="260" fill="#ff9640" class="fire-bounce" style="pointer-events:none"/>
+  <g id="inGarland"></g>
+
+  <!-- Window with live drifting snow inside clipPath -->
+  <rect x="586" y="196" width="228" height="248" rx="6" fill="#3a1f10"/>
+  <g clip-path="url(#winClip)">
+    <rect x="600" y="210" width="200" height="220" fill="url(#gWinSky)"/>
+    <g id="winNight" class="fadeEl" style="opacity:0">
+      <rect x="600" y="210" width="200" height="220" fill="url(#gNight)"/>
+      <g id="winStars"></g>
+    </g>
+    <circle cx="755" cy="248" r="18" fill="#fff2d2" opacity=".92"/>
+    <g id="winSnowGroup"></g>
+    <path d="M600 398 Q660 382 720 394 T800 388 V432 H600Z" fill="#d0d2ea"/>
+  </g>
+  <path d="M700 210V430M600 320H800" stroke="#3a1f10" stroke-width="8"/>
+  <rect x="576" y="440" width="248" height="16" rx="4" fill="#4a2618"/>
+  <rect x="560" y="182" width="280" height="8" rx="4" fill="#2a1409"/>
+  <path class="curtain-l" d="M566 186 Q602 300 580 472 L628 472 Q640 300 616 186Z" fill="#9c2f2a"/>
+  <path class="curtain-r" d="M834 186 Q798 300 820 472 L772 472 Q760 300 784 186Z" fill="#9c2f2a"/>
+
+  <!-- Small Framed Photo on Wall -->
+  <g transform="translate(888,284)">
+    <rect x="0" y="0" width="76" height="92" rx="4" fill="#462210"/>
+    <rect x="8" y="8" width="60" height="76" fill="#283155"/>
+    <circle cx="52" cy="26" r="7" fill="#ffe7a8"/>
+    <polygon points="8,76 28,48 48,76" fill="#3b5e4c"/>
+    <polygon points="32,76 52,52 68,76" fill="#2b4a3a"/>
+    <text x="38" y="80" fill="#fff4e3" font-size="9" text-anchor="middle" opacity=".8">2026</text>
+  </g>
+
+  <!-- Fireplace -->
+  <rect x="1060" y="140" width="280" height="160" fill="url(#pBrick)"/>
+  <rect x="1060" y="140" width="280" height="160" fill="#000" opacity=".18"/>
+  <circle cx="1200" cy="210" r="42" fill="none" stroke="#2f6b3a" stroke-width="16"/>
+  <circle cx="1180" cy="186" r="5" fill="#e74c3c"/>
+  <circle cx="1226" cy="196" r="5" fill="#e74c3c"/>
+  <circle cx="1188" cy="238" r="5" fill="#e74c3c"/>
+  <path d="M1200 250 l-18 13 l5 -18z M1200 250 l18 13 l-5 -18z" fill="#c0392b"/>
+  <rect x="1000" y="300" width="400" height="340" fill="url(#pBrick)"/>
+  <path d="M1080 640V480Q1080 420 1200 420Q1320 420 1320 480V640Z" fill="#160903"/>
+  <ellipse cx="1200" cy="585" rx="140" ry="96" fill="url(#gFire)" class="glow"/>
+  <rect x="975" y="286" width="450" height="22" rx="5" fill="#4a2210"/>
+
+  <!-- Beeswax candle on mantelpiece -->
+  <g transform="translate(1105,244)">
+    <rect x="0" y="14" width="18" height="28" rx="3" fill="#f7ebd2"/>
+    <ellipse cx="9" cy="14" rx="9" ry="3" fill="#e3cfa8"/>
+    <circle cx="9" cy="4" r="24" fill="url(#gLamp)" class="glow"/>
+    <path class="candle-flame" d="M9 12 C4 5 5 -2 9 -6 C13 -2 14 5 9 12Z" fill="#ffcf6b"/>
+  </g>
+  <!-- Little potted pine twig jar on mantelpiece -->
+  <g transform="translate(1265,246)">
+    <rect x="4" y="20" width="22" height="20" rx="5" fill="#a84334"/>
+    <path d="M15 20 Q4 8 8 0 M15 20 Q16 6 15 -2 M15 20 Q26 10 24 2" stroke="#2f6b3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Stockings -->
+  <g transform="translate(1038,308)"><path d="M0 0 H28 V42 Q44 46 42 62 Q40 72 20 70 H0 Z" fill="#b8322a"/><rect x="-3" y="0" width="34" height="12" rx="4" fill="#fff4e3"/></g>
+  <g transform="translate(1324,308)"><path d="M0 0 H28 V42 Q44 46 42 62 Q40 72 20 70 H0 Z" fill="#2f6b3a"/><rect x="-3" y="0" width="34" height="12" rx="4" fill="#fff4e3"/></g>
+
+  <!-- Hearth logs & flames -->
+  <rect x="1132" y="596" width="136" height="20" rx="8" fill="#4d2612"/>
+  <rect x="1148" y="582" width="104" height="18" rx="8" fill="#633218"/>
+  <circle id="hearthCenter" cx="1200" cy="560" r="2" fill="transparent"/>
+  <g id="fire">
+    <path class="flame" d="M1200 464 C1162 514 1150 560 1174 595 C1190 612 1210 612 1226 595 C1250 560 1238 514 1200 464Z" fill="url(#gFlame)"/>
+    <path class="flame f2" d="M1174 504 C1154 538 1149 568 1168 594 C1180 605 1198 600 1198 585 C1202 555 1189 528 1174 504Z" fill="#ffab3d" opacity=".88"/>
+    <path class="flame f3" d="M1226 500 C1208 532 1205 568 1218 594 C1232 602 1246 592 1244 574 C1245 546 1238 522 1226 500Z" fill="#ffe694" opacity=".9"/>
+  </g>
+
+  <!-- Grandfather Clock synced to REAL Thailand Time! -->
+  <g id="inClockGroup" class="tap">
+    <rect x="1480" y="206" width="110" height="426" rx="10" fill="#4a2210" stroke="#2d1307" stroke-width="4"/>
+    <rect x="1496" y="330" width="78" height="270" rx="4" fill="#34170a"/>
+    <g id="pendulum">
+      <line x1="1535" y1="330" x2="1535" y2="492" stroke="#d9a84e" stroke-width="3"/>
+      <circle cx="1535" cy="498" r="18" fill="#f3c969" stroke="#c09038" stroke-width="2"/>
+    </g>
+    <circle cx="1535" cy="268" r="46" fill="#fdf3df" stroke="#c9a24c" stroke-width="6"/>
+    <!-- 12 ticks -->
+    <g id="clockTicks"></g>
+    <line id="clkHour" x1="1535" y1="268" x2="1535" y2="244" stroke="#3a1f10" stroke-width="4.5" stroke-linecap="round"/>
+    <line id="clkMin" x1="1535" y1="268" x2="1535" y2="234" stroke="#5b331d" stroke-width="3" stroke-linecap="round"/>
+    <line id="clkSec" x1="1535" y1="268" x2="1535" y2="230" stroke="#a93028" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="1535" cy="268" r="4" fill="#3a1f10"/>
+    <circle id="inClockHint" class="hint" cx="1535" cy="268" r="68" fill="none" stroke="#ffe7a8" stroke-width="4" style="display:none"/>
+  </g>
+
+  <!-- Christmas Tree (tappable ornaments chime softly!) -->
+  <g id="inTree" class="tap" transform="translate(1735,216)">
+    <rect x="-22" y="370" width="44" height="54" fill="#4a2618"/>
+    <polygon points="0,0 -132,170 132,170" fill="#1f5432"/>
+    <polygon points="0,95 -158,280 158,280" fill="#1a472a"/>
+    <polygon points="0,195 -182,386 182,386" fill="#153a22"/>
+    <polygon id="treeStar" points="0,-24 7,-5 26,-5 11,7 17,26 0,15 -17,26 -11,7 -26,-5 -7,-5" fill="#ffde78" class="glow"/>
+    <circle cx="-46" cy="134" r="7.5" fill="#e74c3c" class="bulb"/>
+    <circle cx="54" cy="150" r="7.5" fill="#f3c969" class="bulb" style="animation-delay:-1s"/>
+    <circle cx="-78" cy="240" r="8" fill="#f3c969" class="bulb" style="animation-delay:-.6s"/>
+    <circle cx="30" cy="225" r="8" fill="#e74c3c" class="bulb" style="animation-delay:-1.7s"/>
+    <circle cx="86" cy="260" r="7.5" fill="#5dade2" class="bulb" style="animation-delay:-.3s"/>
+    <circle cx="-96" cy="340" r="8" fill="#e74c3c" class="bulb" style="animation-delay:-2s"/>
+    <circle cx="10" cy="330" r="8" fill="#f3c969" class="bulb" style="animation-delay:-1.2s"/>
+    <circle cx="96" cy="350" r="8" fill="#2ecc71" class="bulb" style="animation-delay:-.9s"/>
+    <!-- Little gift boxes under tree -->
+    <rect x="-112" y="392" width="46" height="32" rx="4" fill="#9c2f2a"/>
+    <rect x="-92" y="392" width="7" height="32" fill="#f3c969"/>
+    <rect x="44" y="396" width="52" height="28" rx="4" fill="#27523c"/>
+    <rect x="66" y="396" width="8" height="28" fill="#ffe7a8"/>
+  </g>
+
+  <!-- Warm Rug in front of fireplace -->
+  <ellipse cx="1200" cy="760" rx="385" ry="82" fill="#781f1b"/>
+  <ellipse cx="1200" cy="760" rx="342" ry="64" fill="#992e28" stroke="#f3c969" stroke-width="3" stroke-dasharray="10 8"/>
+
+  <!-- Cozy Sleeping Cat curled up on the rug! -->
+  <g id="inCat" class="tap" transform="translate(1355,668)">
+    <ellipse cx="52" cy="54" rx="54" ry="15" fill="#3a100c" opacity=".42"/>
+    <g id="catBody">
+      <!-- Tail -->
+      <path id="catTail" d="M88 46 Q116 40 112 24 Q108 16 96 22" fill="none" stroke="#d88f4c" stroke-width="11" stroke-linecap="round"/>
+      <!-- Curled back -->
+      <ellipse cx="48" cy="40" rx="46" ry="26" fill="#e29a58"/>
+      <path d="M26 24 Q40 18 54 24 M42 18 Q58 18 68 28" stroke="#b96d32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- Head -->
+      <circle cx="24" cy="36" r="20" fill="#eab070"/>
+      <polygon points="10,22 14,5 25,18" fill="#d88f4c"/>
+      <g id="catEar"><polygon points="27,18 39,6 40,24" fill="#d88f4c"/></g>
+      <!-- Peaceful closed eyes -->
+      <path d="M13 38 Q17 42 21 38 M26 38 Q30 42 34 38" stroke="#4a2815" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="23.5" cy="43" r="2.2" fill="#b45a50"/>
+    </g>
+  </g>
+
+  <!-- Coffee Table with Lamp, Interactive Cocoa, Music Box & Letter -->
+  <g id="inDeskGroup">
+    <ellipse cx="930" cy="812" rx="258" ry="34" fill="#1a0b04" opacity=".55"/>
+    <rect x="735" y="710" width="24" height="106" rx="4" fill="#3a1c0d"/>
+    <rect x="1100" y="710" width="24" height="106" rx="4" fill="#3a1c0d"/>
+    <polygon points="688,715 1172,715 1212,664 728,664" fill="#6b371b" stroke="#47220f" stroke-width="4"/>
+    <rect x="688" y="715" width="484" height="18" rx="3" fill="#47220f"/>
+
+    <!-- Warm Desk Lamp -->
+    <g id="inLamp" class="tap">
+      <circle cx="786" cy="614" r="118" fill="url(#gLamp)" class="glow"/>
+      <rect x="778" y="635" width="16" height="45" fill="#c9a24c"/>
+      <ellipse cx="786" cy="682" rx="26" ry="8" fill="#a88234"/>
+      <polygon points="746,640 826,640 808,592 764,592" fill="#ffe1a4" stroke="#d49b4b" stroke-width="3"/>
+    </g>
+
+    <!-- Hot Cocoa Mug (Interactive!) -->
+    <g id="inMug" class="tap" transform="translate(1048,648)">
+      <path class="steam" d="M18 -6 Q10 -24 22 -38" fill="none" stroke="#fff4e3" stroke-width="3" stroke-linecap="round"/>
+      <path class="steam" style="animation-delay:-2s" d="M32 -4 Q42 -22 28 -38" fill="none" stroke="#fff4e3" stroke-width="3" stroke-linecap="round"/>
+      <path d="M44 10 H56 A10 10 0 0 1 56 32 H44" fill="none" stroke="#cf482f" stroke-width="5"/>
+      <rect x="6" y="4" width="40" height="36" rx="6" fill="#cf482f"/>
+      <ellipse cx="26" cy="4" rx="20" ry="5" fill="#592a1a"/>
+      <circle cx="20" cy="4" r="3.6" fill="#fff6ea"/>
+      <circle cx="31" cy="5" r="3.2" fill="#fff6ea"/>
+      <circle id="inMugHint" class="hint" cx="26" cy="20" r="38" fill="none" stroke="#ffe7a8" stroke-width="3" style="display:none"/>
+    </g>
+
+    <!-- Tiny Vinyl Music Box corner on left of table -->
+    <g id="inMusicBox" class="tap" transform="translate(728,672)">
+      <rect x="0" y="10" width="48" height="22" rx="4" fill="#4a2618" stroke="#c9a24c" stroke-width="1.5"/>
+      <ellipse id="inVinyl" class="record-spin" cx="24" cy="11" rx="18" ry="6" fill="#18161a"/>
+      <ellipse cx="24" cy="11" rx="5.5" ry="2" fill="#e0a94c"/>
+    </g>
+
+    <!-- Wax-sealed Envelope -->
+    <g id="inEnv" class="tap" transform="translate(886,668)">
+      <polygon points="0,28 96,24 106,0 10,4" fill="#fdf3df" stroke="#c9a27a" stroke-width="2"/>
+      <polygon points="10,4 58,20 106,0" fill="#f3dfc1" stroke="#c9a27a" stroke-width="1.5"/>
+      <circle cx="56" cy="16" r="8.5" fill="#a93028"/>
+      <circle id="inEnvHint" class="hint" cx="54" cy="14" r="54" fill="none" stroke="#ffe7a8" stroke-width="4" style="display:none"/>
+    </g>
+  </g>
+</g>
+</svg>
+</div>
+
+<!-- ===== 3. FOREGROUND FX, HANDS, FEET, HUD ===== -->
+<canvas id="fx"></canvas>
+<div id="hearthFlash"></div>
+<div id="vignette"></div>
+
+<div id="hudTopLeft">
+  <button type="button" id="thClockPill" title="แตะเพื่อดูนาฬิกานับถอยหลังเวลาจริงประเทศไทย">
+    <span class="live-dot"></span>
+    <span id="thClockPillText">เวลาไทย · --:--:--</span>
+  </button>
+  <div id="chapterDots" aria-label="ความคืบหน้าของค่ำคืน">
+    <span class="cdot" data-step="1"></span>
+    <span class="cdot" data-step="2"></span>
+    <span class="cdot" data-step="3"></span>
+    <span class="cdot" data-step="4"></span>
+    <span class="cdot" data-step="5"></span>
+    <span class="cdot" data-step="6"></span>
+    <span class="cdot" data-step="7"></span>
+    <span class="cdot" data-step="8"></span>
+  </div>
+</div>
+
+<div id="hudTopRight">
+  <button type="button" class="icon-btn" id="musicBtn" title="เปิด/ปิดเพลงกล่องดนตรี" aria-label="เปิด/ปิดเพลงกล่องดนตรี">🎵</button>
+  <button type="button" class="icon-btn" id="mute" title="เปิด/ปิดเสียงทั้งหมด" aria-label="เปิด/ปิดเสียง">🔊</button>
+</div>
+
+<div id="whisper" aria-live="polite"></div>
+
+<div id="breathRing" aria-hidden="true">
+  <div class="b-circle" id="breathCircle"></div>
+  <div id="breathText">หายใจเข้าช้าๆ...</div>
+</div>
+
+<!-- First-person Hand -->
+<svg id="hand" width="210" height="210" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+  <path d="M60 210 L42 95 Q38 68 55 64 Q70 62 74 85 L78 60 Q82 40 98 42 Q112 45 110 68 L114 55 Q120 40 134 45 Q146 50 140 74 L146 68 Q158 60 166 72 Q172 84 156 112 L138 210 Z" fill="#f2c29b" stroke="#b57c52" stroke-width="3"/>
+  <rect x="46" y="168" width="102" height="52" rx="10" fill="#a93028"/>
+  <rect x="42" y="160" width="110" height="16" rx="6" fill="#fff4e3"/>
+</svg>
+
+<!-- Cozy knitted socks & blanket edge -->
+<div id="feetWrap">
+  <svg viewBox="0 0 540 320" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 320 Q120 250 270 264 T540 288 V320 Z" fill="#6b3e26" opacity=".88"/>
+    <g transform="translate(158,34) rotate(-14)">
+      <path d="M22 280 L22 92 Q22 22 76 22 Q126 22 126 86 L126 280 Z" fill="#a93028" stroke="#641712" stroke-width="4"/>
+      <path d="M22 96 H126 M22 136 H126 M22 176 H126" stroke="#fff4e3" stroke-width="14"/>
+      <path d="M22 116 H126 M22 156 H126" stroke="#27523c" stroke-width="10"/>
+      <ellipse cx="74" cy="38" rx="46" ry="22" fill="#fff4e3"/>
+    </g>
+    <g transform="translate(262,48) rotate(12)">
+      <path d="M22 280 L22 92 Q22 22 76 22 Q126 22 126 86 L126 280 Z" fill="#a93028" stroke="#641712" stroke-width="4"/>
+      <path d="M22 96 H126 M22 136 H126 M22 176 H126" stroke="#fff4e3" stroke-width="14"/>
+      <path d="M22 116 H126 M22 156 H126" stroke="#27523c" stroke-width="10"/>
+      <ellipse cx="74" cy="38" rx="46" ry="22" fill="#fff4e3"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Story Caption & Bloom Buttons -->
+<div id="caption" title="แตะเพื่ออ่านประโยคถัดไป"></div>
+<div id="ctaBar"></div>
+
+<!-- Paper Panel (Memories / Release / Wishes / Postcard Name) -->
+<div id="panel">
+  <div class="paper" id="paperBox">
+    <div class="paper-kicker" id="pKicker">จดหมายคืนข้ามปี</div>
+    <h2 id="pTitle">ถึงตัวคุณที่เดินทางผ่านปี 2026...</h2>
+    <p id="pDesc"></p>
+    <div class="paper-extra" id="pExtra"></div>
+    <label id="pLabel" for="pInput"></label>
+    <textarea id="pInput" placeholder=""></textarea>
+    <div class="chips" id="pChips"></div>
+    <div class="row">
+      <button type="button" class="btn soft" id="pBack" style="display:none;color:#6c3b20;border-color:#c89d71;background:transparent">← ปิดไว้ก่อน</button>
+      <div class="row-right">
+        <button type="button" class="btn soft" id="pBreathe" style="display:none;color:#6c3b20;border-color:#c89d71;background:rgba(255,255,255,.45)">🌬️ หายใจลึกๆ สักครู่</button>
+        <button type="button" class="btn" id="pSubmit">บันทึกไว้ในใจ →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="paperFlight" aria-hidden="true"></div>
+<div id="paperReleaseCaption" class="paper-release-caption" aria-live="polite"></div>
+
+<!-- Real-Time Thailand Countdown Overlay -->
+<div id="cd">
+  <div class="cdBox">
+    <div class="cdTitle">COUNTDOWN TO 2027 · เวลาจริงประเทศไทย (UTC+7)</div>
+    <div class="cdSubDate" id="cdNowThai">กำลังอ่านเวลาประเทศไทย...</div>
+    <div class="cdTime" id="cdClock">--<small>วัน</small>--<small>ชม.</small>--<small>นาที</small>--<small>วิ</small></div>
+    <div class="cdSync" id="cdSync">🕒 เขตเวลา Asia/Bangkok (UTC+7)</div>
+    <div class="cdNote" id="cdNote">เข็มนาฬิกากำลังเดินเข้าสู่วินาทีแรกของปี พ.ศ. ๒๕๗๐ (2027)</div>
+    <div id="cdBtns">
+      <button type="button" class="btn soft" id="btnCloseCd">นั่งรอเงียบๆ ต่อหน้าเตาผิง</button>
+      <button type="button" class="btn gold" id="btnPreview10">✦ จำลอง 10 วิสุดท้ายเพื่อเปิดประตูดูพลุ</button>
+      <button type="button" class="btn ghost" id="btnGoFireworks" style="display:none">🎆 เปิดประตูดูพลุปีใหม่ 2027 →</button>
+    </div>
+  </div>
+</div>
+<div id="bigNum">10</div>
+
+<!-- Happy New Year 2027 Banner -->
+<div id="hny">
+  <div class="t0">พ.ศ. ๒๕๗๐ · THAILAND</div>
+  <div class="t1">Happy New Year</div>
+  <div class="t2">2027</div>
+  <div class="t3">ขอให้ปีนี้ใจดีกับคุณ เหมือนค่ำคืนแสนอบอุ่นนี้นะ</div>
+</div>
+
+<!-- 2026 Recap Book (2-Tab Illustrated Spread + Video/Photo) -->
+<div class="ov" id="bookOv">
+  <div id="bookWrap">
+    <div class="bPages">
+      <div class="bHeader">
+        <div class="bHead">📖 2026 Recap · บันทึกความทรงจำของฉัน</div>
+        <div class="bTabs">
+          <button type="button" class="bTab active" id="tabJournal">📝 เรื่องราวในปีนี้</button>
+          <button type="button" class="bTab" id="tabMedia">🎬 ภาพ / วิดีโอ</button>
+        </div>
+      </div>
+
+      <!-- Journal spread populated automatically from user's reflections -->
+      <div class="bSpread on" id="spreadJournal">
+        <div class="recap-card">
+          <h3>🌟 ความทรงจำที่ทำให้ยิ้มได้ในปี 2026</h3>
+          <p id="recapGood"></p>
+          <span class="recap-tag" id="recapMoodTag">ความรู้สึกของปีนี้: อบอุ่นและค่อยๆ เติบโต</span>
+        </div>
+        <div class="recap-card">
+          <h3>🌱 คำอธิษฐานถึงปี 2027</h3>
+          <p id="recapWish"></p>
+          <span class="recap-tag" id="recapWordTag">คำนำทางปีใหม่: ใจดีกับตัวเอง</span>
+        </div>
+        <div class="recap-card" style="grid-column:1/-1;background:rgba(244,230,203,.7)">
+          <h3>🔥 สิ่งที่ได้วางลงหน้าเตาผิงคืนนี้</h3>
+          <p id="recapBurnNote">เรื่องราวที่หนักใจบางอย่างได้ถูกขยำและปล่อยให้สลายกลายเป็นแสงอุ่นๆ ในปี 2026 แล้ว — คืนนี้คุณเดินเข้าสู่ปี 2027 ได้อย่างเบาสบายขึ้นแล้วนะ</p>
+        </div>
+      </div>
+
+      <!-- Optional Photo / Video spread -->
+      <div class="bMediaSpread" id="spreadMedia">
+        <div class="vidBox">
+          <video id="recapVid" controls playsinline style="display:none"></video>
+          <img id="recapImg" alt="2026 Recap" style="display:none"/>
+          <div id="vidMissing">
+            <div>เพิ่มวิดีโอหรือภาพความทรงจำ 2026 Recap ของคุณได้ตรงนี้เลย<br><small>(ไฟล์อยู่เฉพาะในเครื่องของคุณ ไม่อัปโหลดไปที่ไหน)</small></div>
+            <label class="btn gold" style="display:inline-block;cursor:pointer">
+              + เลือกวิดีโอ / รูปภาพจากเครื่อง
+              <input type="file" id="recapFileInput" accept="video/*,image/*" style="display:none">
+            </label>
+          </div>
+        </div>
+        <div id="changeMediaWrap" style="margin-top:10px;display:none">
+          <label class="btn soft" style="color:#3a2418;border-color:#9e7d54;cursor:pointer;display:inline-block">
+            เปลี่ยนไฟล์ภาพ / วิดีโอ
+            <input type="file" id="recapFileInput2" accept="video/*,image/*" style="display:none">
+          </label>
+        </div>
+      </div>
+
+      <div class="bFooter">
+        <button type="button" class="btn ghost" style="color:#4a2a17;border-color:#9c7a52" id="btnCloseBook">ปิดสมุดวางไว้ข้างประตู</button>
+        <button type="button" class="btn" id="btnToPostcard">รับ Postcard อวยพรปีใหม่ 2027 💌</button>
+      </div>
+    </div>
+    <div class="bCover" id="bCover">
+      <div class="bTitle">2026<span>RECAP</span></div>
+      <div class="bYearTh">๒๕๖๙ → ๒๕๗๐</div>
+      <div class="bSub">ค่อยๆ แตะที่ปก เพื่อเปิดสมุดความทรงจำ ✨</div>
+    </div>
+  </div>
+</div>
+
+<!-- Heirloom Postcard Overlay -->
+<div class="ov" id="pcOv">
+  <img id="pcImg" alt="Happy New Year 2027 Postcard"/>
+  <div class="pcThemes">
+    <button type="button" class="theme-pill active" data-theme="cream">📜 ครีมอบอุ่น</button>
+    <button type="button" class="theme-pill" data-theme="navy">🌙 ราตรีแสงจันทร์</button>
+    <button type="button" class="theme-pill" data-theme="pine">🌲 ป่าสนหิมะ</button>
+    <button type="button" class="theme-pill" id="btnToggleBurnOnCard">👁️ แสดงเรื่องที่เผาบนการ์ด</button>
+  </div>
+  <div class="pcBtns">
+    <button type="button" class="btn gold" id="btnDownloadPc">💾 บันทึกรูปโปสการ์ด (PNG)</button>
+    <button type="button" class="btn soft" id="btnEditName">✍️ เปลี่ยนชื่อบนการ์ด</button>
+    <button type="button" class="btn soft" id="btnCopyWish">📋 คัดลอกคำอวยพร</button>
+    <button type="button" class="btn ghost" id="btnBackToSky">🎆 กลับไปดูพลุบนท้องฟ้า</button>
+    <button type="button" class="btn ghost" id="btnReplay">🔄 เริ่มเดินทางใหม่ช้าๆ</button>
+  </div>
+  <small>บน iPad / มือถือ สามารถกดปุ่มบันทึก หรือแตะค้างที่รูปโปสการ์ดเพื่อ "เพิ่มไปยังแอปรูปภาพ" ได้เลย</small>
+</div>
+
+<!-- Fade & Start Overlay (Cabin already glowing live behind!) -->
+<div id="fade"></div>
+<div id="start">
+  <div class="start-card">
+    <div class="stYear">THE COZY TRANSITION</div>
+    <h1>2026 → 2027</h1>
+    <div class="start-th-sub">ค่ำคืนข้ามปี ๒๕๖๙ → ๒๕๗๐</div>
+    <p>ค่อยๆ หายใจลึกๆ วางความเร่งรีบลงก่อนนะ...<br>คืนนี้บ้านไม้เล็กๆ กลางหิมะเปิดไฟรอคุณอยู่แล้ว</p>
+    <div class="start-clock">
+      <div class="sc-now" id="startNowThai">เวลาประเทศไทย · กำลังเทียบเวลา...</div>
+      <div class="sc-left" id="startCountdown">-- วัน · --:--:-- สู่ปี 2027</div>
+    </div><br>
+    <button type="button" class="btn gold" id="btnStart">✦ ค่อยๆ ก้าวเข้าสู่ค่ำคืนนี้</button>
+    <small>แนะนำให้เปิดเสียง (และเพลงกล่องดนตรีเบาๆ)<br>เพื่อฟังเสียงลมหนาว เสียงฟืนแตก และพลุปีใหม่ในเวลาจริงของประเทศไทย</small>
+  </div>
+</div>
+
+<script src="./config.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ===== 0. CONFIG BRIDGE (from config.js with safe standalone defaults) ===== */
+  const CFG = window.COZY_CONFIG || {};
+  const CFG_NARR = CFG.narration || {};
+  const CFG_WHISP = CFG.whispers || {};
+  const CFG_CHOICE = CFG.choices || {};
+
+  // Hydrate editable start-screen text if provided in config.js
+  if(CFG.yearLabel){
+    const h1 = document.querySelector('#start h1');
+    if(h1) h1.textContent = CFG.yearLabel;
+  }
+  if(CFG.yearThaiLabel){
+    const th = document.querySelector('.start-th-sub');
+    if(th) th.textContent = CFG.yearThaiLabel;
+  }
+  if(CFG.startSubtitle){
+    const p = document.querySelector('#start p');
+    if(p){
+      p.textContent = '';
+      String(CFG.startSubtitle).split('\n').forEach((line, idx)=>{
+        if(idx > 0) p.appendChild(document.createElement('br'));
+        p.appendChild(document.createTextNode(line));
+      });
+    }
+  }
+  if(CFG.startButton){
+    const bs = document.getElementById('btnStart');
+    if(bs) bs.textContent = CFG.startButton;
+  }
+
+  /* ===== 0B. TIMEZONE ENGINE — REAL THAILAND TIME (Asia/Bangkok, UTC+7) ===== */
+  const TARGET_UTC_MS = Date.parse(CFG.targetDateISO || '2027-01-01T00:00:00+07:00');
+  let clockOffsetMs = 0; // serverUtcMs - Date.now()
+  let syncSource = 'local'; // 'server' | 'local'
+  let simCountdownActive = false;
+
+  const thDateFmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Bangkok',
+    year: 'numeric', month: 'numeric', day: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hourCycle: 'h23'
+  });
+  const TH_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const TH_MONTHS_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+
+  function nowUtcMs(){
+    return Date.now() + clockOffsetMs;
+  }
+
+  function getBangkokParts(ms){
+    const parts = thDateFmt.formatToParts(new Date(ms));
+    const map = {};
+    parts.forEach(p=>{ map[p.type] = p.value; });
+    const yearAD = parseInt(map.year, 10);
+    return {
+      yearAD,
+      yearBE: yearAD + 543,
+      month: parseInt(map.month, 10),
+      day: parseInt(map.day, 10),
+      hour: parseInt(map.hour, 10) % 24,
+      minute: parseInt(map.minute, 10),
+      second: parseInt(map.second, 10)
+    };
+  }
+
+  function pad2(n){ return String(Math.floor(n)).padStart(2, '0'); }
+
+  function formatBreakdown(diffMs){
+    const abs = Math.max(0, Math.floor(Math.abs(diffMs) / 1000));
+    const days = Math.floor(abs / 86400);
+    const hours = Math.floor((abs % 86400) / 3600);
+    const mins = Math.floor((abs % 3600) / 60);
+    const secs = abs % 60;
+    return { days, hours, mins, secs, totalSec: abs };
+  }
+
+  // Optional non-blocking online time calibration (fails silently if offline/sandboxed)
+  async function syncThailandServerClock(){
+    const tryFetch = async (url, parseFn) => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(()=>ctrl.abort(), 3200);
+      try{
+        const t0 = Date.now();
+        const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+        const t1 = Date.now();
+        clearTimeout(timer);
+        if(!res.ok) return null;
+        const serverMs = await parseFn(res);
+        if(!serverMs || Number.isNaN(serverMs)) return null;
+        return serverMs - Math.round((t0 + t1) / 2);
+      }catch(_){
+        clearTimeout(timer);
+        return null;
+      }
+    };
+
+    // 1. Public timezone API (CORS enabled)
+    let off = await tryFetch('https://timeapi.io/api/time/current/zone?timeZone=Asia/Bangkok', async r => {
+      const j = await r.json();
+      if(j && j.dateTime) return Date.parse(j.dateTime + '+07:00');
+      return null;
+    });
+    // 2. Fallback: HTTP Date header from own origin if served over http/https
+    if(off === null && (location.protocol === 'http:' || location.protocol === 'https:')){
+      off = await tryFetch(location.href.split('#')[0], async r => {
+        const d = r.headers.get('Date');
+        return d ? Date.parse(d) : null;
+      });
+    }
+    if(off !== null && Math.abs(off) < 1000 * 60 * 60 * 48){
+      clockOffsetMs = off;
+      syncSource = 'server';
+      updateClockSyncBadge();
+    }
+  }
+
+  function updateClockSyncBadge(){
+    const el = document.getElementById('cdSync');
+    if(!el) return;
+    if(syncSource === 'server'){
+      el.textContent = '✓ ซิงก์เวลาจริงออนไลน์แล้ว · เขตเวลาประเทศไทย (ICT, UTC+7)';
+    } else {
+      el.textContent = '🕒 อิงเขตเวลาประเทศไทย (Asia/Bangkok, UTC+7)';
+    }
+  }
+
+  /* ===== 1. PROCEDURAL SVG DECORATION ===== */
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent){
+    const n = document.createElementNS(NS, tag);
+    for(const k in attrs) n.setAttribute(k, attrs[k]);
+    if(parent) parent.appendChild(n);
+    return n;
+  }
+
+  const exStars = document.getElementById('exStars');
+  for(let i=0;i<82;i++){
+    el('circle',{
+      cx: Math.round(Math.random()*1680 - 40),
+      cy: Math.round(Math.random()*540),
+      r: (Math.random()*1.8+0.55).toFixed(1),
+      fill: Math.random() > .8 ? '#ffe3a3' : '#fff8e8',
+      class: 'bulb',
+      style: `animation-duration:${(2.4+Math.random()*3.2).toFixed(2)}s;animation-delay:${(-Math.random()*4).toFixed(2)}s`
+    }, exStars);
+  }
+
+  const exPines = document.getElementById('exPines');
+  [60,155,255,365,455,1145,1255,1370,1485,1570].forEach((x,idx)=>{
+    const s = 0.72 + (idx%3)*0.19;
+    const g = el('g',{transform:`translate(${x},686) scale(${s})`}, exPines);
+    el('polygon',{points:'0,-225 -78,0 78,0',fill:'#19282b'},g);
+    el('polygon',{points:'0,-165 -66,-34 66,-34',fill:'#223537'},g);
+    el('polygon',{points:'0,-225 -30,-145 30,-145',fill:'#dadff2',opacity:'.76'},g);
+  });
+
+  const exSmoke = document.getElementById('exSmoke');
+  for(let i=0;i<6;i++){
+    el('circle',{
+      cx: 990 + i*6,
+      cy: 224 - i*12,
+      r: 15 + i*5,
+      fill: '#dbddf0',
+      class: 'smoke',
+      style: `animation-delay:${(-i*1.4).toFixed(1)}s`
+    }, exSmoke);
+  }
+
+  const exLights = document.getElementById('exLights');
+  const bulbColors = ['#ffcf6e','#ff6e5a','#ffd87d','#7ee6b2','#83cfff'];
+  for(let i=0;i<=18;i++){
+    const t = i/18;
+    const x = 478 + t*644;
+    const y = (t<=0.5) ? (452 - (t*2)*218) : (234 + ((t-0.5)*2)*218);
+    el('circle',{
+      cx: x.toFixed(1),
+      cy: (y+8).toFixed(1),
+      r: 5.2,
+      fill: bulbColors[i%bulbColors.length],
+      class: 'bulb',
+      style: `animation-duration:${(2.5+Math.random()*2).toFixed(2)}s;animation-delay:${(-i*0.32).toFixed(2)}s`
+    }, exLights);
+  }
+
+  const inBeams = document.getElementById('inBeams');
+  for(let y=-340; y<=100; y+=88){
+    el('rect',{x:300,y,width:1800,height:18,fill:'#1c0d05',opacity:'.62'},inBeams);
+  }
+  const inLogs = document.getElementById('inLogs');
+  for(let y=180; y<630; y+=38){
+    el('line',{x1:500,y1:y,x2:1900,y2:y,stroke:'#4e2512','stroke-width':3,opacity:'.55'},inLogs);
+  }
+  const inBoards = document.getElementById('inBoards');
+  for(let x=560; x<=1840; x+=128){
+    const dx = (x-1200)*1.7;
+    el('line',{x1:x,y1:640,x2:1200+dx,y2:1080,stroke:'#2b1408','stroke-width':3,opacity:'.52'},inBoards);
+  }
+
+  const inGarland = document.getElementById('inGarland');
+  for(let i=0;i<18;i++){
+    const x = 540 + i*76;
+    const y = 152 + Math.sin(i*0.9)*14;
+    el('circle',{
+      cx:x, cy:y.toFixed(1), r:5.2,
+      fill: bulbColors[i%bulbColors.length],
+      class:'bulb',
+      style:`animation-delay:${(-i*0.28).toFixed(2)}s`
+    }, inGarland);
+  }
+
+  const winStars = document.getElementById('winStars');
+  for(let i=0;i<22;i++){
+    el('circle',{
+      cx: 608 + Math.random()*184,
+      cy: 218 + Math.random()*160,
+      r: (Math.random()*1.5+0.7).toFixed(1),
+      fill: '#fff7e0',
+      opacity: (0.45 + Math.random()*0.55).toFixed(2)
+    }, winStars);
+  }
+
+  // Snowflakes falling peacefully outside the cabin window!
+  const winSnowGroup = document.getElementById('winSnowGroup');
+  for(let i=0;i<18;i++){
+    el('circle',{
+      cx: (608 + Math.random()*188).toFixed(1),
+      cy: 210,
+      r: (1.2 + Math.random()*1.9).toFixed(1),
+      fill: '#f6f5ff',
+      class: 'win-flake',
+      style: `animation-duration:${(5.5 + Math.random()*5.5).toFixed(1)}s;animation-delay:${(-Math.random()*10).toFixed(1)}s`
+    }, winSnowGroup);
+  }
+
+  // 12 Grandfather clock ticks
+  const clockTicks = document.getElementById('clockTicks');
+  for(let i=0;i<12;i++){
+    const a = (i * 30) * Math.PI / 180;
+    const r = 37;
+    el('circle',{
+      cx: (1535 + Math.sin(a)*r).toFixed(1),
+      cy: (268 - Math.cos(a)*r).toFixed(1),
+      r: i%3===0 ? 2.6 : 1.5,
+      fill: '#4a2a17'
+    }, clockTicks);
+  }
+
+  /* ===== 2. COZY PROCEDURAL WEB AUDIO SOUNDSCAPE ===== */
+  let actx = null;
+  let muted = false;
+  let musicOn = true;
+  let windGain = null, fireGain = null;
+  let musicTimer = null;
+  let crackleTimer = null;
+  let currentAmbience = 'none'; // 'ext' | 'in' | 'night'
+
+  function createNoiseBuffer(seconds=3){
+    const len = actx.sampleRate * seconds;
+    const buf = actx.createBuffer(1, len, actx.sampleRate);
+    const data = buf.getChannelData(0);
+    let lastOut = 0;
+    for(let i=0;i<len;i++){
+      const white = Math.random()*2 - 1;
+      lastOut = (lastOut + 0.03 * white) / 1.03; // warm brown-ish noise
+      data[i] = lastOut * 2.8;
+    }
+    return buf;
+  }
+
+  function initAudio(){
+    if(actx){
+      if(actx.state === 'suspended') actx.resume().catch(()=>{});
+      return;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    actx = new AC();
+    if(actx.state === 'suspended') actx.resume().catch(()=>{});
+
+    const noiseBuf = createNoiseBuffer(4);
+
+    // Gentle exterior winter wind
+    const windSrc = actx.createBufferSource();
+    windSrc.buffer = noiseBuf;
+    windSrc.loop = true;
+    const windLP = actx.createBiquadFilter();
+    windLP.type = 'lowpass';
+    windLP.frequency.value = 340;
+    const windLFO = actx.createOscillator();
+    const windLFOGain = actx.createGain();
+    windLFO.frequency.value = 0.09;
+    windLFOGain.gain.value = 140;
+    windLFO.connect(windLFOGain);
+    windLFOGain.connect(windLP.frequency);
+    windLFO.start();
+    windGain = actx.createGain();
+    windGain.gain.value = 0.0001;
+    windSrc.connect(windLP);
+    windLP.connect(windGain);
+    windGain.connect(actx.destination);
+    windSrc.start();
+
+    // Warm interior fireplace rumble
+    const fireSrc = actx.createBufferSource();
+    fireSrc.buffer = noiseBuf;
+    fireSrc.loop = true;
+    const fireLP = actx.createBiquadFilter();
+    fireLP.type = 'lowpass';
+    fireLP.frequency.value = 210;
+    fireGain = actx.createGain();
+    fireGain.gain.value = 0.0001;
+    fireSrc.connect(fireLP);
+    fireLP.connect(fireGain);
+    fireGain.connect(actx.destination);
+    fireSrc.start();
+
+    // Subtle random wood crackles when inside
+    crackleTimer = setInterval(()=>{
+      if(muted || !actx || currentAmbience !== 'in') return;
+      if(Math.random() < 0.42) playFireCrackle();
+    }, 680);
+
+    startCozyMusicLoop();
+    setAmbience(currentAmbience === 'none' ? 'ext' : currentAmbience);
+  }
+
+  function setAmbience(mode){
+    currentAmbience = mode;
+    if(!actx || !windGain || !fireGain) return;
+    const t = actx.currentTime;
+    const wTarget = muted ? 0.0001 : (mode === 'ext' ? 0.14 : (mode === 'night' ? 0.09 : 0.015));
+    const fTarget = muted ? 0.0001 : (mode === 'in' ? 0.22 : 0.0001);
+    windGain.gain.cancelScheduledValues(t);
+    fireGain.gain.cancelScheduledValues(t);
+    windGain.gain.setTargetAtTime(wTarget, t, 0.9);
+    fireGain.gain.setTargetAtTime(fTarget, t, 0.9);
+  }
+
+  function playFireCrackle(){
+    if(muted || !actx) return;
+    const dur = 0.025 + Math.random()*0.04;
+    const len = Math.floor(actx.sampleRate * dur);
+    const buf = actx.createBuffer(1, len, actx.sampleRate);
+    const data = buf.getChannelData(0);
+    for(let i=0;i<len;i++){
+      data[i] = (Math.random()*2 - 1) * Math.exp(-i / (len * 0.25));
+    }
+    const src = actx.createBufferSource();
+    src.buffer = buf;
+    const hp = actx.createBiquadFilter();
+    hp.type = 'bandpass';
+    hp.frequency.value = 1800 + Math.random()*2200;
+    const g = actx.createGain();
+    g.gain.value = 0.03 + Math.random()*0.045;
+    src.connect(hp); hp.connect(g); g.connect(actx.destination);
+    src.start();
+  }
+
+  // Slow studio-ghibli-inspired music box chords (Cmaj9 -> Fmaj7 -> Am7 -> G6)
+  const CHORDS = [
+    [261.63, 329.63, 392.00, 493.88, 587.33],
+    [174.61, 261.63, 329.63, 440.00, 523.25],
+    [220.00, 261.63, 329.63, 392.00, 493.88],
+    [196.00, 246.94, 329.63, 392.00, 523.25]
+  ];
+  let chordIdx = 0;
+
+  function startCozyMusicLoop(){
+    if(musicTimer) clearInterval(musicTimer);
+    musicTimer = setInterval(()=>{
+      if(muted || !musicOn || !actx || actx.state !== 'running') return;
+      const chord = CHORDS[chordIdx % CHORDS.length];
+      chordIdx++;
+      chord.forEach((freq, i)=>{
+        setTimeout(()=>{
+          if(muted || !musicOn || !actx) return;
+          playBellNote(freq * (Math.random()>.82 ? 2 : 1), 2.8, 0.022);
+        }, i * 520 + Math.random()*120);
+      });
+    }, 4600);
+  }
+
+  function playBellNote(freq, dur=1.8, gainVal=0.05){
+    if(muted || !actx) return;
+    const t = actx.currentTime;
+    const osc = actx.createOscillator();
+    const g = actx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(gainVal, t + 0.045);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(actx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+
+  function playTone(freq, dur, type='sine', gainVal=0.09){
+    if(muted || !actx) return;
+    const t = actx.currentTime;
+    const osc = actx.createOscillator();
+    const g = actx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(gainVal, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(actx.destination);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  }
+
+  function playSnowSteps(count=3){
+    if(muted || !actx) return;
+    for(let s=0;s<count;s++){
+      setTimeout(()=>{
+        if(muted || !actx) return;
+        const dur = 0.24;
+        const len = Math.floor(actx.sampleRate * dur);
+        const buf = actx.createBuffer(1, len, actx.sampleRate);
+        const data = buf.getChannelData(0);
+        for(let i=0;i<len;i++){
+          data[i] = (Math.random()*2 - 1) * Math.sin((i/len)*Math.PI);
+        }
+        const src = actx.createBufferSource();
+        src.buffer = buf;
+        const bp = actx.createBiquadFilter();
+        bp.type = 'bandpass'; bp.frequency.value = 1100 + s*80; bp.Q.value = 1.4;
+        const g = actx.createGain(); g.gain.value = 0.085;
+        src.connect(bp); bp.connect(g); g.connect(actx.destination);
+        src.start();
+      }, s * 680);
+    }
+  }
+
+  function playDoorCreak(){
+    if(muted || !actx) return;
+    const t = actx.currentTime;
+    const osc = actx.createOscillator();
+    const g = actx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(148, t);
+    osc.frequency.exponentialRampToValueAtTime(84, t + 1.4);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.075, t + 0.15);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.55);
+    osc.connect(g); g.connect(actx.destination);
+    osc.start(t); osc.stop(t + 1.6);
+  }
+
+  function playCatPurr(){
+    if(muted || !actx) return;
+    const t = actx.currentTime;
+    const osc = actx.createOscillator();
+    const lfo = actx.createOscillator();
+    const lfoGain = actx.createGain();
+    const g = actx.createGain();
+    osc.type = 'sawtooth'; osc.frequency.value = 28;
+    const lp = actx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 140;
+    lfo.frequency.value = 22;
+    lfoGain.gain.value = 0.04;
+    lfo.connect(lfoGain); lfoGain.connect(g.gain);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.09, t + 0.25);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+    osc.connect(lp); lp.connect(g); g.connect(actx.destination);
+    osc.start(t); lfo.start(t);
+    osc.stop(t + 1.65); lfo.stop(t + 1.65);
+  }
+
+  function playClockTick(isAccent=false){
+    if(muted || !actx) return;
+    playTone(isAccent ? 980 : 760, 0.045, 'triangle', isAccent ? 0.055 : 0.03);
+  }
+
+  function playPaperRustleSequence(){
+    if(muted || !actx) return;
+    const now = actx.currentTime;
+    [0, .28, .62, .98].forEach((offset, index)=>{
+      const duration = .28 + index * .05;
+      const len = Math.floor(actx.sampleRate * duration);
+      const buffer = actx.createBuffer(1, len, actx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for(let i=0;i<len;i++){
+        data[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 1.7);
+      }
+      const source = actx.createBufferSource();
+      source.buffer = buffer;
+      const filter = actx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = [1650, 1280, 980, 760][index];
+      filter.Q.value = .85;
+      const gain = actx.createGain();
+      gain.gain.setValueAtTime(.0001, now + offset);
+      gain.gain.linearRampToValueAtTime([.09,.12,.14,.16][index], now + offset + .035);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + offset + duration);
+      source.connect(filter); filter.connect(gain); gain.connect(actx.destination);
+      source.start(now + offset);
+    });
+  }
+
+  function playHearthWhoosh(){
+    if(muted || !actx) return;
+    const dur = 1.25;
+    const len = Math.floor(actx.sampleRate * dur);
+    const buf = actx.createBuffer(1, len, actx.sampleRate);
+    const data = buf.getChannelData(0);
+    for(let i=0;i<len;i++){
+      data[i] = (Math.random()*2-1) * Math.sin((i/len)*Math.PI) * 0.9;
+    }
+    const src = actx.createBufferSource();
+    src.buffer = buf;
+    const lp = actx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(240, actx.currentTime);
+    lp.frequency.exponentialRampToValueAtTime(620, actx.currentTime + 0.35);
+    lp.frequency.exponentialRampToValueAtTime(160, actx.currentTime + dur);
+    const g = actx.createGain(); g.gain.value = 0.24;
+    src.connect(lp); lp.connect(g); g.connect(actx.destination);
+    src.start();
+  }
+
+  function playFireworkPop(soft=false){
+    if(muted || !actx) return;
+    const dur = soft ? 0.55 : 0.72;
+    const len = Math.floor(actx.sampleRate * dur);
+    const buf = actx.createBuffer(1, len, actx.sampleRate);
+    const data = buf.getChannelData(0);
+    for(let i=0;i<len;i++){
+      data[i] = (Math.random()*2-1) * Math.exp(-i/(len*0.24));
+    }
+    const src = actx.createBufferSource();
+    src.buffer = buf;
+    const lp = actx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = soft ? 340 : 480;
+    const g = actx.createGain(); g.gain.value = soft ? 0.08 : 0.14;
+    src.connect(lp); lp.connect(g); g.connect(actx.destination);
+    src.start();
+    // Delicate sparkle twinkle tail
+    if(Math.random() < 0.7){
+      setTimeout(()=>playBellNote(1046 + Math.random()*700, 0.9, 0.015), 140);
+    }
+  }
+
+  const muteBtn = document.getElementById('mute');
+  const musicBtn = document.getElementById('musicBtn');
+  muteBtn.addEventListener('click', ()=>{
+    muted = !muted;
+    muteBtn.classList.toggle('off', muted);
+    muteBtn.textContent = muted ? '🔇' : '🔊';
+    setAmbience(currentAmbience);
+  });
+  musicBtn.addEventListener('click', ()=>{
+    initAudio();
+    musicOn = !musicOn;
+    musicBtn.classList.toggle('off', !musicOn);
+    document.getElementById('inVinyl').classList.toggle('record-paused', !musicOn);
+    showWhisper(musicOn ? '🎵 เปิดเสียงกล่องดนตรีเบาๆ แล้วนะ' : 'พักเสียงกล่องดนตรีไว้ชั่วคราว');
+  });
+
+  /* ===== 3. SLOW STORYTELLING HELPERS ===== */
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const captionEl = document.getElementById('caption');
+  const ctaBar = document.getElementById('ctaBar');
+  const fadeEl = document.getElementById('fade');
+  const whisperEl = document.getElementById('whisper');
+
+  let whisperTimer = null;
+  function showWhisper(txt, dur=3800){
+    whisperEl.textContent = txt;
+    whisperEl.classList.add('on');
+    clearTimeout(whisperTimer);
+    whisperTimer = setTimeout(()=>whisperEl.classList.remove('on'), dur);
+  }
+
+  let narrationToken = 0;
+  let advanceLineNow = null;
+
+  function setCaption(text, isNight=false){
+    narrationToken++;
+    advanceLineNow = null;
+    if(!text){
+      captionEl.classList.remove('on');
+      return;
+    }
+    captionEl.classList.toggle('night', !!isNight);
+    captionEl.style.opacity = '0';
+    setTimeout(()=>{
+      captionEl.textContent = text;
+      captionEl.style.opacity = '';
+      captionEl.classList.add('on');
+    }, 180);
+  }
+
+  // Slow, unhurried poetic narration line-by-line (tap caption to gently step forward if desired)
+  async function sayLines(lines, opts={}){
+    const token = ++narrationToken;
+    const isNight = !!opts.night;
+    const holdMs = opts.holdMs || 3800;
+    const gapMs = opts.gapMs || 720;
+    captionEl.classList.toggle('night', isNight);
+
+    for(let i=0; i<lines.length; i++){
+      if(token !== narrationToken) return;
+      captionEl.classList.remove('on');
+      if(i > 0) await wait(gapMs);
+      if(token !== narrationToken) return;
+      captionEl.textContent = lines[i];
+      captionEl.classList.add('on');
+      const isLast = (i === lines.length - 1);
+      if(!isLast){
+        await new Promise(resolve => {
+          const t = setTimeout(resolve, holdMs);
+          advanceLineNow = () => { clearTimeout(t); resolve(); };
+        });
+      }
+    }
+    advanceLineNow = null;
+    if(token === narrationToken && typeof opts.onDone === 'function'){
+      opts.onDone();
+    }
+  }
+
+  captionEl.addEventListener('click', ()=>{
+    if(advanceLineNow) advanceLineNow();
+  });
+
+  function setButtons(buttons, delayMs=0){
+    ctaBar.classList.remove('on');
+    if(!buttons || !buttons.length){
+      setTimeout(()=>{ if(!ctaBar.classList.contains('on')) ctaBar.innerHTML=''; }, 600);
+      return;
+    }
+    setTimeout(()=>{
+      ctaBar.innerHTML = '';
+      buttons.forEach(b=>{
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn ' + (b.cls || '');
+        btn.textContent = b.label;
+        btn.addEventListener('click', b.onClick);
+        ctaBar.appendChild(btn);
+      });
+      ctaBar.classList.add('on');
+    }, delayMs);
+  }
+
+  function animateCamera(camGroup, tx, ty, scale, dur=2800){
+    camGroup.style.transition = `transform ${dur}ms cubic-bezier(.26,.72,.28,1)`;
+    camGroup.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  }
+
+  function setChapter(n){
+    document.querySelectorAll('#chapterDots .cdot').forEach(dot=>{
+      const s = Number(dot.dataset.step);
+      dot.classList.toggle('done', s < n);
+      dot.classList.toggle('now', s === n);
+    });
+  }
+
+  /* ===== 4. STORY STATE & SLOW 9-CHAPTER JOURNEY ===== */
+  const state = {
+    mood2026: (CFG_CHOICE.moods2026 && CFG_CHOICE.moods2026[0]) || 'ฝนปรอยหลังแดดออก · เติบโตเงียบๆ',
+    goodMemory: '',
+    badMemory: '',
+    word2027: (CFG_CHOICE.words2027 && CFG_CHOICE.words2027[0]) || 'ใจดีกับตัวเอง',
+    wish2027: '',
+    signerName: CFG.defaultSignerName || 'แด่ตัวฉันในปี 2027',
+    postcardTheme: 'cream',
+    showBurnOnCard: false,
+    cocoaSips: 0
+  };
+
+  let fxMode = 'snow'; // 'snow' | 'embers' | 'fireworks'
+  let scene = 0; // 0 start, 1 ext far, 1.2 ext porch, 2 inside calm, 3/4/5 letters, 6 relax, 7 clock, 8 fireworks, 9 book, 10 postcard
+  let paperStep = 1;
+
+  const wExt = document.getElementById('wExt');
+  const wIn = document.getElementById('wIn');
+  const camExt = document.getElementById('camExt');
+  const camIn = document.getElementById('camIn');
+  const exDoor = document.getElementById('exDoor');
+  const exDoorHint = document.getElementById('exDoorHint');
+  const exDoorHit = document.getElementById('exDoorHit');
+  const exLightIn = document.getElementById('exLightIn');
+  const exSpill = document.getElementById('exSpill');
+  const exBookGroup = document.getElementById('exBookGroup');
+  const inEnv = document.getElementById('inEnv');
+  const inEnvHint = document.getElementById('inEnvHint');
+  const inMugHint = document.getElementById('inMugHint');
+  const inClockHint = document.getElementById('inClockHint');
+  const handEl = document.getElementById('hand');
+  const feetWrap = document.getElementById('feetWrap');
+  const fireEl = document.getElementById('fire');
+  const hearthFlash = document.getElementById('hearthFlash');
+  const panel = document.getElementById('panel');
+  const paperBox = document.getElementById('paperBox');
+  const pKicker = document.getElementById('pKicker');
+  const pTitle = document.getElementById('pTitle');
+  const pDesc = document.getElementById('pDesc');
+  const pExtra = document.getElementById('pExtra');
+  const pLabel = document.getElementById('pLabel');
+  const pInput = document.getElementById('pInput');
+  const pChips = document.getElementById('pChips');
+  const pSubmit = document.getElementById('pSubmit');
+  const pBack = document.getElementById('pBack');
+  const pBreathe = document.getElementById('pBreathe');
+  const cdEl = document.getElementById('cd');
+  const bigNum = document.getElementById('bigNum');
+  const hnyEl = document.getElementById('hny');
+
+  // --- Start button ---
+  document.getElementById('btnStart').addEventListener('click', ()=>{
+    initAudio();
+    playBellNote(523.25, 2.2, 0.08);
+    document.getElementById('start').classList.add('off');
+    document.getElementById('hudTopLeft').classList.add('on');
+    enterScene1();
+  });
+
+  // --- SCENE 1: Arrive Slowly Outside the Snowy Cabin ---
+  function enterScene1(){
+    scene = 1;
+    setChapter(1);
+    fxMode = 'snow';
+    setAmbience('ext');
+    wExt.classList.add('on');
+    wIn.classList.remove('on');
+    exBookGroup.style.display = 'none';
+    exDoor.classList.remove('opened');
+    exLightIn.style.opacity = '0';
+    exSpill.style.opacity = '0';
+    feetWrap.classList.remove('on');
+    hnyEl.classList.remove('on');
+    cdEl.classList.remove('on');
+    document.getElementById('vignette').classList.remove('night');
+    exDoorHint.style.display = 'none';
+    animateCamera(camExt, 0, 0, 1, 1600);
+    setButtons([]);
+
+    sayLines(CFG_NARR.extArrive || [
+      'ลมหนาวคืนปลายปีพัดผ่านผิวเบาๆ...',
+      'ลองปล่อยความเร่งรีบของทั้งปีไว้ข้างหลังสักครู่หนึ่งนะ',
+      'มองไปข้างหน้า... บ้านไม้หลังนั้นเปิดไฟอุ่นๆ รอคุณอยู่แล้ว'
+    ], {
+      holdMs: 3900,
+      gapMs: 750,
+      onDone: ()=>{
+        if(scene !== 1) return;
+        setButtons([
+          { label: '🥾 ค่อยๆ เดินเข้าไปใกล้หน้าบ้าน', cls: 'gold', onClick: approachPorch }
+        ], 450);
+      }
+    });
+  }
+
+  function approachPorch(){
+    if(scene !== 1) return;
+    scene = 1.2;
+    setButtons([]);
+    playSnowSteps(3);
+    animateCamera(camExt, 0, -55, 1.48, 3200);
+    sayLines(CFG_NARR.extPorch || [
+      'เสียงรองเท้าค่อยๆ ย่ำลงบนหิมะนุ่มๆ...',
+      'มีตู้ไปรษณีย์เล็กๆ กับมนุษย์หิมะคอยส่งยิ้มอยู่ข้างทางด้วยนะ',
+      'เมื่อพร้อมแล้ว แตะที่ประตูสีแดง เพื่อเดินเข้าไปหลบหนาวกัน'
+    ], {
+      holdMs: 3800,
+      gapMs: 700,
+      onDone: ()=>{
+        if(scene !== 1.2) return;
+        exDoorHint.style.display = 'block';
+        setButtons([
+          { label: '🚪 เปิดประตูเดินเข้าบ้าน', cls: 'gold', onClick: triggerWalkIntoHouse }
+        ], 400);
+      }
+    });
+  }
+
+  async function triggerWalkIntoHouse(){
+    if(scene !== 1 && scene !== 1.2) return;
+    scene = 1.5;
+    exDoorHint.style.display = 'none';
+    setButtons([]);
+    playDoorCreak();
+    exDoor.classList.add('opened');
+    exLightIn.style.opacity = '1';
+    exSpill.style.opacity = '0.72';
+    setCaption('บานประตูไม้ค่อยๆ เปิดออก... แสงอุ่นสีทองสาดลงบนหิมะ');
+    await wait(1600);
+    setAmbience('in');
+    animateCamera(camExt, 0, -95, 2.38, 2800);
+    await wait(1950);
+    fadeEl.style.opacity = '1';
+    await wait(1450);
+    wExt.classList.remove('on');
+    wIn.classList.add('on');
+    fxMode = 'embers';
+    animateCamera(camIn, 0, 0, 1.04, 0);
+    await wait(250);
+    fadeEl.style.opacity = '0';
+    await wait(950);
+    enterScene2();
+  }
+
+  exDoorHit.addEventListener('click', ()=>{
+    if(scene === 1) approachPorch();
+    else if(scene === 1.2) triggerWalkIntoHouse();
+  });
+
+  // Exterior gentle Easter eggs
+  const SNOWMAN_NOTES = CFG_WHISP.snowman || [
+    '☃️ มนุษย์หิมะยิ้มให้คุณ: "ดีใจนะที่เดินมาถึงปลายปีนี้ได้"',
+    '☃️ "คืนนี้หนาวหน่อย แต่ข้างในเตาผิงอุ่นมากเลยนะ"',
+    '☃️ กดที่ดวงจันทร์บนฟ้าได้ด้วยนะ ถ้าอยากแอบขอพรเล็กๆ'
+  ];
+  let snowmanClicks = 0;
+  document.getElementById('exSnowman').addEventListener('click', ()=>{
+    initAudio();
+    const b = document.getElementById('snowmanBody');
+    b.classList.remove('wobble'); void b.offsetWidth; b.classList.add('wobble');
+    playBellNote(784, 1.1, 0.05);
+    showWhisper(SNOWMAN_NOTES[snowmanClicks % SNOWMAN_NOTES.length], 4200);
+    snowmanClicks++;
+  });
+
+  document.getElementById('exMailbox').addEventListener('click', ()=>{
+    initAudio();
+    document.getElementById('mailFlag').classList.toggle('up');
+    playBellNote(659.25, 1.2, 0.05);
+    showWhisper(CFG_WHISP.mailbox || '💌 การ์ดเล็กๆ ในตู้จดหมาย: "ไม่ว่าปีนี้จะหนักแค่ไหน คุณก็เก่งมากแล้วจริง ๆ นะ"', 5000);
+  });
+
+  document.getElementById('exMoon').addEventListener('click', ()=>{
+    initAudio();
+    playBellNote(1046.5, 2.2, 0.04);
+    spawnShootingStar();
+    showWhisper(CFG_WHISP.moon || '🌠 ดาวตกพาดผ่านท้องฟ้า... ลองเก็บคำอธิษฐานไว้ในใจเงียบๆ นะ', 4500);
+  });
+
+  // --- SCENE 2: Settle Gently Inside the Cozy Cabin ---
+  function enterScene2(){
+    scene = 2;
+    setChapter(2);
+    setAmbience('in');
+    animateCamera(camIn, 0, -18, 1.05, 3200);
+    inMugHint.style.display = 'none';
+    inEnvHint.style.display = 'none';
+
+    sayLines(CFG_NARR.inArrive || [
+      'ในที่สุดก็ได้เข้ามาอยู่ในที่ที่อุ่นสบายสักที...',
+      'ข้างนอกหิมะยังโปรยเบาๆ แต่ตรงนี้มีเสียงฟืนแตก กลิ่นโกโก้ร้อน และเจ้าแมวขดตัวหลับอยู่',
+      'ลองแตะจิบโกโก้ ลูบหัวน้องแมว หรือพักหายใจตรงนี้ก่อนก็ได้นะ... ไม่ต้องรีบเลย'
+    ], {
+      holdMs: 4200,
+      gapMs: 800,
+      onDone: ()=>{
+        if(scene !== 2) return;
+        animateCamera(camIn, 120, -68, 1.24, 2800);
+        inMugHint.style.display = 'block';
+        inEnvHint.style.display = 'block';
+        setButtons([
+          { label: '☕ จิบโกโก้อุ่นๆ สักคำ', cls: 'soft', onClick: sipCocoa },
+          { label: '✉️ เมื่อพร้อมแล้ว... เปิดซองจดหมาย', cls: 'gold', onClick: pickUpLetter }
+        ], 600);
+      }
+    });
+  }
+
+  // Interior Cozy Interactions!
+  const COCOA_LINES = CFG_WHISP.cocoa || [
+    '☕ จิบแรกอุ่นๆ ไหลลงคอ... ให้ร่างกายได้ค่อยๆ ผ่อนคลายลงนะ',
+    '☕ กลิ่นช็อกโกแลตกับมาร์ชเมลโลว์หอมฟุ้ง... ปีนี้เธอทำดีที่สุดแล้วจริง ๆ',
+    '☕ ค่อยๆ จิบต่อไปก็ได้ เวลานี้ไม่มีใครเร่งเธอแล้วนะ'
+  ];
+  function sipCocoa(){
+    initAudio();
+    playBellNote(587.33, 1.0, 0.045);
+    state.cocoaSips++;
+    showWhisper(COCOA_LINES[(state.cocoaSips - 1) % COCOA_LINES.length], 4400);
+  }
+  document.getElementById('inMug').addEventListener('click', sipCocoa);
+
+  const CAT_LINES = CFG_WHISP.cat || [
+    '🐾 ครืด... ครืด... น้องแมวหลับตาพริ้ม รับความอบอุ่นข้างเตาผิง',
+    '🐾 ขนนุ่มๆ อุ่นมากเลย... เหมือนใจที่ค่อยๆ สงบลงในคืนนี้',
+    '🐾 น้องแมวขยับหูเบาๆ เหมือนจะบอกว่า "ฝันดีปีเก่า แล้วเจอกันปีหน้านะ"'
+  ];
+  let catClicks = 0;
+  document.getElementById('inCat').addEventListener('click', ()=>{
+    initAudio();
+    playCatPurr();
+    const cb = document.getElementById('catBody');
+    cb.classList.remove('cat-purr'); void cb.offsetWidth; cb.classList.add('cat-purr');
+    showWhisper(CAT_LINES[catClicks % CAT_LINES.length], 4300);
+    catClicks++;
+  });
+
+  document.getElementById('inTree').addEventListener('click', ()=>{
+    initAudio();
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i)=>setTimeout(()=>playBellNote(f, 1.5, 0.03), i*140));
+    showWhisper('🎄 ลูกแก้วบนต้นคริสต์มาสส่งเสียงกริ๊งเบาๆ ต้อนรับปีใหม่', 3600);
+  });
+
+  document.getElementById('inLamp').addEventListener('click', ()=>{
+    initAudio();
+    playTone(440, 0.4, 'sine', 0.03);
+    showWhisper('🕯️ แสงโคมไฟสีส้มอ่อน ช่วยโอบกอดมุมเงียบๆ ของคุณไว้', 3400);
+  });
+
+  document.getElementById('inMusicBox').addEventListener('click', ()=>musicBtn.click());
+
+  document.getElementById('inClockGroup').addEventListener('click', ()=>{
+    initAudio();
+    if(scene >= 2 && scene <= 7) openThailandClockView();
+  });
+
+  document.getElementById('thClockPill').addEventListener('click', ()=>{
+    initAudio();
+    openThailandClockView();
+  });
+
+  document.getElementById('inEnv').addEventListener('click', ()=>{
+    if(scene === 2) pickUpLetter();
+  });
+
+  async function pickUpLetter(){
+    if(scene !== 2) return;
+    inEnvHint.style.display = 'none';
+    inMugHint.style.display = 'none';
+    setButtons([]);
+    playBellNote(659.25, 1.6, 0.055);
+    setCaption('คุณค่อยๆ เอื้อมมือไปหยิบซองจดหมายที่มีตราครั่งสีแดง...');
+
+    handEl.style.transition = 'transform 1.35s cubic-bezier(.22,.75,.25,1), opacity .7s ease';
+    handEl.style.opacity = '1';
+    handEl.style.transform = 'translate(45vw, 54vh) rotate(-10deg)';
+    await wait(1350);
+    playPaperRustleSequence();
+    handEl.style.opacity = '0';
+    await wait(480);
+    openPaperStep(1);
+  }
+
+  /* ===== 5. THREE REFLECTION LETTERS + BREATHING MOMENT ===== */
+  function populateChips(items, mode='append'){
+    pChips.innerHTML = '';
+    items.forEach(txt=>{
+      const c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip';
+      c.textContent = (mode==='select' ? '' : '+ ') + txt;
+      if(mode === 'select' && txt === state.word2027) c.classList.add('picked');
+      c.addEventListener('click', ()=>{
+        initAudio();
+        playBellNote(587.33 + Math.random()*160, 0.7, 0.025);
+        if(mode === 'select'){
+          pChips.querySelectorAll('.chip').forEach(el=>el.classList.remove('picked'));
+          c.classList.add('picked');
+          state.word2027 = txt;
+        } else {
+          pInput.value = pInput.value ? (pInput.value + ' · ' + txt) : txt;
+        }
+      });
+      pChips.appendChild(c);
+    });
+  }
+
+  function renderMoodChips(options){
+    const wrap = document.createElement('div');
+    wrap.className = 'chips';
+    const lbl = document.createElement('div');
+    lbl.style.cssText = 'font-size:13.5px;font-weight:600;color:#6c3b20;margin-bottom:6px';
+    lbl.textContent = 'ปี 2026 ของคุณให้ความรู้สึกคล้ายอะไรมากที่สุด?';
+    wrap.appendChild(lbl);
+    options.forEach(txt=>{
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.mood2026 === txt ? ' picked' : '');
+      b.textContent = txt;
+      b.addEventListener('click', ()=>{
+        initAudio();
+        playBellNote(523.25, 0.7, 0.025);
+        wrap.querySelectorAll('.chip').forEach(x=>x.classList.remove('picked'));
+        b.classList.add('picked');
+        state.mood2026 = txt;
+      });
+      wrap.appendChild(b);
+    });
+    pExtra.appendChild(wrap);
+  }
+
+  function openPaperStep(step){
+    paperStep = step;
+    setCaption('');
+    paperBox.style.visibility = '';
+    pExtra.innerHTML = '';
+    pBreathe.style.display = 'none';
+    pBack.style.display = 'none';
+    panel.classList.add('on');
+
+    if(step === 1){
+      scene = 3;
+      setChapter(3);
+      pKicker.textContent = 'หน้าที่ ๑ · เก็บความอบอุ่น';
+      pTitle.textContent = '✉️ จดหมายขอบคุณปี 2026';
+      pDesc.textContent = 'ไม่ต้องเขียนให้สมบูรณ์แบบก็ได้นะ แค่บันทึกเรื่องเล็กๆ ที่ทำให้ใจคุณยิ้มได้ระหว่างทางตลอดทั้งปีนี้';
+      renderMoodChips(CFG_CHOICE.moods2026 || [
+        'ฝนปรอยหลังแดดออก · เติบโตเงียบๆ',
+        'กาแฟอุ่นในวันเหนื่อยล้า',
+        'การเดินทางที่ยาวแต่คุ้มค่า',
+        'อ้อมกอดอุ่นๆ ที่ยังจำได้'
+      ]);
+      pLabel.textContent = 'ความทรงจำหรือช่วงเวลาที่ทำให้คุณยิ้มได้ในปี 2026';
+      pInput.value = state.goodMemory;
+      pInput.placeholder = 'เช่น วันที่ได้หัวเราะกับคนสำคัญ, ช่วงที่ได้พักหายใจ...';
+      populateChips(CFG_CHOICE.goodMemoryChips || ['ได้ลองทำสิ่งใหม่ๆ','ผ่านช่วงยากๆ มาได้','มีคนใจดีอยู่ข้างๆ','ได้พักผ่อนเต็มที่','ภูมิใจในตัวเองเล็กๆ']);
+      pSubmit.textContent = 'พับเก็บความทรงจำดีๆ ไว้ในใจ →';
+    } else if(step === 2){
+      scene = 4;
+      setChapter(4);
+      pKicker.textContent = 'หน้าที่ ๒ · วางเรื่องที่หนักเกินไป';
+      pTitle.textContent = '🔥 ทิ้งไว้หน้าเตาผิงปี 2026';
+      pDesc.textContent = 'ความเหนื่อยล้า ความกดดัน หรือเรื่องที่ติดค้างในใจ... คืนนี้คุณไม่จำเป็นต้องแบกมันข้ามปีไปด้วยก็ได้นะ';
+      pLabel.textContent = 'สิ่งที่อยากเขียนปล่อยวาง แล้วขยำโยนเข้ากองไฟ';
+      pInput.value = state.badMemory;
+      pInput.placeholder = 'พิมพ์สิ่งที่อยากปล่อยวางลงที่นี่ (จะไม่แสดงบนโปสการ์ดหากคุณเลือกซ่อน)...';
+      populateChips(CFG_CHOICE.burnChips || ['ความกดดันตัวเอง','ความเหนื่อยสะสม','คำพูดที่ยังติดค้างในใจ','เรื่องที่คิดมากเกินไป','ความผิดหวังที่ผ่านมา']);
+      pBreathe.style.display = 'inline-flex';
+      pSubmit.textContent = '🔥 ค่อยๆ ขยำ แล้วปล่อยเข้ากองไฟ';
+    } else if(step === 3){
+      scene = 5;
+      setChapter(5);
+      pKicker.textContent = 'หน้าที่ ๓ · เริ่มเขียนบทใหม่';
+      pTitle.textContent = '🌱 ความหวังใหม่ในปี 2027';
+      pDesc.textContent = 'เมื่อพื้นที่ในใจเบาลงแล้ว... ลองเลือกคำนำทางเล็กๆ และเขียนความหวังที่อ่อนโยนให้กับตัวเองในปีหน้าดูนะ';
+      const wLbl = document.createElement('div');
+      wLbl.style.cssText = 'font-size:13.5px;font-weight:600;color:#6c3b20;margin-top:6px;margin-bottom:6px';
+      wLbl.textContent = 'เลือกคำนำทางเล็กๆ สำหรับปี 2027:';
+      pExtra.appendChild(wLbl);
+      const wRow = document.createElement('div');
+      wRow.className = 'chips';
+      (CFG_CHOICE.words2027 || ['ใจดีกับตัวเอง','เติบโตช้าๆ','สงบ','กล้าลอง','อบอุ่น','สุขภาพใจดี']).forEach(txt=>{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.word2027 === txt ? ' picked' : '');
+        b.textContent = txt;
+        b.addEventListener('click', ()=>{
+          initAudio();
+          playBellNote(587.33 + Math.random()*140, 0.7, 0.025);
+          wRow.querySelectorAll('.chip').forEach(x=>x.classList.remove('picked'));
+          b.classList.add('picked');
+          state.word2027 = txt;
+        });
+        wRow.appendChild(b);
+      });
+      pExtra.appendChild(wRow);
+      pLabel.textContent = 'สิ่งที่คุณหวังหรืออยากให้เกิดขึ้นในปี 2027';
+      pInput.value = state.wish2027;
+      pInput.placeholder = 'เช่น ขอให้หลับสบายมากขึ้น มีเวลาให้ตัวเองและคนที่รัก...';
+      populateChips(CFG_CHOICE.wishChips || ['สุขภาพกายและใจแข็งแรง','ยิ้มได้ง่ายขึ้นทุกวัน','เจอโอกาสและผู้คนที่ใจดี','มีเวลาให้ตัวเองได้พัก']);
+      pSubmit.textContent = '🕯️ เก็บความหวังไว้ แล้วเอนตัวพักหน้าเตาผิง';
+    } else if(step === 4){
+      pKicker.textContent = 'ลงชื่อบนที่ระลึก';
+      pTitle.textContent = '✍️ ชื่อบนโปสการ์ดปีใหม่ 2027';
+      pDesc.textContent = 'ระบุชื่อของคุณ หรือชื่อคนที่คุณอยากส่งการ์ดใบนี้ให้';
+      pLabel.textContent = 'ชื่อที่จะแสดงมุมขวาล่างของการ์ด:';
+      pInput.value = state.signerName;
+      pInput.placeholder = 'แด่ตัวฉันในปี 2027';
+      pChips.innerHTML = '';
+      pBack.style.display = 'inline-flex';
+      pSubmit.textContent = 'อัปเดตโปสการ์ด →';
+    }
+  }
+
+  // Slow breathing helper (4s inhale · 2s hold · 5s exhale)
+  let breathingBusy = false;
+  async function runSlowBreath(cycles=1){
+    if(breathingBusy) return;
+    breathingBusy = true;
+    const ring = document.getElementById('breathRing');
+    const circle = document.getElementById('breathCircle');
+    const txt = document.getElementById('breathText');
+    ring.classList.add('on');
+    for(let i=0;i<cycles;i++){
+      txt.textContent = 'ค่อยๆ หายใจเข้า...';
+      circle.className = 'b-circle inhale';
+      playBellNote(392, 3.6, 0.03);
+      await wait(4000);
+      txt.textContent = 'พักไว้เบาๆ...';
+      circle.className = 'b-circle hold';
+      await wait(1800);
+      txt.textContent = 'แล้วค่อยๆ ผ่อนลมหายใจออก...';
+      circle.className = 'b-circle exhale';
+      playBellNote(293.66, 4.4, 0.03);
+      await wait(4800);
+    }
+    ring.classList.remove('on');
+    breathingBusy = false;
+  }
+
+  pBreathe.addEventListener('click', async ()=>{
+    panel.classList.remove('on');
+    await wait(500);
+    await runSlowBreath(1);
+    panel.classList.add('on');
+  });
+
+  pBack.addEventListener('click', ()=>{
+    panel.classList.remove('on');
+    if(paperStep === 4) document.getElementById('pcOv').classList.add('on');
+  });
+
+  // Keepsake golden orb animation (good memory & 2027 wish)
+  async function floatKeepsakeOrb(fromEl, svgTargetX, svgTargetY, msg){
+    const r = fromEl.getBoundingClientRect();
+    const sx = r.left + r.width/2, sy = r.top + r.height/2;
+    const pt = document.getElementById('svgIn').createSVGPoint();
+    pt.x = svgTargetX; pt.y = svgTargetY;
+    const mat = camIn.getScreenCTM();
+    const dest = mat ? pt.matrixTransform(mat) : {x: window.innerWidth*0.78, y: window.innerHeight*0.32};
+
+    const orb = document.createElement('div');
+    orb.className = 'floating-orb';
+    orb.style.left = `${sx-12}px`; orb.style.top = `${sy-12}px`;
+    document.getElementById('paperFlight').appendChild(orb);
+    playBellNote(659.25, 2.2, 0.045);
+
+    const anim = orb.animate([
+      {transform:'scale(.4)', opacity:0},
+      {transform:'translate(0,-24px) scale(1.2)', opacity:1, offset:.25},
+      {transform:`translate(${(dest.x-sx)*.5}px,${(dest.y-sy)*.5-70}px) scale(1)`, opacity:.95, offset:.65},
+      {transform:`translate(${dest.x-sx}px,${dest.y-sy}px) scale(.2)`, opacity:0}
+    ], {duration:2100, easing:'cubic-bezier(.25,.75,.28,1)', fill:'forwards'});
+    showWhisper(msg, 3400);
+    await anim.finished.catch(()=>{});
+    orb.remove();
+  }
+
+  // Upgraded SLOW paper crumple & hearth release!
+  function getFireScreenPoint(){
+    const svgIn = document.getElementById('svgIn');
+    const pt = svgIn.createSVGPoint();
+    pt.x = 1200; pt.y = 562;
+    const matrix = camIn.getScreenCTM();
+    if(!matrix) return {x: window.innerWidth*.5, y: window.innerHeight*.62};
+    const p = pt.matrixTransform(matrix);
+    return {x: p.x, y: p.y};
+  }
+
+  async function animatePaperRelease(){
+    const rect = paperBox.getBoundingClientRect();
+    const startX = rect.left + rect.width/2;
+    const startY = rect.top + rect.height/2;
+    const ballW = Math.max(66, Math.min(86, rect.width*.16));
+    const ballH = ballW * .78;
+    const firePoint = getFireScreenPoint();
+    const targetX = firePoint.x - ballW/2;
+    const targetY = firePoint.y - ballH/2;
+    const dx = targetX - (startX - ballW/2);
+    const dy = targetY - (startY - ballH/2);
+    const layer = document.getElementById('paperFlight');
+    const cap = document.getElementById('paperReleaseCaption');
+
+    paperBox.style.visibility = 'hidden';
+    panel.classList.remove('on');
+
+    const ball = document.createElement('div');
+    ball.className = 'flight-paper';
+    ball.style.left = `${rect.left}px`; ball.style.top = `${rect.top}px`;
+    ball.style.width = `${rect.width}px`; ball.style.height = `${rect.height}px`;
+    ball.style.opacity = '1'; ball.style.borderRadius = '8px';
+    ball.style.background = 'linear-gradient(145deg,#fff9e9,#ead9b8 62%,#c2a476)';
+    layer.appendChild(ball);
+
+    cap.textContent = 'ค่อยๆ พับวางมันลง... คุณไม่ต้องแบกเรื่องนี้ต่อไปแล้วนะ';
+    cap.classList.add('on');
+    playPaperRustleSequence();
+
+    // 1. Slow gentle crumple
+    const crumple = ball.animate([
+      {left:`${rect.left}px`,top:`${rect.top}px`,width:`${rect.width}px`,height:`${rect.height}px`,borderRadius:'8px',transform:'rotate(-1deg) scale(1)'},
+      {left:`${startX-rect.width*.42}px`,top:`${startY-rect.height*.44}px`,width:`${rect.width*.84}px`,height:`${rect.height*.86}px`,borderRadius:'20% 10% 18% 12%',transform:'rotate(3deg) scale(.94)',offset:.28},
+      {left:`${startX-ballW*.62}px`,top:`${startY-ballH*.56}px`,width:`${ballW*1.24}px`,height:`${ballH*1.16}px`,borderRadius:'38% 58% 44% 52%',transform:'rotate(-14deg) scale(.95)',offset:.66},
+      {left:`${startX-ballW/2}px`,top:`${startY-ballH/2}px`,width:`${ballW}px`,height:`${ballH}px`,borderRadius:'48% 44% 56% 42%',transform:'rotate(26deg) scale(1)'}
+    ], {duration:1750, easing:'cubic-bezier(.22,.72,.28,1)', fill:'forwards'});
+    await crumple.finished.catch(()=>{});
+
+    // 2. Quiet hovering breath before releasing
+    await wait(950);
+    cap.textContent = 'ขอบคุณตัวเองที่อดทนผ่านเรื่องราวเหล่านั้นมาได้...';
+
+    // 3. Slow drifting arc into the warm fireplace
+    const flight = ball.animate([
+      {left:`${startX-ballW/2}px`,top:`${startY-ballH/2}px`,transform:'translate(0,0) rotate(26deg) scale(1)',filter:'brightness(1)'},
+      {left:`${startX-ballW/2}px`,top:`${startY-ballH/2}px`,transform:`translate(${dx*.35}px,${dy*.35-145}px) rotate(165deg) scale(.9)`,offset:.42,filter:'brightness(1.06)'},
+      {left:`${startX-ballW/2}px`,top:`${startY-ballH/2}px`,transform:`translate(${dx*.75}px,${dy*.75-46}px) rotate(320deg) scale(.76)`,offset:.78,filter:'brightness(1.16)'},
+      {left:`${startX-ballW/2}px`,top:`${startY-ballH/2}px`,transform:`translate(${dx}px,${dy}px) rotate(420deg) scale(.64)`,filter:'brightness(1.3)'}
+    ], {duration:1650, easing:'cubic-bezier(.38,0,.62,1)', fill:'forwards'});
+    await flight.finished.catch(()=>{});
+
+    // 4. Warm golden flare & lingering rising embers
+    fireEl.classList.add('flare');
+    hearthFlash.classList.add('on');
+    playHearthWhoosh();
+    cap.textContent = 'ปล่อยให้มันสลายกลายเป็นแสงอุ่นๆ ของปีเก่า';
+
+    for(let i=0;i<24;i++){
+      const ember = document.createElement('i');
+      ember.className = 'paper-ash';
+      ember.style.left = `${firePoint.x + (Math.random()-.5)*40}px`;
+      ember.style.top = `${firePoint.y + (Math.random()-.5)*22}px`;
+      layer.appendChild(ember);
+      const rise = 65 + Math.random()*160;
+      ember.animate([
+        {transform:'translate(0,0) scale(.5)', opacity:0},
+        {transform:`translate(${(Math.random()-.5)*130}px,${-rise*.55}px) scale(${.7+Math.random()*.9})`, opacity:.95, offset:.35},
+        {transform:`translate(${(Math.random()-.5)*190}px,${-rise}px) scale(.1)`, opacity:0}
+      ], {duration:1500+Math.random()*1000, delay:Math.random()*280, easing:'ease-out', fill:'forwards'});
+    }
+
+    const burn = ball.animate([
+      {transform:`translate(${dx}px,${dy}px) rotate(420deg) scale(.64)`, opacity:1, filter:'brightness(1.45) sepia(.3)'},
+      {transform:`translate(${dx}px,${dy-14}px) rotate(455deg) scale(.42)`, opacity:.82, filter:'brightness(2.2) sepia(.85)'},
+      {transform:`translate(${dx}px,${dy-42}px) rotate(490deg) scale(.08)`, opacity:0, filter:'brightness(3.2) sepia(1)'}
+    ], {duration:1050, easing:'ease-out', fill:'forwards'});
+    await burn.finished.catch(()=>{});
+    await wait(1150);
+
+    fireEl.classList.remove('flare');
+    hearthFlash.classList.remove('on');
+    await wait(700);
+    cap.classList.remove('on');
+    await wait(500);
+    layer.innerHTML = '';
+    paperBox.style.visibility = '';
+  }
+
+  pSubmit.addEventListener('click', async ()=>{
+    initAudio();
+    const val = pInput.value.trim();
+
+    if(paperStep === 1){
+      state.goodMemory = val || 'ขอบคุณตัวเองที่ยังยิ้มได้และเดินผ่านมาถึงปลายปี 2026';
+      panel.classList.remove('on');
+      await floatKeepsakeOrb(paperBox, 1735, 220, '✨ เก็บความทรงจำนี้ไว้บนดาวสีทองของปี 2026 แล้ว');
+      animateCamera(camIn, 0, -110, 1.32, 2800);
+      sayLines([
+        'ทีนี้ลองหันไปมองเปลวไฟอุ่นๆ ตรงหน้านะ...',
+        'สำหรับเรื่องที่หนักเกินไป คืนนี้เราวางมันไว้ตรงนี้ได้'
+      ], {
+        holdMs: 3200,
+        gapMs: 650,
+        onDone: async ()=>{
+          await wait(600);
+          openPaperStep(2);
+        }
+      });
+    } else if(paperStep === 2){
+      state.badMemory = val || 'ความเหนื่อยล้าและความกังวลทั้งหมดในปีเก่า';
+      pSubmit.disabled = true;
+      await animatePaperRelease();
+      pSubmit.disabled = false;
+      sayLines([
+        'เปลวไฟค่อยๆ สงบลง... อากาศในห้องรู้สึกเบาสบายขึ้นนิดหนึ่งแล้วใช่ไหม',
+        'เมื่อพร้อมแล้ว มาเขียนความหวังบนกระดาษแผ่นใหม่ของปี 2027 กัน'
+      ], {
+        holdMs: 3600,
+        gapMs: 700,
+        onDone: async ()=>{
+          await wait(700);
+          openPaperStep(3);
+        }
+      });
+    } else if(paperStep === 3){
+      state.wish2027 = val || 'ขอให้ปี 2027 เป็นปีที่ใจดี อบอุ่น และเต็มไปด้วยรอยยิ้มในทุกวัน';
+      panel.classList.remove('on');
+      await floatKeepsakeOrb(paperBox, 700, 290, '🕯️ ส่งคำอธิษฐานไปเก็บไว้ข้างดวงดาวบนฟ้าแล้ว');
+      enterCozyFeetRelax();
+    } else if(paperStep === 4){
+      state.signerName = val || 'แด่ตัวฉันในปี 2027';
+      panel.classList.remove('on');
+      await renderAndShowPostcard();
+    }
+  });
+
+  // --- SCENE 6: Rest & Linger by the Warm Hearth ---
+  const RELAX_QUOTES = CFG_NARR.relaxQuotes || [
+    'เอนหลังลงบนโซฟานุ่มๆ พาดเท้าไว้หน้าเตาผิง... ไม่ต้องทำอะไรเลยก็ได้นะในตอนนี้',
+    'นอกหน้าต่างหิมะยังตกเงียบๆ ส่วนในนี้มีแต่แสงไฟอุ่นๆ กับจังหวะหายใจของคุณ',
+    'ปีใหม่ไม่ต้องเริ่มต้นด้วยความเร่งรีบก็ได้ แค่เริ่มต้นด้วยใจที่พักเต็มที่ก็พอแล้ว',
+    'เมื่อไหร่ที่อยากหันไปมองนาฬิกาเวลาจริงของประเทศไทย ค่อยกดปุ่มข้างล่างได้เลยนะ'
+  ];
+  let relaxTimer = null;
+
+  function enterCozyFeetRelax(){
+    scene = 6;
+    setChapter(6);
+    playBellNote(392, 2.8, 0.055);
+    animateCamera(camIn, 0, -82, 1.24, 3400);
+    feetWrap.classList.add('on');
+    let idx = 0;
+    setCaption(RELAX_QUOTES[0]);
+    clearInterval(relaxTimer);
+    relaxTimer = setInterval(()=>{
+      if(scene !== 6){ clearInterval(relaxTimer); return; }
+      idx = (idx + 1) % RELAX_QUOTES.length;
+      setCaption(RELAX_QUOTES[idx]);
+    }, 9000);
+
+    setButtons([
+      { label: '🌬️ หายใจช้าๆ ด้วยกัน', cls: 'soft', onClick: ()=>runSlowBreath(2) },
+      { label: '☕ จิบโกโก้', cls: 'soft', onClick: sipCocoa },
+      { label: '🕰️ หันไปดูนาฬิกาเวลาจริงประเทศไทย →', cls: 'gold', onClick: openThailandClockView }
+    ], 1100);
+  }
+
+  // --- SCENE 7: Real-Time Thailand Countdown (Asia/Bangkok, UTC+7) ---
+  let simTimer = null;
+  let clockOpen = false;
+  let autoMidnightTriggered = false;
+
+  function openThailandClockView(){
+    clearInterval(relaxTimer);
+    clockOpen = true;
+    feetWrap.classList.remove('on');
+    ctaBar.classList.remove('on');
+    ctaBar.innerHTML = '';
+    setCaption('');
+    if(wIn.classList.contains('on')){
+      scene = 7;
+      setChapter(7);
+      inClockHint.style.display = 'block';
+      document.getElementById('winNight').style.opacity = '1';
+      animateCamera(camIn, -280, 105, 1.52, 2900);
+    }
+    cdEl.classList.add('on');
+    refreshAllClocks();
+  }
+
+  document.getElementById('btnCloseCd').addEventListener('click', ()=>{
+    if(simCountdownActive) return;
+    clockOpen = false;
+    cdEl.classList.remove('on');
+    inClockHint.style.display = 'none';
+    if(wIn.classList.contains('on')){
+      enterCozyFeetRelax();
+    }
+  });
+
+  document.getElementById('btnPreview10').addEventListener('click', startSimulated10Seconds);
+  document.getElementById('btnGoFireworks').addEventListener('click', enterScene8Fireworks);
+
+  function startSimulated10Seconds(){
+    if(simTimer) clearInterval(simTimer);
+    simCountdownActive = true;
+    inClockHint.style.display = 'none';
+    document.getElementById('cdBtns').style.display = 'none';
+    document.getElementById('cdNote').textContent = '✨ กำลังจำลอง 10 วินาทีสุดท้ายก่อนเที่ยงคืนประเทศไทย...';
+    let sec = 10;
+
+    function tick(){
+      const sStr = pad2(sec);
+      document.getElementById('cdClock').innerHTML = `00<small>วัน</small>00<small>ชม.</small>00<small>นาที</small>${sStr}<small>วิ</small>`;
+      bigNum.textContent = sec;
+      bigNum.classList.remove('pop'); void bigNum.offsetWidth; bigNum.classList.add('pop');
+      playClockTick(sec <= 3);
+      if(sec > 0 && sec <= 10) playBellNote(sec === 1 ? 880 : 523.25 + (10-sec)*22, 0.9, 0.055);
+      // Sweep grandfather clock gently toward 12:00:00
+      const angle = (360 - sec * 6);
+      document.getElementById('clkSec').setAttribute('transform', `rotate(${angle} 1535 268)`);
+      document.getElementById('clkMin').setAttribute('transform', `rotate(0 1535 268)`);
+      document.getElementById('clkHour').setAttribute('transform', `rotate(0 1535 268)`);
+
+      if(sec <= 0){
+        clearInterval(simTimer);
+        simTimer = null;
+        simCountdownActive = false;
+        bigNum.classList.remove('pop');
+        document.getElementById('cdBtns').style.display = 'flex';
+        onMidnightReached(true);
+      }
+      sec--;
+    }
+    tick();
+    simTimer = setInterval(tick, 1000);
+  }
+
+  function onMidnightReached(wasSimulated=false){
+    [523.25, 659.25, 783.99, 1046.5].forEach((f,i)=>setTimeout(()=>playBellNote(f, 2.5, 0.065), i*160));
+    cdEl.classList.remove('on');
+    clockOpen = false;
+    setCaption(wasSimulated
+      ? '✨ ถึงเวลาจำลอง 00:00 น. แล้ว! ค่อยๆ ลุกไปเปิดประตูชมพลุปีใหม่ 2027 ข้างนอกกัน'
+      : '🎉 00:00 น. เวลาประเทศไทย เข้าสู่ปี 2027 แล้ว! เปิดประตูออกไปดูพลุกันนะ', true);
+    setButtons([
+      { label: '🎆 ค่อยๆ เดินไปเปิดประตูดูพลุปีใหม่', cls: 'gold', onClick: enterScene8Fireworks }
+    ], 500);
+  }
+
+  // Live Thailand clock update loop (runs continuously!)
+  let lastSecTick = -1;
+  function refreshAllClocks(){
+    const ms = nowUtcMs();
+    const bkk = getBangkokParts(ms);
+    const diff = TARGET_UTC_MS - ms;
+    const isNewYear = diff <= 0;
+    const parts = formatBreakdown(diff);
+
+    const thDateStr = `${bkk.day} ${TH_MONTHS_SHORT[bkk.month-1]} ${bkk.yearBE} · ${pad2(bkk.hour)}:${pad2(bkk.minute)}:${pad2(bkk.second)} น.`;
+    const thFullDate = `เวลาประเทศไทย: ${bkk.day} ${TH_MONTHS_FULL[bkk.month-1]} พ.ศ. ${bkk.yearBE} · ${pad2(bkk.hour)}:${pad2(bkk.minute)}:${pad2(bkk.second)} น.`;
+
+    // Start overlay clock
+    document.getElementById('startNowThai').textContent = `🇹🇭 ${thDateStr} (ICT)`;
+    document.getElementById('startCountdown').textContent = isNewYear
+      ? '✨ สวัสดีปีใหม่ 2027 แล้ว!'
+      : `อีก ${parts.days} วัน · ${pad2(parts.hours)}:${pad2(parts.mins)}:${pad2(parts.secs)} สู่ปี 2027`;
+
+    // Top-left discreet pill
+    document.getElementById('thClockPillText').textContent = isNewYear
+      ? `🇹🇭 ปีใหม่ 2027 · ${pad2(bkk.hour)}:${pad2(bkk.minute)}:${pad2(bkk.second)}`
+      : `🇹🇭 ${pad2(bkk.hour)}:${pad2(bkk.minute)}:${pad2(bkk.second)} · อีก ${parts.days}ว ${pad2(parts.hours)}:${pad2(parts.mins)}:${pad2(parts.secs)}`;
+
+    // Analog SVG Grandfather clock hands synced to REAL Thailand time
+    if(!simCountdownActive){
+      const hrAngle = ((bkk.hour % 12) + bkk.minute / 60) * 30;
+      const minAngle = (bkk.minute + bkk.second / 60) * 6;
+      const secAngle = bkk.second * 6;
+      document.getElementById('clkHour').setAttribute('transform', `rotate(${hrAngle.toFixed(2)} 1535 268)`);
+      document.getElementById('clkMin').setAttribute('transform', `rotate(${minAngle.toFixed(2)} 1535 268)`);
+      document.getElementById('clkSec').setAttribute('transform', `rotate(${secAngle} 1535 268)`);
+    }
+
+    // Soft clock tick when viewing the clock in the cabin
+    if(clockOpen && !simCountdownActive && bkk.second !== lastSecTick){
+      playClockTick(parts.totalSec <= 10 && !isNewYear);
+      lastSecTick = bkk.second;
+    }
+
+    // Countdown panel values
+    if(!simCountdownActive){
+      document.getElementById('cdNowThai').textContent = thFullDate;
+      const cdClock = document.getElementById('cdClock');
+      const cdNote = document.getElementById('cdNote');
+      const btnGoFw = document.getElementById('btnGoFireworks');
+      const btnPrev = document.getElementById('btnPreview10');
+
+      if(isNewYear){
+        cdClock.innerHTML = `${parts.days}<small>วัน</small>${pad2(parts.hours)}<small>ชม.</small>${pad2(parts.mins)}<small>นาที</small>${pad2(parts.secs)}<small>วิ</small>`;
+        cdNote.textContent = '🎉 เข้าสู่ปี พ.ศ. ๒๕๗๐ (2027) ตามเวลาประเทศไทยแล้ว! นี่คือเวลาที่คุณก้าวผ่านเข้ามาในปีใหม่';
+        btnGoFw.style.display = 'inline-flex';
+        btnPrev.style.display = 'none';
+        if(!autoMidnightTriggered && clockOpen){
+          autoMidnightTriggered = true;
+          onMidnightReached(false);
+        }
+      } else {
+        cdClock.innerHTML = `${parts.days}<small>วัน</small>${pad2(parts.hours)}<small>ชม.</small>${pad2(parts.mins)}<small>นาที</small>${pad2(parts.secs)}<small>วิ</small>`;
+        btnGoFw.style.display = 'none';
+        btnPrev.style.display = 'inline-flex';
+        if(parts.totalSec <= 10 && clockOpen){
+          bigNum.textContent = parts.totalSec;
+          bigNum.classList.remove('pop'); void bigNum.offsetWidth; bigNum.classList.add('pop');
+          cdNote.textContent = '✨ กำลังนับถอยหลัง 10 วินาทีสุดท้ายตามเวลาจริงของประเทศไทย...';
+        } else {
+          cdNote.textContent = 'นับถอยหลังตรงสู่ 00:00 น. วันที่ 1 มกราคม 2570 (2027) · เปิดไว้รอข้ามปีด้วยกันได้นะ';
+        }
+      }
+    }
+  }
+  setInterval(refreshAllClocks, 250);
+  refreshAllClocks();
+  syncThailandServerClock();
+
+  // --- SCENE 8: Step Back Out into Fireworks & Rising Wish Lanterns ---
+  async function enterScene8Fireworks(){
+    scene = 8;
+    setChapter(8);
+    clockOpen = false;
+    cdEl.classList.remove('on');
+    inClockHint.style.display = 'none';
+    setButtons([]);
+    playDoorCreak();
+    fadeEl.style.opacity = '1';
+    await wait(1350);
+
+    wIn.classList.remove('on');
+    wExt.classList.add('on');
+    exDoor.classList.add('opened');
+    exLightIn.style.opacity = '1';
+    exSpill.style.opacity = '0.72';
+    exBookGroup.style.display = 'block';
+    document.getElementById('vignette').classList.add('night');
+    animateCamera(camExt, 0, 0, 1.04, 2400);
+    setAmbience('night');
+    fxMode = 'fireworks';
+    fadeEl.style.opacity = '0';
+    await wait(900);
+    hnyEl.classList.add('on');
+
+    // Launch a few warm celebratory bursts & lanterns right away
+    for(let i=0;i<3;i++) setTimeout(()=>spawnFireworkBurst(true), i*700);
+    for(let i=0;i<5;i++) setTimeout(()=>spawnSkyLantern(), i*480);
+
+    sayLines(CFG_NARR.fireworksArrive || [
+      'ท้องฟ้าเปิดกว้างต้อนรับปีใหม่ 2027 แล้ว... ลองแตะบนท้องฟ้าเพื่อจุดพลุหรือปล่อยโคมลอยของตัวเองได้นะ',
+      'ข้างประตูไม้ มีสมุดปกเขียว "2026 Recap" ที่เก็บเรื่องราวของคืนนี้วางไว้ให้คุณเปิดอ่านอยู่'
+    ], {
+      night: true,
+      holdMs: 4200,
+      gapMs: 800,
+      onDone: ()=>{
+        if(scene !== 8) return;
+        setButtons([
+          { label: '🏮 ปล่อยโคมลอยเพิ่ม', cls: 'soft', onClick: ()=>{ spawnSkyLantern(); spawnFireworkBurst(true); showWhisper('🏮 โคมลอยพาคำอธิษฐานปี 2027 ของคุณลอยสูงขึ้นไปแล้ว', 3200); } },
+          { label: '📖 เปิดสมุด 2026 Recap', cls: 'gold', onClick: enterScene9Book }
+        ], 600);
+        setTimeout(()=>{ if(scene === 8) setCaption(''); }, 3200);
+      }
+    });
+  }
+
+  exBookGroup.addEventListener('click', ()=>{
+    if(scene === 8) enterScene9Book();
+  });
+
+  // Tap sky during celebration to launch your own firework + wish lantern!
+  document.getElementById('wExt').addEventListener('click', e=>{
+    if(scene !== 8) return;
+    if(e.target.closest('#exBookGroup') || e.target.closest('#exSnowman') || e.target.closest('#exMailbox')) return;
+    initAudio();
+    spawnFireworkBurst(true, e.clientX, Math.min(e.clientY, window.innerHeight*0.58));
+    if(Math.random() < 0.65) spawnSkyLantern(e.clientX);
+  });
+
+  // --- SCENE 9: 2026 Recap Book (Journal Spread + Photo/Video) ---
+  const bookOv = document.getElementById('bookOv');
+  const bookWrap = document.getElementById('bookWrap');
+  const bCover = document.getElementById('bCover');
+  const tabJournal = document.getElementById('tabJournal');
+  const tabMedia = document.getElementById('tabMedia');
+  const spreadJournal = document.getElementById('spreadJournal');
+  const spreadMedia = document.getElementById('spreadMedia');
+  const recapVid = document.getElementById('recapVid');
+  const recapImg = document.getElementById('recapImg');
+  const vidMissing = document.getElementById('vidMissing');
+
+  function populateRecapBook(){
+    document.getElementById('recapGood').textContent = state.goodMemory || 'ได้เติบโต เรียนรู้ และผ่านปี 2026 มาด้วยหัวใจที่แข็งแรงขึ้น';
+    document.getElementById('recapMoodTag').textContent = `ความรู้สึกของปี 2026: ${state.mood2026}`;
+    document.getElementById('recapWish').textContent = state.wish2027 || 'ขอให้ปี 2027 เป็นปีที่ใจดี อบอุ่น และเต็มไปด้วยรอยยิ้มในทุกวัน';
+    document.getElementById('recapWordTag').textContent = `คำนำทางปี 2027: ${state.word2027}`;
+    document.getElementById('recapBurnNote').textContent = state.badMemory
+      ? `สิ่งที่คุณเลือกวางไว้หน้าเตาผิง (“${state.badMemory}”) ได้สลายกลายเป็นแสงอุ่นๆ ไปกับปี 2026 แล้ว คืนนี้คุณเดินเข้าสู่ปี 2027 ได้อย่างเบาสบายขึ้นแล้วนะ`
+      : 'เรื่องราวที่หนักใจของปีเก่าได้สลายกลายเป็นเถ้าถ่านอุ่นๆ แล้ว คืนนี้คุณเริ่มต้นใหม่ได้อย่างเบาสบาย';
+  }
+
+  function enterScene9Book(){
+    scene = 9;
+    hnyEl.classList.remove('on');
+    setButtons([]);
+    populateRecapBook();
+    bookWrap.classList.remove('open');
+    bookOv.classList.add('on');
+    setCaption('ค่อยๆ แตะที่ปกสมุด เพื่อเปิดอ่านบันทึกของปี 2026', true);
+  }
+
+  bCover.addEventListener('click', ()=>{
+    initAudio();
+    playBellNote(523.25, 1.8, 0.055);
+    playPaperRustleSequence();
+    bookWrap.classList.add('open');
+  });
+
+  tabJournal.addEventListener('click', ()=>{
+    tabJournal.classList.add('active'); tabMedia.classList.remove('active');
+    spreadJournal.classList.add('on'); spreadMedia.classList.remove('on');
+  });
+  tabMedia.addEventListener('click', ()=>{
+    tabMedia.classList.add('active'); tabJournal.classList.remove('active');
+    spreadMedia.classList.add('on'); spreadJournal.classList.remove('on');
+  });
+
+  let activeMediaUrl = null;
+  function handleRecapMediaFile(e){
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    if(activeMediaUrl) URL.revokeObjectURL(activeMediaUrl);
+    activeMediaUrl = URL.createObjectURL(file);
+    vidMissing.style.display = 'none';
+    const cmw = document.getElementById('changeMediaWrap');
+    if(cmw) cmw.style.display = 'block';
+    if(file.type.startsWith('video/')){
+      recapImg.style.display = 'none';
+      recapVid.style.display = 'block';
+      recapVid.src = activeMediaUrl;
+      recapVid.play().catch(()=>{});
+    } else {
+      recapVid.pause();
+      recapVid.style.display = 'none';
+      recapImg.style.display = 'block';
+      recapImg.src = activeMediaUrl;
+    }
+  }
+  document.getElementById('recapFileInput').addEventListener('change', handleRecapMediaFile);
+  document.getElementById('recapFileInput2').addEventListener('change', handleRecapMediaFile);
+
+  // Auto-load preset Recap media if set in config.js
+  if(CFG.recapVideoUrl){
+    vidMissing.style.display = 'none';
+    recapImg.style.display = 'none';
+    recapVid.style.display = 'block';
+    recapVid.src = CFG.recapVideoUrl;
+    const cmw = document.getElementById('changeMediaWrap');
+    if(cmw) cmw.style.display = 'block';
+  } else if(CFG.recapImageUrl){
+    vidMissing.style.display = 'none';
+    recapVid.style.display = 'none';
+    recapImg.style.display = 'block';
+    recapImg.src = CFG.recapImageUrl;
+    const cmw = document.getElementById('changeMediaWrap');
+    if(cmw) cmw.style.display = 'block';
+  }
+
+  document.getElementById('btnCloseBook').addEventListener('click', ()=>{
+    recapVid.pause();
+    bookOv.classList.remove('on');
+    scene = 8;
+    hnyEl.classList.add('on');
+    setButtons([
+      { label: '🏮 ปล่อยโคมลอยเพิ่ม', cls: 'soft', onClick: ()=>{ spawnSkyLantern(); spawnFireworkBurst(true); } },
+      { label: '📖 เปิดสมุด 2026 Recap', cls: 'gold', onClick: enterScene9Book },
+      { label: '💌 เปิด Postcard ปีใหม่', cls: 'ghost', onClick: enterScene10Postcard }
+    ], 250);
+  });
+
+  document.getElementById('btnToPostcard').addEventListener('click', ()=>{
+    recapVid.pause();
+    bookOv.classList.remove('on');
+    enterScene10Postcard();
+  });
+
+  // --- SCENE 10: Heirloom Illustrated Postcard with REAL Thai Word Wrapping ---
+  const pcOv = document.getElementById('pcOv');
+  const pcImg = document.getElementById('pcImg');
+
+  function segmentThaiWords(text){
+    if(typeof Intl !== 'undefined' && Intl.Segmenter){
+      const seg = new Intl.Segmenter('th', { granularity: 'word' });
+      return Array.from(seg.segment(text), s => s.segment);
+    }
+    return text.split(/(\s+)/);
+  }
+
+  function wrapThaiCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines=3){
+    const rawParagraphs = String(text).split(/\n+/);
+    const lines = [];
+    for(const para of rawParagraphs){
+      const tokens = segmentThaiWords(para);
+      let line = '';
+      for(const tok of tokens){
+        const test = line + tok;
+        if(ctx.measureText(test).width > maxWidth && line.length > 0){
+          lines.push(line.trimEnd());
+          line = tok.trimStart();
+        } else {
+          line = test;
+        }
+        // Fallback if a single unbroken token exceeds maxWidth
+        if(ctx.measureText(line).width > maxWidth){
+          let chunk = '';
+          for(const ch of Array.from(line)){
+            if(ctx.measureText(chunk + ch).width > maxWidth && chunk){
+              lines.push(chunk);
+              chunk = ch;
+            } else {
+              chunk += ch;
+            }
+          }
+          line = chunk;
+        }
+      }
+      if(line) lines.push(line.trimEnd());
+    }
+    const finalLines = lines.slice(0, maxLines);
+    if(lines.length > maxLines && finalLines.length){
+      let last = finalLines[finalLines.length - 1];
+      while(last.length > 1 && ctx.measureText(last + '…').width > maxWidth){
+        last = last.slice(0, -1);
+      }
+      finalLines[finalLines.length - 1] = last + '…';
+    }
+    finalLines.forEach((ln, idx)=>ctx.fillText(ln, x, y + idx * lineHeight));
+    return y + finalLines.length * lineHeight;
+  }
+
+  const PC_THEMES = {
+    cream: {
+      bg: '#fdf4e3', outer: '#a93028', inner: '#27523c', title: '#8e2b25',
+      sub: '#5c3a21', card: '#f4e5cb', cardBorder: '#dfc59c', text: '#3a2418',
+      accent: '#b45309', stampBg: '#fef3c7', line: '#d9b48a', grain: 'rgba(120,75,30,.03)'
+    },
+    navy: {
+      bg: '#0f1b3d', outer: '#f3c969', inner: '#4a5c94', title: '#ffe7a8',
+      sub: '#d5ddf2', card: '#172753', cardBorder: 'rgba(243,201,105,.32)', text: '#f7f2e8',
+      accent: '#f3c969', stampBg: '#1e3063', line: 'rgba(243,201,105,.32)', grain: 'rgba(255,235,175,.025)'
+    },
+    pine: {
+      bg: '#1c3a2d', outer: '#e8c46e', inner: '#689178', title: '#ffe9b2',
+      sub: '#d9eadf', card: '#244a3a', cardBorder: 'rgba(232,196,110,.32)', text: '#f9f3e7',
+      accent: '#e8c46e', stampBg: '#2e5945', line: 'rgba(232,196,110,.3)', grain: 'rgba(255,248,220,.025)'
+    }
+  };
+
+  function drawPostcardCanvas(){
+    const t = PC_THEMES[state.postcardTheme] || PC_THEMES.cream;
+    const c = document.createElement('canvas');
+    c.width = 1440; c.height = 936;
+    const g = c.getContext('2d');
+
+    g.fillStyle = t.bg;
+    g.fillRect(0, 0, c.width, c.height);
+
+    // Subtle paper grain dots
+    g.fillStyle = t.grain;
+    for(let i=0;i<900;i++){
+      g.fillRect((i*97)%c.width, (i*173)%c.height, 2, 2);
+    }
+
+    // Double heirloom borders
+    g.strokeStyle = t.outer; g.lineWidth = 14;
+    g.strokeRect(28, 28, c.width - 56, c.height - 56);
+    g.strokeStyle = t.inner; g.lineWidth = 3.5;
+    g.strokeRect(48, 48, c.width - 96, c.height - 96);
+
+    // Postage Stamp
+    g.fillStyle = t.stampBg;
+    g.fillRect(1196, 82, 160, 174);
+    g.strokeStyle = t.accent; g.lineWidth = 3;
+    g.setLineDash([7,5]);
+    g.strokeRect(1196, 82, 160, 174);
+    g.setLineDash([]);
+    // Mini cabin silhouette inside stamp
+    g.fillStyle = t.accent;
+    g.beginPath(); g.moveTo(1238, 156); g.lineTo(1276, 124); g.lineTo(1314, 156); g.closePath(); g.fill();
+    g.fillRect(1248, 156, 56, 36);
+    g.fillStyle = t.stampBg; g.fillRect(1270, 170, 12, 22);
+    g.fillStyle = t.title; g.textAlign = 'center';
+    g.font = 'bold 26px Mali, Thonburi, sans-serif';
+    g.fillText('2027', 1276, 222);
+    g.font = '15px Mali, Thonburi, sans-serif';
+    g.fillText('THAILAND', 1276, 244);
+
+    // Circular postmark cancel
+    g.save();
+    g.strokeStyle = t.line; g.lineWidth = 2;
+    g.beginPath(); g.arc(1148, 168, 46, 0, Math.PI*2); g.stroke();
+    g.fillStyle = t.sub; g.font = '12px Mali, sans-serif';
+    g.fillText('BANGKOK', 1148, 160);
+    g.fillText('01·01·2570', 1148, 178);
+    g.restore();
+
+    // Header
+    g.textAlign = 'left';
+    g.fillStyle = t.title;
+    g.font = 'bold 54px Mali, Thonburi, sans-serif';
+    g.fillText('Happy New Year 2027 ✨', 92, 140);
+    g.fillStyle = t.sub;
+    g.font = '25px Mali, Thonburi, sans-serif';
+    g.fillText('ขอให้ปี พ.ศ. ๒๕๗๐ เป็นปีที่ใจดี อบอุ่น และค่อยๆ เติบโตอย่างสงบในทุกวัน', 92, 192);
+
+    // Divider
+    g.strokeStyle = t.line; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(92, 232); g.lineTo(1090, 232); g.stroke();
+
+    // Content boxes
+    const goodTxt = state.goodMemory || 'ได้เติบโต เรียนรู้ และผ่านปี 2026 มาอย่างอบอุ่น';
+    const burnTxt = state.showBurnOnCard
+      ? `${state.badMemory || 'ความเหนื่อยล้าในปีเก่า'} (ปล่อยลงเตาผิงแล้ว 🔥)`
+      : 'ความเหนื่อยล้าและเรื่องที่หนักใจทั้งหมดได้สลายกลายเป็นแสงอุ่นๆ ในเตาผิงแล้ว 🔥';
+    const wishTxt = state.wish2027 || 'มีความสุข สุขภาพกายใจแข็งแรง และสมหวังในสิ่งที่ตั้งใจ';
+
+    const sections = [
+      { title: `🌟 ความทรงจำที่ทำให้ยิ้มได้ในปี 2026  ·  ${state.mood2026}`, body: goodTxt, y: 274 },
+      { title: '🔥 สิ่งที่ปล่อยวางไว้หน้าเตาผิงปี 2026', body: burnTxt, y: 454 },
+      { title: `🌱 คำอธิษฐานปี 2027  ·  คำนำทาง: “${state.word2027}”`, body: wishTxt, y: 634 }
+    ];
+
+    sections.forEach(sec=>{
+      g.fillStyle = t.card;
+      g.strokeStyle = t.cardBorder; g.lineWidth = 2;
+      g.beginPath(); g.roundRect(92, sec.y, 1256, 152, 14); g.fill(); g.stroke();
+
+      g.fillStyle = t.title;
+      g.font = 'bold 23px Mali, Thonburi, sans-serif';
+      g.fillText(sec.title, 126, sec.y + 44);
+
+      g.fillStyle = t.text;
+      g.font = '24px Mali, Thonburi, sans-serif';
+      wrapThaiCanvasText(g, sec.body, 126, sec.y + 88, 1188, 36, 2);
+    });
+
+    // Footer Signature
+    const bkk = getBangkokParts(nowUtcMs());
+    g.fillStyle = t.sub; g.font = '18px Mali, sans-serif'; g.textAlign = 'left';
+    g.fillText(`บันทึกไว้เมื่อ ${bkk.day} ${TH_MONTHS_SHORT[bkk.month-1]} ${bkk.yearBE} · เวลาประเทศไทย`, 92, 858);
+
+    g.fillStyle = t.title; g.font = 'bold 26px Mali, Thonburi, sans-serif'; g.textAlign = 'right';
+    g.fillText(`ด้วยรักและความหวังดี: ${state.signerName}`, 1348, 858);
+
+    return c.toDataURL('image/png');
+  }
+
+  let latestPostcardUrl = '';
+  async function renderAndShowPostcard(){
+    if(document.fonts && document.fonts.ready){
+      try{ await document.fonts.ready; }catch(_){}
+    }
+    latestPostcardUrl = drawPostcardCanvas();
+    pcImg.src = latestPostcardUrl;
+    pcOv.classList.add('on');
+  }
+
+  async function enterScene10Postcard(){
+    scene = 10;
+    setChapter(8);
+    setCaption('โปสการ์ดที่ระลึกส่งท้ายปี 2026 ต้อนรับปี 2027 ของคุณ', true);
+    await renderAndShowPostcard();
+  }
+
+  document.querySelectorAll('.theme-pill[data-theme]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      document.querySelectorAll('.theme-pill[data-theme]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      state.postcardTheme = btn.dataset.theme;
+      await renderAndShowPostcard();
+    });
+  });
+
+  const btnToggleBurn = document.getElementById('btnToggleBurnOnCard');
+  btnToggleBurn.addEventListener('click', async ()=>{
+    state.showBurnOnCard = !state.showBurnOnCard;
+    btnToggleBurn.textContent = state.showBurnOnCard ? '🙈 ซ่อนข้อความที่เผา' : '👁️ แสดงเรื่องที่เผาบนการ์ด';
+    await renderAndShowPostcard();
+  });
+
+  document.getElementById('btnDownloadPc').addEventListener('click', ()=>{
+    if(!latestPostcardUrl) return;
+    const a = document.createElement('a');
+    a.href = latestPostcardUrl;
+    a.download = 'the-cozy-transition-2027.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    showWhisper('💾 กำลังดาวน์โหลดโปสการ์ด 2027 ของคุณ...', 3000);
+  });
+
+  document.getElementById('btnEditName').addEventListener('click', ()=>{
+    pcOv.classList.remove('on');
+    openPaperStep(4);
+  });
+
+  document.getElementById('btnCopyWish').addEventListener('click', async ()=>{
+    const msg = `Happy New Year 2027 (พ.ศ. ๒๕๗๐) ✨\nคำนำทางปีใหม่: ${state.word2027}\nคำอธิษฐาน: ${state.wish2027 || 'ขอให้ปีนี้ใจดี อบอุ่น และเต็มไปด้วยรอยยิ้มในทุกวัน'}\n— ${state.signerName}`;
+    try{
+      await navigator.clipboard.writeText(msg);
+      showWhisper('📋 คัดลอกข้อความอวยพรเรียบร้อยแล้ว', 3000);
+    }catch(_){
+      showWhisper('คัดลอกไม่สำเร็จในเบราว์เซอร์นี้ ลองกดบันทึกเป็นรูปภาพแทนนะ', 3600);
+    }
+  });
+
+  document.getElementById('btnBackToSky').addEventListener('click', ()=>{
+    pcOv.classList.remove('on');
+    scene = 8;
+    hnyEl.classList.add('on');
+    setButtons([
+      { label: '🏮 ปล่อยโคมลอยเพิ่ม', cls: 'soft', onClick: ()=>{ spawnSkyLantern(); spawnFireworkBurst(true); } },
+      { label: '📖 เปิดสมุด 2026 Recap', cls: 'gold', onClick: enterScene9Book },
+      { label: '💌 ดูโปสการ์ดอีกครั้ง', cls: 'ghost', onClick: enterScene10Postcard }
+    ], 250);
+  });
+
+  document.getElementById('btnReplay').addEventListener('click', ()=>{
+    pcOv.classList.remove('on');
+    hnyEl.classList.remove('on');
+    enterScene1();
+  });
+
+  /* ===== 6. PAINTERLY CANVAS FX: SNOW, EMBERS, SHOOTING STARS, LANTERNS & FIREWORKS ===== */
+  const fxCanvas = document.getElementById('fx');
+  const fctx = fxCanvas.getContext('2d');
+  let W = 0, H = 0;
+
+  function resizeFx(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    fxCanvas.width = Math.floor(W * dpr);
+    fxCanvas.height = Math.floor(H * dpr);
+    fxCanvas.style.width = W + 'px';
+    fxCanvas.style.height = H + 'px';
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeFx();
+  window.addEventListener('resize', resizeFx);
+
+  const flakes = Array.from({length: 78}, ()=>({
+    x: Math.random()*window.innerWidth,
+    y: Math.random()*window.innerHeight,
+    r: Math.random()*2.5 + 0.9,
+    vy: Math.random()*0.62 + 0.25,
+    vx: (Math.random()-0.5)*0.32,
+    sway: Math.random()*Math.PI*2
+  }));
+
+  const motes = Array.from({length: 34}, ()=>({
+    x: Math.random()*window.innerWidth,
+    y: Math.random()*window.innerHeight,
+    r: Math.random()*2.2 + 0.8,
+    vy: -(Math.random()*0.35 + 0.12),
+    vx: (Math.random()-0.5)*0.22,
+    phase: Math.random()*Math.PI*2
+  }));
+
+  const sparks = [];
+  const lanterns = [];
+  const shootingStars = [];
+  let lastBurst = 0;
+  let lastLantern = 0;
+
+  function spawnShootingStar(){
+    shootingStars.push({
+      x: W * (0.2 + Math.random()*0.6),
+      y: H * (0.06 + Math.random()*0.22),
+      vx: 6.5 + Math.random()*3.5,
+      vy: 2.2 + Math.random()*1.4,
+      life: 1
+    });
+  }
+
+  function spawnSkyLantern(x){
+    lanterns.push({
+      x: (typeof x === 'number') ? x : W * (0.12 + Math.random()*0.76),
+      y: H + 30,
+      vy: 0.42 + Math.random()*0.38,
+      drift: (Math.random()-0.5)*0.28,
+      size: 10 + Math.random()*11,
+      sway: Math.random()*Math.PI*2,
+      alpha: 0.92
+    });
+  }
+
+  function spawnFireworkBurst(soft=false, customX, customY){
+    const cx = (typeof customX === 'number') ? customX : W * (0.14 + Math.random()*0.72);
+    const cy = (typeof customY === 'number') ? customY : H * (0.1 + Math.random()*0.4);
+    const palettes = [
+      ['#ffe8a3','#ffd166','#fff6da'],
+      ['#ffb4a2','#ffd6a5','#ff8a5b'],
+      ['#9bf6ff','#caffbf','#fff6da'],
+      ['#f9c6d4','#ffe7a8','#ffffff']
+    ];
+    const pal = palettes[Math.floor(Math.random()*palettes.length)];
+    const count = 42;
+    for(let i=0;i<count;i++){
+      const a = (Math.PI*2*i)/count + (Math.random()-0.5)*0.08;
+      const sp = (0.9 + Math.random()*2.6) * (soft ? 0.92 : 1.1);
+      sparks.push({
+        x: cx, y: cy, px: cx, py: cy,
+        vx: Math.cos(a)*sp,
+        vy: Math.sin(a)*sp,
+        alpha: 1,
+        decay: 0.008 + Math.random()*0.007,
+        color: pal[i % pal.length]
+      });
+    }
+    playFireworkPop(soft);
+  }
+
+  function loopFX(ts){
+    fctx.clearRect(0, 0, W, H);
+
+    // Shooting stars (occasional gentle surprise outdoors)
+    if((fxMode === 'snow' || fxMode === 'fireworks') && Math.random() < 0.0009){
+      spawnShootingStar();
+    }
+    for(let i=shootingStars.length-1; i>=0; i--){
+      const st = shootingStars[i];
+      st.x += st.vx; st.y += st.vy; st.life -= 0.016;
+      if(st.life <= 0){ shootingStars.splice(i,1); continue; }
+      const grad = fctx.createLinearGradient(st.x, st.y, st.x-st.vx*12, st.y-st.vy*12);
+      grad.addColorStop(0, `rgba(255,244,210,${st.life})`);
+      grad.addColorStop(1, 'rgba(255,244,210,0)');
+      fctx.strokeStyle = grad; fctx.lineWidth = 2;
+      fctx.beginPath(); fctx.moveTo(st.x, st.y); fctx.lineTo(st.x-st.vx*12, st.y-st.vy*12); fctx.stroke();
+    }
+
+    if(fxMode === 'snow'){
+      fctx.fillStyle = 'rgba(255,250,240,0.72)';
+      flakes.forEach(f=>{
+        f.sway += 0.012;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.sway)*0.18;
+        if(f.y > H + 6) f.y = -6;
+        if(f.x > W + 6) f.x = -6;
+        if(f.x < -6) f.x = W + 6;
+        fctx.beginPath();
+        fctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+        fctx.fill();
+      });
+    } else if(fxMode === 'embers'){
+      motes.forEach(m=>{
+        m.phase += 0.018;
+        m.y += m.vy;
+        m.x += m.vx + Math.sin(m.phase)*0.16;
+        if(m.y < -8){ m.y = H + 8; m.x = Math.random()*W; }
+        const a = 0.22 + 0.35 * (0.5 + 0.5*Math.sin(m.phase));
+        fctx.fillStyle = `rgba(255,212,135,${a.toFixed(2)})`;
+        fctx.beginPath();
+        fctx.arc(m.x, m.y, m.r, 0, Math.PI*2);
+        fctx.fill();
+      });
+    } else if(fxMode === 'fireworks'){
+      // Slow, poetic rhythm instead of frantic blasts
+      if(ts - lastBurst > 2200){
+        spawnFireworkBurst(true);
+        lastBurst = ts;
+      }
+      if(ts - lastLantern > 3400 && lanterns.length < 18){
+        spawnSkyLantern();
+        lastLantern = ts;
+      }
+      // Draw rising sky lanterns
+      for(let i=lanterns.length-1; i>=0; i--){
+        const l = lanterns[i];
+        l.sway += 0.01;
+        l.y -= l.vy;
+        l.x += l.drift + Math.sin(l.sway)*0.22;
+        if(l.y < -50){ lanterns.splice(i, 1); continue; }
+        const glow = fctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.size*2.4);
+        glow.addColorStop(0, 'rgba(255,218,132,0.55)');
+        glow.addColorStop(1, 'rgba(255,150,50,0)');
+        fctx.fillStyle = glow;
+        fctx.beginPath(); fctx.arc(l.x, l.y, l.size*2.4, 0, Math.PI*2); fctx.fill();
+
+        fctx.fillStyle = '#ffcf75';
+        fctx.beginPath();
+        fctx.roundRect(l.x - l.size*0.42, l.y - l.size*0.55, l.size*0.84, l.size*1.05, 4);
+        fctx.fill();
+      }
+      // Draw painterly sparks with subtle trail
+      for(let i=sparks.length-1; i>=0; i--){
+        const s = sparks[i];
+        s.px = s.x; s.py = s.y;
+        s.x += s.vx; s.y += s.vy;
+        s.vx *= 0.988; s.vy = s.vy*0.988 + 0.024;
+        s.alpha -= s.decay;
+        if(s.alpha <= 0){ sparks.splice(i, 1); continue; }
+        fctx.globalAlpha = Math.max(0, s.alpha);
+        fctx.strokeStyle = s.color;
+        fctx.lineWidth = 2.2;
+        fctx.beginPath(); fctx.moveTo(s.px, s.py); fctx.lineTo(s.x, s.y); fctx.stroke();
+      }
+      fctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(loopFX);
+  }
+  requestAnimationFrame(loopFX);
+})();
+</script>
+</body>
+</html>
