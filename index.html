@@ -812,6 +812,10 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 .link-btn{background:none;border:0;color:var(--gold2);opacity:.72;font-size:12px;text-decoration:underline;margin-top:10px;cursor:pointer;font-family:inherit}
 .link-btn:hover{opacity:1}
 #tvStandby{padding:clamp(6px,2%,12px);gap:clamp(3px,1.5%,7px);overflow:hidden}
+#tvCorner{pointer-events:none}
+body.tv-unlocked #tvCorner{pointer-events:auto}
+#discCueRing{opacity:0;transition:opacity .6s ease}
+body.tv-unlocked #discCueRing{opacity:1}
 #tvPostcardBtn,#tvStandbySkip,#tvExitFsBtn{display:none}
 body.finale-mode #tvPostcardBtn{display:inline-flex}
 body.finale-mode #tvStandbySkip{display:inline-flex;margin-top:4px}
@@ -1771,7 +1775,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   </div>
 </div>
 
-<script src="./config.js"></script>
+<script src="./config.js?v=2027-4"></script>
 <script>
 (function(){
   'use strict';
@@ -1989,11 +1993,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
         return null;
       }
     };
-    let off = await tryFetch('https://timeapi.io/api/time/current/zone?timeZone=Asia/Bangkok', async r=>{
-      const j = await r.json();
-      return (j && j.dateTime) ? Date.parse(j.dateTime + '+07:00') : null;
-    });
-    if(off === null && (location.protocol === 'http:' || location.protocol === 'https:')){
+    let off = null;
+    if(location.protocol === 'http:' || location.protocol === 'https:'){
       off = await tryFetch(location.href.split('#')[0], async r=>{
         const d = r.headers.get('Date');
         return d ? Date.parse(d) : null;
@@ -2988,6 +2989,12 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   let hcOn = false;            // homecoming theme playing
   let tvUnlocked = false;      // TV corner is locked until Countdown has been passed
   let tvFullscreen = false;    // true while video is zoomed smoothly into fullscreen
+  let letterDone = false;      // true once the user finishes the 4-step letter
+  let letterBusy = false;      // guard against double-tapping the envelope
+  function setTvUnlocked(v){
+    tvUnlocked = !!v;
+    document.body.classList.toggle('tv-unlocked', tvUnlocked);
+  }
   function clearShowTimers(){
     showTimers.forEach(id => clearTimeout(id));
     showTimers = [];
@@ -3206,7 +3213,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     document.getElementById('vignette').classList.remove('night', 'hush');
     animateCamera(camIn, 0, -18, 1.04, skipIntro ? 2000 : 2800);
     inMugHint.style.display = 'none';
-    inEnvHint.style.display = 'none';
+    inEnvHint.style.display = 'block';
     tvControls.classList.remove('on');
     updateEdgeButtons();
     syncTvOverlayRect();
@@ -3229,17 +3236,17 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       'ข้างนอกหิมะยังโปรยเบาๆ แต่ตรงนี้มีเสียงฟืนแตก กลิ่นโกโก้ร้อน และเจ้าแมวขดตัวหลับอยู่',
       'ลองแตะจิบโกโก้ ลูบหัวน้องแมว หรือพักหายใจตรงนี้ก่อนก็ได้นะ... ไม่ต้องรีบเลย'
     ], {
-      holdMs: 4000,
-      gapMs: 750,
+      holdMs: 3200,
+      gapMs: 620,
       onDone: ()=>{
         if(scene !== 2) return;
-        animateCamera(camIn, 110, -64, 1.22, 2600);
+        animateCamera(camIn, 110, -64, 1.22, 2400);
         inMugHint.style.display = 'block';
         inEnvHint.style.display = 'block';
         setButtons([
           { label: 'จิบโกโก้อุ่นๆ', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
           { label: 'เปิดซองจดหมาย', icon: 'mail', cls: 'gold', onClick: pickUpLetter }
-        ], 500);
+        ], 350);
       }
     });
   }
@@ -3376,7 +3383,9 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     openThailandClockView();
   });
   document.getElementById('inEnv').addEventListener('click', ()=>{
-    if(scene === 2) pickUpLetter();
+    if(wIn.classList.contains('on') && !inTvCorner && !panel.classList.contains('on') && !clockOpen && !finaleBusy){
+      pickUpLetter();
+    }
   });
 
   let letterResumeStep = 1;
@@ -3390,18 +3399,21 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     inMugHint.style.display = 'block';
     inEnvHint.style.display = 'block';
     setCaption('วางจดหมายไว้ตรงนี้ก่อนก็ได้นะ... ไว้พร้อมเมื่อไหร่ค่อยกลับมาเขียนต่อ');
-    setButtons([
+    const restBtns = [
       { label: 'จิบโกโก้อุ่นๆ', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
-      { label: 'เขียนจดหมายต่อ', icon: 'mail', cls: 'gold', onClick: pickUpLetter },
-      tvUnlocked
-        ? { label: 'ไปมุมทีวี', icon: 'tv', cls: 'soft', onClick: panToTvCorner }
-        : { label: 'ดูนาฬิกานับถอยหลัง', icon: 'clock', cls: 'soft', onClick: openThailandClockView }
-    ], 400);
+      { label: 'เขียนจดหมายต่อ', icon: 'mail', cls: 'gold', onClick: pickUpLetter }
+    ];
+    if(tvUnlocked) restBtns.push({ label: 'ไปมุมทีวี', icon: 'tv', cls: 'soft', onClick: panToTvCorner });
+    else if(letterDone) restBtns.push({ label: 'ดูนาฬิกานับถอยหลัง', icon: 'clock', cls: 'soft', onClick: openThailandClockView });
+    setButtons(restBtns, 400);
     updateEdgeButtons();
   }
 
   async function pickUpLetter(){
-    if(scene !== 2) return;
+    if(letterBusy || !wIn.classList.contains('on') || inTvCorner || panel.classList.contains('on') || clockOpen || finaleBusy) return;
+    letterBusy = true;
+    clearInterval(relaxTimer);
+    feetWrap.classList.remove('on');
     cancelCocoaSip();
     inEnvHint.style.display = 'none';
     inMugHint.style.display = 'none';
@@ -3415,6 +3427,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     playPaperRustleSequence();
     handEl.style.opacity = '0';
     await wait(440);
+    letterBusy = false;
     openPaperStep(letterResumeStep);
   }
 
@@ -3484,6 +3497,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   function openPaperStep(step){
+    letterBusy = false;
     paperStep = step;
     setCaption('');
     paperBox.style.visibility = '';
@@ -3958,6 +3972,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       // Hope → Countdown/Relax
       state.wish2027 = val;
       saveState();
+      letterDone = true;
       letterResumeStep = 1;
       panel.classList.remove('on');
       await floatKeepsakeOrb(paperBox, 700, 290, 'ส่งจดหมายถึงปี 2027 เก็บไว้ข้างดวงดาวแล้ว');
@@ -4084,12 +4099,16 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
     // Simultaneously expand the TV screen overlay smoothly into full viewport
     tvCinemaBackdrop.classList.add('on');
-    tvScreenOverlay.classList.add('visible', 'fs-anim', 'fullscreen');
-    tvScreenOverlay.style.left = '0px';
-    tvScreenOverlay.style.top = '0px';
-    tvScreenOverlay.style.width = `${window.innerWidth}px`;
-    tvScreenOverlay.style.height = `${window.innerHeight}px`;
-    tvScreenOverlay.style.borderRadius = '0px';
+    tvScreenOverlay.classList.add('visible', 'fs-anim');
+    requestAnimationFrame(()=>{
+      if(!tvFullscreen) return;
+      tvScreenOverlay.classList.add('fullscreen');
+      tvScreenOverlay.style.left = '0px';
+      tvScreenOverlay.style.top = '0px';
+      tvScreenOverlay.style.width = `${window.innerWidth}px`;
+      tvScreenOverlay.style.height = `${window.innerHeight}px`;
+      tvScreenOverlay.style.borderRadius = '0px';
+    });
     wakeFsControls();
   }
 
@@ -4136,6 +4155,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   function syncTvOverlayRect(){
     if(tvFullscreen){
+      if(!tvScreenOverlay.classList.contains('fullscreen')) return;
       tvScreenOverlay.style.left = '0px';
       tvScreenOverlay.style.top = '0px';
       tvScreenOverlay.style.width = `${window.innerWidth}px`;
@@ -4167,7 +4187,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     const width = Math.abs(s2.x - s1.x);
     const height = Math.abs(s2.y - s1.y);
 
-    const onScreen = (left + width > 0 && left < window.innerWidth && width > 20 && inTvCorner);
+    const onScreen = (left + width > 0 && left < window.innerWidth && width > 20 && inTvCorner && tvUnlocked);
     tvScreenOverlay.style.left = `${left.toFixed(1)}px`;
     tvScreenOverlay.style.top = `${top.toFixed(1)}px`;
     tvScreenOverlay.style.width = `${width.toFixed(1)}px`;
@@ -4557,7 +4577,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
     const relaxBtns = [
       { label: 'หายใจช้าๆ ด้วยกัน', icon: 'wind', cls: 'soft', onClick: ()=>runSlowBreath(2) },
-      { label: 'จิบโกโก้', icon: 'coffee', cls: 'soft', onClick: sipCocoa }
+      { label: 'จิบโกโก้', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
+      { label: 'แก้ไขจดหมาย', icon: 'mail', cls: 'soft', onClick: pickUpLetter }
     ];
     if(tvUnlocked) relaxBtns.push({ label: 'มุมทีวี', icon: 'tv', cls: 'soft', onClick: panToTvCorner });
     relaxBtns.push({ label: 'ดูนาฬิกาเวลาประเทศไทย', icon: 'clock', cls: 'gold', trailIcon: 'arrow-right', onClick: openThailandClockView });
@@ -4581,6 +4602,15 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   function openThailandClockView(){
+    if(!wIn.classList.contains('on')){
+      showWhisper('เดินเข้าบ้านอุ่นๆ ก่อนนะ แล้วค่อยมานั่งรอเคานต์ดาวน์ด้วยกัน', 3600, 'home');
+      return;
+    }
+    if(!letterDone && !finaleMode){
+      inEnvHint.style.display = 'block';
+      showWhisper('เปิดซองจดหมายบนโต๊ะเขียนส่งท้ายปีก่อนนะ แล้วค่อยไปเคานต์ดาวน์ด้วยกัน', 4200, 'mail');
+      return;
+    }
     cancelCocoaSip();
     clearInterval(relaxTimer);
     if(inTvCorner || tvFullscreen){
@@ -4613,7 +4643,10 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     inClockHint.style.display = 'none';
     updateEdgeButtons();
     if(finaleMode){ panToTvCorner(); return; }
-    if(wIn.classList.contains('on')) enterCozyFeetRelax();
+    if(wIn.classList.contains('on')){
+      if(letterDone) enterCozyFeetRelax();
+      else enterScene2(true);
+    }
   });
   document.getElementById('btnPreview10').addEventListener('click', startSimulated10Seconds);
   document.getElementById('btnGoFireworks').addEventListener('click', ()=>enterScene8Fireworks(true));
@@ -4665,7 +4698,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       nyState = 'MOMENT';
       if(finaleMode || finaleBusy) return; // already walking home / sitting at the TV
     }
-    tvUnlocked = true;
+    setTvUnlocked(true);
     cdEl.classList.remove('on');
     clockOpen = false;
     updateEdgeButtons();
@@ -4857,7 +4890,10 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   function resetFinale(){
     cancelCocoaSip();
     exitTvFullscreen(true);
-    tvUnlocked = false;
+    letterDone = false;
+    letterBusy = false;
+    letterResumeStep = 1;
+    setTvUnlocked(false);
     finaleMode = false; finaleBusy = false; finalePcPending = false; walkSkip = false; fwAutoLaunch = true;
     walkToken++;
     stopHomecomingMusic();
@@ -4926,7 +4962,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     initAudio();
     const token = ++walkToken;
     const alive = ()=> token === walkToken;
-    tvUnlocked = true;
+    setTvUnlocked(true);
     finaleBusy = true; finaleMode = true; walkSkip = false; fwAutoLaunch = false;
     document.body.classList.add('finale-mode');
     clearShowTimers();
