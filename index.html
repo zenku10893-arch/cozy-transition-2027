@@ -69,7 +69,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 }
 .world.on{opacity:1;pointer-events:auto;visibility:visible}
 .world svg{width:100%;height:100%;display:block}
-#camExt{transform-box:view-box;transform-origin:800px 450px;will-change:transform}
+#extHillsBg,#camExt{transform-box:view-box;transform-origin:800px 450px;will-change:transform}
 #camIn{transform-box:view-box;transform-origin:1200px 450px;will-change:transform}
 .tap{cursor:pointer;transition:filter .3s ease}
 .tap:hover{filter:brightness(1.09)}
@@ -909,7 +909,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     <circle cx="44" cy="9" r="1.6" fill="#5a341e"/>
   </pattern>
 </defs>
-<g id="camExt">
+<!-- Layer 1: Distant night sky, stars, aurora & moon (always calm & steady) -->
+<g id="extSkyBg">
   <!-- Sky & aurora -->
   <rect x="-900" y="-900" width="3400" height="2900" fill="url(#gExSky)"/>
   <!-- Dynamic firework sky illumination -->
@@ -931,11 +932,16 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     <ellipse cx="390" cy="204" rx="90" ry="18"/>
     <ellipse cx="1160" cy="290" rx="160" ry="20"/>
   </g>
+</g>
+<!-- Layer 2: Distant hills & pines (gentle 25% depth parallax, zero bob/tilt) -->
+<g id="extHillsBg">
   <!-- Distant rolling hills & pine forest -->
   <path d="M-900 660 Q-320 555 180 612 T920 594 T1620 610 T2500 658 V1000 H-900Z" fill="#2a294d"/>
   <path d="M-900 692 Q-80 622 460 662 T1380 644 T2500 688 V1000 H-900Z" fill="#35345c" opacity=".72"/>
   <g id="exPines"></g>
-
+</g>
+<!-- Layer 3: Foreground snow yard, cabin, door, snowman & mailbox -->
+<g id="camExt">
   <!-- Snow ground & stone path -->
   <path d="M-900 706 Q320 664 800 676 T2500 708 V2000 H-900Z" fill="url(#gSnow)"/>
   <!-- Firework illumination reflected on snow -->
@@ -2189,8 +2195,12 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     }, 700);
 
     startCozyMusicLoop();
+    startHomecomingMusic();
     setAmbience(currentAmbience === 'none' ? 'ext' : currentAmbience);
   }
+  ['pointerdown', 'keydown'].forEach(ev=>{
+    document.addEventListener(ev, ()=>{ initAudio(); }, { once:true, passive:true });
+  });
 
   function updateMasterGain(){
     if(!actx || !masterBus) return;
@@ -2682,9 +2692,16 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   function updateHomeBus(){
     if(!actx || !homeBus) return;
-    const target = hcOn ? (musicOn ? 1 : 0) * (musicDuck < 1 ? 0 : 1) * 0.95 : 0;
-    const tc = (hcOn && musicDuck < 1) ? 0.35 : (hcOn ? 1.4 : 0.7);
-    homeBus.gain.setTargetAtTime(Math.max(0.0001, target), actx.currentTime, tc);
+    let level = 0;
+    if(hcOn && musicOn){
+      if(musicDuck < 1) level = 0;                      // silent while unmuted TV video plays
+      else if(currentAmbience === 'hush') level = 0.14; // tender whisper during 10s countdown
+      else if(scene === 8) level = 0.42;                // softer underneath booming fireworks
+      else if(finaleMode) level = 0.95;                 // full warm swell walking home & postcard
+      else level = 0.62;                                // gentle cozy underscore right from the start
+    }
+    const tc = (hcOn && musicDuck < 1) ? 0.35 : 1.1;
+    homeBus.gain.setTargetAtTime(Math.max(0.0001, level), actx.currentTime, tc);
   }
 
   function startHomecomingMusic(){
@@ -2722,7 +2739,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     audioBtn.classList.toggle('off', muted);
     masterVolPct.textContent = muted ? '0%' : `${Math.round(masterVolume * 100)}%`;
     apMusicToggle.classList.toggle('active', musicOn);
-    setBtnContent(apMusicToggle, 'music', musicOn ? 'เพลงกล่องดนตรี: เปิด' : 'เพลงกล่องดนตรี: ปิด');
+    setBtnContent(apMusicToggle, 'music', musicOn ? 'เพลงบรรเลง: เปิด' : 'เพลงบรรเลง: ปิด');
     apMuteToggle.classList.toggle('active', muted);
     setBtnContent(apMuteToggle, muted ? 'volume-x' : 'volume-2', muted ? 'ปิดเสียงทั้งหมดอยู่' : 'ปิดเสียงทั้งหมด');
     document.getElementById('inVinyl').classList.toggle('record-paused', !musicOn || muted);
@@ -2733,8 +2750,9 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(!throttle('music', 600)) return;
     initAudio();
     musicOn = !musicOn;
+    updateHomeBus();
     syncAudioUI();
-    showWhisper(musicOn ? 'เปิดเสียงกล่องดนตรีเบาๆ แล้ว' : 'พักเสียงกล่องดนตรีไว้ชั่วคราว');
+    showWhisper(musicOn ? 'เปิดเพลงบรรเลงเบาๆ แล้ว' : 'พักเพลงบรรเลงไว้ชั่วคราว');
   });
   audioBtn.addEventListener('click', e=>{
     e.stopPropagation();
@@ -2857,10 +2875,20 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   let currentCamIn = { tx:0, ty:0, scale:1 };
   let tvTrackRaf = null;
+  function syncExtParallax(tx, ty, scale, dur=0){
+    const bg = document.getElementById('extHillsBg');
+    if(!bg) return;
+    const p = 0.25;
+    bg.style.transition = dur > 0 ? `transform ${dur}ms cubic-bezier(.26,.72,.28,1)` : 'none';
+    bg.style.transform = `translate(${(tx*p).toFixed(2)}px, ${(ty*p).toFixed(2)}px) scale(${(1 + (scale - 1)*p).toFixed(4)})`;
+  }
+
   function animateCamera(camGroup, tx, ty, scale, dur=2400){
     if(camGroup === camIn){
       currentCamIn = { tx, ty, scale };
       startTvTracking(dur + 200);
+    } else if(camGroup === camExt){
+      syncExtParallax(tx, ty, scale, dur);
     }
     camGroup.style.transition = `transform ${dur}ms cubic-bezier(.26,.72,.28,1)`;
     camGroup.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
@@ -3106,7 +3134,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       await firstPersonWalk(camExt, [
         { tx:0, ty:0, s:1.0 },
         { tx:0, ty:-145, s:1.58 }
-      ], 2600, { token, bob:7, sway:0.35, stepMs:720, onStep:()=>playSnowSteps(1) });
+      ], 2600, { token, bob:3, stepMs:740, onStep:()=>playSnowSteps(1) });
       if(!alive()) return;
     }
     playDoorCreak();
@@ -3124,7 +3152,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       startPt,
       { tx:0, ty:-440, s:2.62 },
       { tx:0, ty:-900, s:4.4 }
-    ], 3400, { token, bob:8, sway:0.38, stepMs:720, onStep:()=>playSnowSteps(1) });
+    ], 3400, { token, bob:3.5, stepMs:740, onStep:()=>playSnowSteps(1) });
     await wait(2250);
     if(!alive()) return;
     fadeEl.classList.add('warm');
@@ -3148,7 +3176,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     await firstPersonWalk(camIn, [
       { tx:360, ty:-12, s:1.18 },
       { tx:0, ty:-18, s:1.04 }
-    ], 2400, { token, bob:6, sway:0.3, stepMs:760, onStep:()=>playWoodStep() });
+    ], 2400, { token, bob:2, stepMs:780, onStep:()=>playWoodStep() });
     fadeEl.classList.remove('warm');
     if(!alive()) return;
     enterScene2();
@@ -4782,7 +4810,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     // (Re)entering the sky always ends any finale in progress
     walkToken++;
     finaleMode = false; finaleBusy = false; finalePcPending = false; walkSkip = false; fwAutoLaunch = true;
-    stopHomecomingMusic();
+    updateHomeBus();
     document.body.classList.remove('finale-mode', 'tv-mode');
     setSkipHandler(null);
     fireEl.classList.remove('flare');
@@ -4822,6 +4850,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       extCamWalked = false;
       camExt.style.transition = 'none';
       camExt.style.transform = 'translate(0px, 12px) scale(1)';
+      syncExtParallax(0, 12, 1, 0);
       void camExt.getBoundingClientRect();
     }
     animateCamera(camExt, 0, 12, 1.0, 2200);
@@ -4879,7 +4908,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     setTvUnlocked(false);
     finaleMode = false; finaleBusy = false; finalePcPending = false; walkSkip = false; fwAutoLaunch = true;
     walkToken++;
-    stopHomecomingMusic();
+    updateHomeBus();
     document.body.classList.remove('finale-mode', 'tv-mode');
     document.getElementById('pcOv').classList.remove('on');
     fireEl.classList.remove('flare');
@@ -4888,23 +4917,25 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     setSkipHandler(null);
   }
 
-  // Camera walk with head-bob and a little sway; pts = [{tx,ty,s}, ...] eased overall (slow start, slow stop)
+  // Smooth, horizon-steady first-person walk (no disorienting tilt; subtle cosine step rhythm + exterior depth parallax)
   function firstPersonWalk(camGroup, pts, durMs, opt={}){
     return new Promise(resolve=>{
       const token = opt.token;
       const isIn = (camGroup === camIn);
+      const isExt = (camGroup === camExt);
       const t0 = performance.now();
       let lastPh = -1;
       camGroup.style.transition = 'none';
-      function put(tx, ty, sc, rot){
-        camGroup.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)` + (rot ? ` rotate(${rot.toFixed(3)}deg)` : '') + ` scale(${sc.toFixed(4)})`;
+      function put(tx, ty, sc){
+        camGroup.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${sc.toFixed(4)})`;
       }
       function frame(now){
         if(token !== walkToken){ resolve(false); return; }
         const t = walkSkip ? 1 : Math.min(1, (now - t0) / durMs);
         const last = pts[pts.length - 1];
         if(t >= 1){
-          put(last.tx, last.ty, last.s, 0);
+          put(last.tx, last.ty, last.s);
+          if(isExt) syncExtParallax(last.tx, last.ty, last.s, 0);
           if(isIn){ currentCamIn = { tx:last.tx, ty:last.ty, scale:last.s }; syncTvOverlayRect(); }
           resolve(true);
           return;
@@ -4917,10 +4948,11 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
         const tx = a.tx + (b.tx - a.tx)*f, ty = a.ty + (b.ty - a.ty)*f, sc = a.s + (b.s - a.s)*f;
         const env = Math.sin(Math.PI * t);
         const ph = (now - t0) / (opt.stepMs || 780);
-        const swing = Math.sin(Math.PI * ph);
-        const bob = -Math.abs(swing) * (opt.bob || 0) * env;
-        const rot = swing * (opt.sway || 0) * env;
-        put(tx, ty + bob, sc, rot);
+        // Smooth C-infinity cosine step dip (no sharp bounce or tilted horizon)
+        const stepWave = 0.5 * (1 - Math.cos(2 * Math.PI * ph));
+        const bob = -stepWave * (opt.bob || 0) * env;
+        put(tx, ty + bob, sc);
+        if(isExt) syncExtParallax(tx, ty, sc, 0);
         const fl = Math.floor(ph);
         if(fl !== lastPh){
           lastPh = fl;
@@ -4976,7 +5008,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     await firstPersonWalk(camExt, [
       { tx:0, ty:12, s:1.0 },
       { tx:0, ty:-145, s:1.58 }
-    ], 7200, { token, bob:9, sway:0.45, stepMs:780, onStep:()=>playSnowSteps(1) });
+    ], 7200, { token, bob:3.2, stepMs:800, onStep:()=>playSnowSteps(1) });
     if(!alive()) return;
 
     // 2) Open the red wooden door — golden firelight spills onto the snow — then walk straight through the doorway!
@@ -4991,7 +5023,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       { tx:0, ty:-145, s:1.58 },
       { tx:0, ty:-450, s:2.65 },
       { tx:0, ty:-920, s:4.45 }
-    ], 4200, { token, bob:8, sway:0.38, stepMs:760, onStep:()=>playSnowSteps(1) });
+    ], 4200, { token, bob:3.5, stepMs:780, onStep:()=>playSnowSteps(1) });
     await waitW(2900, token);
     if(!alive()) return;
     fadeEl.classList.add('warm');
@@ -5027,7 +5059,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     ], { holdMs:3700, gapMs:700 });
     await firstPersonWalk(camIn, [
       { tx:520, ty:-10, s:1.25 }, { tx:240, ty:-18, s:1.12 }, { tx:0, ty:-18, s:1.04 }
-    ], 11000, { token, bob:8, sway:0.4, stepMs:820, onStep:()=>playWoodStep() });
+    ], 11000, { token, bob:2.2, stepMs:840, onStep:()=>playWoodStep() });
     if(!alive()) return;
     fireEl.classList.add('flare');
     await waitW(1800, token);
@@ -5044,7 +5076,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       { tx:0, ty:-18, s:1.04 },
       { tx:p.tx*0.5, ty:(-18 + p.ty)/2, s:(1.04 + p.scale)/2 },
       { tx:p.tx, ty:p.ty, s:p.scale }
-    ], 9500, { token, bob:7, sway:0.35, stepMs:820, onStep:()=>playWoodStep() });
+    ], 9500, { token, bob:2.0, stepMs:840, onStep:()=>playWoodStep() });
     if(!alive()) return;
 
     // 5) arrival at the TV corner
