@@ -781,39 +781,42 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 #inCat.swish #catTail{animation-duration:.55s}
 @keyframes catStretch{0%{transform:scale(1,1)}30%,70%{transform:scale(1.15,.86)}100%{transform:scale(1,1)}}
 #catZs{transition:opacity .4s ease}
-#inCat.awake #catZs,#inCat.walking #catZs,#inCat.on-lap #catZs{opacity:0}
+#inCat.awake #catZs,#inCat.walking #catZs,#inCat.walking-back #catZs,#inCat.crouch #catZs,#inCat.on-lap #catZs{opacity:0}
 .catz{opacity:0;animation:catZ 4.6s ease-in-out infinite}
 .catz.z2{animation-delay:1.5s}
 .catz.z3{animation-delay:3s}
 @keyframes catZ{0%{opacity:0;transform:translate(0,4px)}25%{opacity:.85}100%{opacity:0;transform:translate(9px,-16px)}}
 
-/* Room cat walking toward viewer before leaping to lap */
+/* Room cat walking toward viewer & walking away back to rug */
 #inCat{transition:opacity .38s ease}
 #inCat.on-lap{opacity:0;pointer-events:none}
-#catRig,#catWalker{transition:opacity .32s ease}
-#catWalker{opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:50% 92%}
-#inCat.walking #catRig,#inCat.crouch #catRig{opacity:0}
+#catRig,#catWalker,#catWalkerAway{transition:opacity .3s ease}
+#catWalker,#catWalkerAway{opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:50% 92%}
+#inCat.walking #catRig,#inCat.crouch #catRig,#inCat.walking-back #catRig{opacity:0}
 #inCat.walking #catWalker,#inCat.crouch #catWalker{opacity:1}
+#inCat.walking-back #catWalkerAway{opacity:1}
 #inCat.crouch #catWalker{transform:translateY(5px) scale(1.08,.82);transition:transform .34s cubic-bezier(.3,1.1,.4,1),opacity .28s ease}
-#catLegFL,#catLegBR{transform-box:fill-box;transform-origin:50% 10%}
-#catLegFR,#catLegBL{transform-box:fill-box;transform-origin:50% 10%}
+#catLegFL,#catLegBR,#catBackLegL,#catBackLegFR{transform-box:fill-box;transform-origin:50% 10%}
+#catLegFR,#catLegBL,#catBackLegR,#catBackLegFL{transform-box:fill-box;transform-origin:50% 10%}
 #inCat.walking #catLegFL,#inCat.walking #catLegBR{animation:catStrideA .42s ease-in-out infinite alternate}
 #inCat.walking #catLegFR,#inCat.walking #catLegBL{animation:catStrideB .42s ease-in-out infinite alternate}
-#catWalkTail{transform-box:fill-box;transform-origin:15% 88%}
-#inCat.walking #catWalkTail{animation:catWalkTailSway .75s ease-in-out infinite alternate}
+#inCat.walking-back #catBackLegL,#inCat.walking-back #catBackLegFR{animation:catStrideA .42s ease-in-out infinite alternate}
+#inCat.walking-back #catBackLegR,#inCat.walking-back #catBackLegFL{animation:catStrideB .42s ease-in-out infinite alternate}
+#catWalkTail,#catBackTail{transform-box:fill-box;transform-origin:50% 92%}
+#inCat.walking #catWalkTail,#inCat.walking-back #catBackTail{animation:catWalkTailSway .75s ease-in-out infinite alternate}
 @keyframes catStrideA{0%{transform:rotate(-16deg) translateY(0)}100%{transform:rotate(16deg) translateY(-2.5px)}}
 @keyframes catStrideB{0%{transform:rotate(15deg) translateY(-2.5px)}100%{transform:rotate(-15deg) translateY(0)}}
-@keyframes catWalkTailSway{0%{transform:rotate(-8deg)}100%{transform:rotate(10deg)}}
+@keyframes catWalkTailSway{0%{transform:rotate(-9deg)}100%{transform:rotate(11deg)}}
 
-/* ===== First-Person Lap Cat (Dimensional + Interactive Petting) ===== */
+/* ===== First-Person Top-Down Lap Cat (Looking Down Onto Your Lap) ===== */
 #lapCatWrap{
-  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 58px);
+  position:fixed;left:50%;bottom:0;
   z-index:24;
-  width:clamp(330px,54vmin,505px);
-  transform:translate(-50%,138%) scale(.76);
+  width:clamp(370px,58vmin,560px);
+  transform:translate(-50%,120%) scale(.76);
   opacity:0;visibility:hidden;pointer-events:none;
-  transform-origin:50% 90%;
-  filter:drop-shadow(0 24px 40px rgba(10,4,1,.66));
+  transform-origin:50% 85%;
+  filter:drop-shadow(0 22px 42px rgba(8,3,1,.68));
   transition:transform .85s cubic-bezier(.2,.9,.28,1),opacity .45s ease,visibility .45s ease,bottom .7s ease,left .7s ease;
   will-change:transform,opacity;
   user-select:none;-webkit-user-select:none;
@@ -828,16 +831,17 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 }
 #lapCatWrap.hopping-down{
   opacity:0;visibility:visible;pointer-events:none;
-  animation:lapCatHopDown .82s cubic-bezier(.45,.05,.65,.95) forwards;
+  animation:lapCatHopDown .82s cubic-bezier(.42,.04,.62,.95) forwards;
 }
 body.clock-open #lapCatWrap{
-  bottom:calc(env(safe-area-inset-bottom,0px) + 6px);
+  bottom:0;
+  width:clamp(350px,52vmin,505px);
 }
 body.cat-on-lap.clock-open #cd{
-  top:calc(env(safe-area-inset-top,0px) + 5.8vh);
+  top:calc(env(safe-area-inset-top,0px) + 5.2vh);
 }
 body.cat-on-lap.clock-open .cdBox{
-  padding:16px 22px 14px;
+  padding:15px 22px 13px;
 }
 body.cat-on-lap:not(.clock-open) #caption{
   top:calc(env(safe-area-inset-top,0px) + 64px);
@@ -848,41 +852,46 @@ body.cat-on-lap:not(.clock-open) #caption{
 body.cat-on-lap:not(.clock-open) #whisper{
   top:calc(env(safe-area-inset-top,0px) + 128px);
 }
+body.clock-open #caption{
+  opacity:0 !important;pointer-events:none !important;visibility:hidden !important;
+}
 body.clock-open #whisper{
   top:auto;
   bottom:calc(env(safe-area-inset-bottom,0px) + 22px);
 }
 body.cat-on-lap.clock-open #whisper{
   top:auto;
-  bottom:calc(env(safe-area-inset-bottom,0px) + 284px);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 306px);
 }
 body.cat-on-lap #feetWrap.on{
-  transform:translate(-50%,14%) scale(1.03);
+  transform:translate(-50%,16%) scale(1.03);
 }
+/* Cat leaps forward from the rug UP and DOWN onto your thighs */
 @keyframes lapCatJumpArc{
-  0%{opacity:0;transform:translate(-54%,145%) scale(.68) rotate(-5deg)}
-  22%{opacity:1;transform:translate(-51%,28%) scale(.96) rotate(-2deg)}
-  56%{opacity:1;transform:translate(-50%,-15%) scale(1.06,.98) rotate(1.2deg)}
-  78%{opacity:1;transform:translate(-50%,6%) scale(1.07,.91) rotate(-.6deg)}
-  91%{opacity:1;transform:translate(-50%,-2%) scale(.99,1.02) rotate(.2deg)}
+  0%{opacity:0;transform:translate(-44%,-42%) scale(.56) rotate(7deg)}
+  24%{opacity:1;transform:translate(-48%,-20%) scale(.92) rotate(3deg)}
+  56%{opacity:1;transform:translate(-50%,-10%) scale(1.05,.96) rotate(-1.5deg)}
+  78%{opacity:1;transform:translate(-50%,5%) scale(1.06,.92) rotate(.6deg)}
+  91%{opacity:1;transform:translate(-50%,-1.5%) scale(.99,1.02) rotate(-.2deg)}
   100%{opacity:1;transform:translate(-50%,0%) scale(1,1) rotate(0deg)}
 }
+/* Cat turns & leaps forward-right off your knees toward the fireplace rug */
 @keyframes lapCatHopDown{
-  0%{opacity:1;transform:translate(-50%,0%) scale(1,1)}
-  26%{opacity:1;transform:translate(-48%,-12%) scale(1.03,.95) rotate(3deg)}
-  100%{opacity:0;transform:translate(-38%,135%) scale(.74) rotate(9deg)}
+  0%{opacity:1;transform:translate(-50%,0%) scale(1,1) rotate(0deg)}
+  28%{opacity:1;transform:translate(-46%,-12%) scale(.98,1.04) rotate(6deg)}
+  100%{opacity:0;transform:translate(-34%,-46%) scale(.54) rotate(16deg)}
 }
 #lapCatSvg{width:100%;height:auto;display:block;overflow:visible}
 #lapCatHit{cursor:grab;touch-action:none}
 #lapCatHit:active{cursor:grabbing}
 
-/* Lap Cat Organic Anatomy Animations */
+/* Top-Down Lap Cat Organic Anatomy Animations */
 #lapCatWhole{
   --pet-x:0px;--pet-y:0px;--pet-rot:0deg;
-  transform-box:fill-box;transform-origin:50% 82%;
+  transform-box:fill-box;transform-origin:50% 58%;
 }
 #lapCatBodyGrp{
-  transform-box:fill-box;transform-origin:50% 88%;
+  transform-box:fill-box;transform-origin:50% 56%;
   animation:lapCatBreathe 3.8s ease-in-out infinite alternate;
 }
 #lapCatWrap.petting #lapCatBodyGrp{
@@ -890,27 +899,27 @@ body.cat-on-lap #feetWrap.on{
 }
 @keyframes lapCatBreathe{
   0%{transform:scale(1,1)}
-  100%{transform:scale(1.018,1.032) translateY(-1.6px)}
+  100%{transform:scale(1.02,1.026)}
 }
 @keyframes lapCatPurrVibe{
-  0%{transform:scale(1.012,1.022) translateY(-1px)}
-  100%{transform:scale(1.026,1.035) translateY(-2.4px)}
+  0%{transform:scale(1.012,1.018)}
+  100%{transform:scale(1.028,1.032)}
 }
 #lapCatHeadGrp{
-  transform-box:fill-box;transform-origin:50% 78%;
+  transform-box:fill-box;transform-origin:58% 58%;
   transform:translate(var(--pet-x,0px), var(--pet-y,0px)) rotate(var(--pet-rot,0deg));
   transition:transform .24s cubic-bezier(.25,.9,.35,1);
 }
 #lapCatWrap.sniffing #lapCatHeadGrp{
-  transform:translate(10px,-14px) rotate(8deg);
+  transform:translate(12px,-10px) rotate(12deg);
   transition:transform .65s cubic-bezier(.25,.85,.35,1);
 }
-#lapCatEarL{transform-box:fill-box;transform-origin:75% 90%;transition:transform .35s cubic-bezier(.3,1.15,.4,1)}
-#lapCatEarR{transform-box:fill-box;transform-origin:25% 90%;transition:transform .35s cubic-bezier(.3,1.15,.4,1)}
-#lapCatWrap.petting #lapCatEarL{transform:rotate(-15deg) translate(-3px,4px)}
-#lapCatWrap.petting #lapCatEarR{transform:rotate(15deg) translate(3px,4px)}
-#lapCatWrap.sniffing #lapCatEarL{transform:rotate(7deg) translateY(-2px)}
-#lapCatWrap.sniffing #lapCatEarR{transform:rotate(-5deg) translateY(-3px)}
+#lapCatEarL{transform-box:fill-box;transform-origin:78% 82%;transition:transform .35s cubic-bezier(.3,1.15,.4,1)}
+#lapCatEarR{transform-box:fill-box;transform-origin:22% 82%;transition:transform .35s cubic-bezier(.3,1.15,.4,1)}
+#lapCatWrap.petting #lapCatEarL{transform:rotate(-20deg) translate(-4px,5px)}
+#lapCatWrap.petting #lapCatEarR{transform:rotate(18deg) translate(4px,5px)}
+#lapCatWrap.sniffing #lapCatEarL{transform:rotate(8deg) translateY(-2px)}
+#lapCatWrap.sniffing #lapCatEarR{transform:rotate(-6deg) translateY(-3px)}
 #lapCatWrap.ear-twitch #lapCatEarR{animation:lapEarTwitch .45s ease-in-out}
 @keyframes lapEarTwitch{0%,100%{transform:rotate(0)}40%{transform:rotate(16deg)}70%{transform:rotate(-4deg)}}
 
@@ -924,27 +933,27 @@ body.cat-on-lap #feetWrap.on{
 #lapCatWrap.sniffing #lapEyesOpen{opacity:1}
 #lapCatWrap.sniffing #lapEyesBliss,#lapCatWrap.sniffing #lapEyesBlink{opacity:0}
 .lap-pupil{transition:transform .45s ease}
-#lapCatWrap.sniffing .lap-pupil{transform:translate(4.5px,-4.5px)}
+#lapCatWrap.sniffing .lap-pupil{transform:translate(5px,-3.5px)}
 
-#lapBlush{opacity:.22;transition:opacity .4s ease}
-#lapCatWrap.petting #lapBlush,#lapCatWrap.bliss #lapBlush{opacity:.78}
-#lapHeadShadow{opacity:0;transition:opacity .25s ease;pointer-events:none}
-#lapCatWrap.petting #lapHeadShadow{opacity:.42}
+#lapBlush{opacity:.2;transition:opacity .4s ease}
+#lapCatWrap.petting #lapBlush,#lapCatWrap.bliss #lapBlush{opacity:.76}
+#lapPetShadow{opacity:0;transition:opacity .22s ease;pointer-events:none}
+#lapCatWrap.petting #lapPetShadow{opacity:.44}
 
 #lapCatTailGrp{
-  transform-box:fill-box;transform-origin:12% 76%;
+  transform-box:fill-box;transform-origin:84% 24%;
   animation:lapTailSway 4.8s ease-in-out infinite alternate;
 }
 #lapCatWrap.petting #lapCatTailGrp{animation:lapTailHappy 1.45s ease-in-out infinite alternate}
 #lapCatWrap.sniffing #lapCatTailGrp{animation:lapTailHappy 1.1s ease-in-out infinite alternate}
-@keyframes lapTailSway{0%{transform:rotate(-5deg)}100%{transform:rotate(7deg)}}
-@keyframes lapTailHappy{0%{transform:rotate(-11deg)}100%{transform:rotate(12deg)}}
+@keyframes lapTailSway{0%{transform:rotate(-5deg)}100%{transform:rotate(6deg)}}
+@keyframes lapTailHappy{0%{transform:rotate(-10deg)}100%{transform:rotate(11deg)}}
 
-#lapCatPawL,#lapCatPawR{transform-box:fill-box;transform-origin:50% 25%}
+#lapCatPawL,#lapCatPawR{transform-box:fill-box;transform-origin:65% 30%}
 #lapCatWrap.kneading #lapCatPawL{animation:lapKneadL .55s ease-in-out infinite alternate}
 #lapCatWrap.kneading #lapCatPawR{animation:lapKneadR .55s ease-in-out infinite alternate}
-@keyframes lapKneadL{0%{transform:translateY(0) scaleY(1)}100%{transform:translateY(-10px) scaleY(.92)}}
-@keyframes lapKneadR{0%{transform:translateY(-10px) scaleY(.92)}100%{transform:translateY(0) scaleY(1)}}
+@keyframes lapKneadL{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-4px,-7px) scale(1.06,.92)}}
+@keyframes lapKneadR{0%{transform:translate(-3px,-7px) scale(1.06,.92)}100%{transform:translate(0,0) scale(1)}}
 
 #lapWhiskersL,#lapWhiskersR{transform-box:fill-box;transition:transform .3s ease}
 #lapWhiskersL{transform-origin:100% 50%}
@@ -955,7 +964,7 @@ body.cat-on-lap #feetWrap.on{
 @keyframes whiskerTwitchR{0%{transform:rotate(0)}100%{transform:rotate(8deg)}}
 
 #lapCatHint{
-  position:absolute;left:50%;top:4px;transform:translate(-50%,-100%);
+  position:absolute;left:50%;top:18%;transform:translate(-50%,-100%);
   white-space:nowrap;padding:6px 13px;border-radius:999px;
   background:rgba(20,11,6,.76);border:1px solid rgba(243,201,105,.38);
   color:var(--gold2);font-size:12.5px;letter-spacing:.01em;
@@ -967,17 +976,17 @@ body.cat-on-lap #feetWrap.on{
 #lapCatHint.show{opacity:1;transform:translate(-50%,-115%)}
 
 #lapCatLeaveBtn{
-  position:absolute;right:2%;top:22%;z-index:4;
+  position:absolute;right:4%;top:14%;z-index:4;
   padding:6px 12px;border-radius:999px;
   border:1px solid rgba(243,201,105,.32);
-  background:rgba(22,12,7,.72);color:var(--gold2);
+  background:rgba(22,12,7,.76);color:var(--gold2);
   font-size:12px;font-weight:500;font-family:inherit;
   display:inline-flex;align-items:center;gap:5px;
   cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   box-shadow:0 6px 18px rgba(0,0,0,.35);
-  opacity:.86;transition:opacity .25s ease,background .25s ease,transform .2s ease;
+  opacity:.88;transition:opacity .25s ease,background .25s ease,transform .2s ease;
 }
-#lapCatLeaveBtn:hover{opacity:1;background:rgba(38,20,11,.88);transform:translateY(-1px)}
+#lapCatLeaveBtn:hover{opacity:1;background:rgba(38,20,11,.92);transform:translateY(-1px)}
 #lapCatLeaveBtn:active{transform:scale(.96)}
 
 /* Floating petting sparkles & tiny warm hearts */
@@ -993,17 +1002,17 @@ body.cat-on-lap #feetWrap.on{
   100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)), calc(-50% - 68px)) scale(.82) rotate(var(--dr,12deg))}
 }
 
-/* First-person Dimensional Petting Hand (left hand with matching red knit sweater cuff) */
+/* First-person Top-Down Petting Hand (left hand reaching down onto lap from bottom-left) */
 #fpPetHand{
   position:fixed;left:0;top:0;z-index:28;
-  width:clamp(155px,24vmin,225px);
-  pointer-events:none;opacity:0;
-  transform-origin:68% 24%;
+  width:clamp(165px,25vmin,235px);
+  pointer-events:none;opacity:0;visibility:hidden;
+  transform-origin:62% 28%;
   filter:drop-shadow(0 20px 26px rgba(10,4,1,.54));
-  transition:opacity .28s ease;
+  transition:opacity .22s ease,visibility .22s ease;
   will-change:transform,opacity;
 }
-#fpPetHand.on{opacity:1}
+#fpPetHand.on{opacity:1;visibility:visible}
 #fpPetHand svg{width:100%;height:auto;display:block;overflow:visible}
 
 /* Countdown cozy companion buttons */
@@ -1112,18 +1121,18 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   #ctaBar .btn.soft{padding:7px 10px;font-size:12px}
   #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 138px);font-size:13.5px}
   #lapCatWrap{
-    width:min(86vw,334px);
-    bottom:calc(env(safe-area-inset-bottom,0px) + 132px);
+    width:min(92vw,362px);
+    bottom:calc(env(safe-area-inset-bottom,0px) + 84px);
   }
   body.cat-on-lap:not(.clock-open) #whisper{
     top:calc(env(safe-area-inset-top,0px) + 144px);
   }
   body.cat-on-lap.clock-open #whisper{
-    bottom:calc(env(safe-area-inset-bottom,0px) + 236px);
+    bottom:calc(env(safe-area-inset-bottom,0px) + 252px);
   }
   body.clock-open #lapCatWrap{
-    width:min(88vw,344px);
-    bottom:calc(env(safe-area-inset-bottom,0px) + 8px);
+    width:min(94vw,372px);
+    bottom:0;
   }
   body.cat-on-lap.clock-open #cd{
     top:calc(env(safe-area-inset-top,0px) + 52px);
@@ -1559,6 +1568,33 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
         <path d="M-11,6 L-22,4 M-11,9 L-21,11 M13,6 L24,4 M13,9 L23,11" stroke="#fff4e3" stroke-width="1.1" opacity=".72" stroke-linecap="round"/>
       </g>
     </g>
+    <!-- Rear 3/4 Walking-Away Tabby Cat (facing away toward the warm fireplace rug!) -->
+    <g id="catWalkerAway">
+      <ellipse cx="52" cy="64" rx="34" ry="8" fill="#2c0c08" opacity=".4"/>
+      <!-- Far front legs stepping forward toward rug -->
+      <g id="catBackLegFL"><path d="M62 38 L66 56 Q66 60 71 60" fill="none" stroke="#b96d32" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="71" cy="60" rx="5" ry="2.8" fill="#f7e2c6"/></g>
+      <g id="catBackLegFR"><path d="M72 38 L78 55 Q78 59 83 59" fill="none" stroke="#cf8241" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="83" cy="59" rx="5" ry="2.8" fill="#f7e2c6"/></g>
+      <!-- Back of head & pointed ears facing up-right toward the rug -->
+      <g transform="translate(74,20)">
+        <polygon points="-12,-8 -14,-25 -1,-13" fill="#cf7f3e"/>
+        <polygon points="4,-12 15,-25 14,-7" fill="#cf7f3e"/>
+        <ellipse cx="1" cy="1" rx="15.5" ry="13.5" fill="#e29a58"/>
+        <path d="M-6,-5 Q1,-8 8,-4 M-4,1 Q1,-1 6,2" fill="none" stroke="#b06229" stroke-width="2.2" stroke-linecap="round" opacity=".68"/>
+      </g>
+      <!-- Striped dorsal back & rounded rear haunches -->
+      <ellipse cx="52" cy="36" rx="28" ry="18.5" fill="#e29a58"/>
+      <ellipse cx="44" cy="39" rx="19" ry="15" fill="#d88b47"/>
+      <path d="M36 24 Q52 21 66 28 M34 31 Q50 28 66 34 M38 38 Q50 37 62 42" stroke="#a65722" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".72"/>
+      <!-- Near hind legs walking away -->
+      <g id="catBackLegL"><path d="M38 44 L34 62 Q34 66 39 66" fill="none" stroke="#c77a38" stroke-width="8.5" stroke-linecap="round"/><ellipse cx="39" cy="66" rx="5.5" ry="3.2" fill="#fff0da"/></g>
+      <g id="catBackLegR"><path d="M51 45 L50 63 Q50 67 55 67" fill="none" stroke="#de9350" stroke-width="8.5" stroke-linecap="round"/><ellipse cx="55" cy="67" rx="5.5" ry="3.2" fill="#fff0da"/></g>
+      <!-- Proud upright swaying striped tail seen from behind -->
+      <g id="catBackTail">
+        <path d="M40 34 C30 16 28 -4 37 -12 C42 -16 48 -12 46 -6" fill="none" stroke="#d88f4c" stroke-width="9.5" stroke-linecap="round"/>
+        <path d="M33 14 Q36 12 39 14 M32 2 Q35 0 38 2" fill="none" stroke="#9e5020" stroke-width="2.8" stroke-linecap="round" opacity=".7"/>
+        <path d="M42 -13 C45 -13 47 -10 46 -6" fill="none" stroke="#fff0d8" stroke-width="5" stroke-linecap="round" opacity=".88"/>
+      </g>
+    </g>
     <g id="catZs" fill="#fff4e3" font-size="13" font-weight="700" pointer-events="none">
       <text class="catz z1" x="-2" y="4">z</text>
       <text class="catz z2" x="6" y="-6" font-size="10">z</text>
@@ -1971,277 +2007,305 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   </svg>
 </div>
 
-<!-- First-Person Dimensional Lap Cat (walks over, jumps onto lap, pettable with realistic hand) -->
+<!-- First-Person Top-Down Lap Cat (looking down onto your lap, curled tabby + realistic top-down petting) -->
 <div id="lapCatWrap" role="region" aria-label="น้องแมวนอนบนตัก">
-  <div id="lapCatHint" aria-hidden="true">แตะหรือลากเบาๆ เพื่อลูบหัวน้องแมว</div>
-  <svg id="lapCatSvg" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+  <div id="lapCatHint" aria-hidden="true">แตะหรือลากเบาๆ บนหัวหรือหลังน้องแมวเพื่อลูบ</div>
+  <svg id="lapCatSvg" viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <!-- Cozy lap blanket gradient -->
+      <!-- Looking-down lap wool blanket with warm fireplace light on knees -->
       <linearGradient id="gLapBlanket" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#8b4d32"/>
-        <stop offset=".45" stop-color="#69341f"/>
-        <stop offset="1" stop-color="#3f1b0e"/>
+        <stop offset="0" stop-color="#9a593a"/>
+        <stop offset=".34" stop-color="#783e26"/>
+        <stop offset=".75" stop-color="#562716"/>
+        <stop offset="1" stop-color="#3a180c"/>
       </linearGradient>
-      <!-- Dimensional warm fireplace-lit ginger tabby fur gradients -->
-      <radialGradient id="gCatFurBody" cx="38%" cy="22%" r="72%">
-        <stop offset="0" stop-color="#ffd59a"/>
-        <stop offset=".28" stop-color="#ee9e55"/>
-        <stop offset=".68" stop-color="#cf7632"/>
-        <stop offset="1" stop-color="#8d4319"/>
+      <radialGradient id="gLapThighGlow" cx="50%" cy="22%" r="60%">
+        <stop offset="0" stop-color="#ffcf94" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#ffcf94" stop-opacity="0"/>
       </radialGradient>
-      <radialGradient id="gCatFurHead" cx="42%" cy="26%" r="68%">
-        <stop offset="0" stop-color="#ffe0b0"/>
-        <stop offset=".32" stop-color="#f2aa63"/>
-        <stop offset=".72" stop-color="#d57f3b"/>
-        <stop offset="1" stop-color="#9a4b1f"/>
+      <linearGradient id="gLapValley" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#220c05" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#220c05" stop-opacity=".46"/>
+        <stop offset="1" stop-color="#220c05" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Dimensional Top-Down Ginger Tabby Fur Gradients -->
+      <radialGradient id="gCatFurBody" cx="46%" cy="34%" r="66%">
+        <stop offset="0" stop-color="#ffdaa2"/>
+        <stop offset=".3" stop-color="#ef9f56"/>
+        <stop offset=".68" stop-color="#cd7430"/>
+        <stop offset="1" stop-color="#863f16"/>
+      </radialGradient>
+      <radialGradient id="gCatFurHead" cx="46%" cy="28%" r="68%">
+        <stop offset="0" stop-color="#ffe3b5"/>
+        <stop offset=".34" stop-color="#f2aa62"/>
+        <stop offset=".72" stop-color="#d27a36"/>
+        <stop offset="1" stop-color="#92461c"/>
       </radialGradient>
       <radialGradient id="gCatCream" cx="50%" cy="35%" r="65%">
         <stop offset="0" stop-color="#fff8ec"/>
         <stop offset=".65" stop-color="#f6dec0"/>
-        <stop offset="1" stop-color="#ddba92"/>
+        <stop offset="1" stop-color="#d9b58c"/>
       </radialGradient>
-      <linearGradient id="gCatTail" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="gCatTail" x1="1" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#f2aa62"/>
-        <stop offset=".55" stop-color="#cf7834"/>
-        <stop offset="1" stop-color="#994b1e"/>
+        <stop offset=".55" stop-color="#cc7530"/>
+        <stop offset="1" stop-color="#96491c"/>
       </linearGradient>
       <linearGradient id="gCatEarIn" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f6b6a8"/>
-        <stop offset="1" stop-color="#cf766b"/>
+        <stop offset="0" stop-color="#f5b4a6"/>
+        <stop offset="1" stop-color="#c97065"/>
       </linearGradient>
-      <radialGradient id="gCatEye" cx="45%" cy="38%" r="60%">
-        <stop offset="0" stop-color="#d8f08a"/>
-        <stop offset=".55" stop-color="#96c456"/>
-        <stop offset="1" stop-color="#4e7526"/>
+      <radialGradient id="gCatEye" cx="46%" cy="36%" r="60%">
+        <stop offset="0" stop-color="#d9f28c"/>
+        <stop offset=".55" stop-color="#94c354"/>
+        <stop offset="1" stop-color="#4b7324"/>
       </radialGradient>
       <radialGradient id="gLapShadow" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#1a0803" stop-opacity=".72"/>
-        <stop offset=".65" stop-color="#220b04" stop-opacity=".38"/>
-        <stop offset="1" stop-color="#220b04" stop-opacity="0"/>
+        <stop offset="0" stop-color="#170703" stop-opacity=".76"/>
+        <stop offset=".65" stop-color="#1f0a04" stop-opacity=".42"/>
+        <stop offset="1" stop-color="#1f0a04" stop-opacity="0"/>
       </radialGradient>
-      <radialGradient id="gHeadPetShadow" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#3b1606" stop-opacity=".68"/>
-        <stop offset=".7" stop-color="#4e1e08" stop-opacity=".22"/>
-        <stop offset="1" stop-color="#4e1e08" stop-opacity="0"/>
+      <radialGradient id="gPetHandShadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#361305" stop-opacity=".7"/>
+        <stop offset=".65" stop-color="#4a1c08" stop-opacity=".26"/>
+        <stop offset="1" stop-color="#4a1c08" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="gCatBlush" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#f27a72" stop-opacity=".72"/>
+        <stop offset="0" stop-color="#f27a72" stop-opacity=".74"/>
         <stop offset="1" stop-color="#f27a72" stop-opacity="0"/>
       </radialGradient>
-      <linearGradient id="gCatRim" x1="0" y1="0" x2="1" y2=".4">
-        <stop offset="0" stop-color="#ffebc2" stop-opacity=".75"/>
-        <stop offset=".55" stop-color="#ffcf88" stop-opacity=".32"/>
-        <stop offset="1" stop-color="#ffcf88" stop-opacity="0"/>
+      <linearGradient id="gCatSpineRim" x1="0" y1="0" x2="1" y2=".3">
+        <stop offset="0" stop-color="#ffefc7" stop-opacity=".72"/>
+        <stop offset=".6" stop-color="#ffd088" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#ffd088" stop-opacity="0"/>
       </linearGradient>
     </defs>
 
-    <!-- Soft wool blanket resting across your lap -->
+    <!-- Top-Down Lap View: Two cozy thighs draped in knitted blanket extending from bottom edge -->
     <g id="lapBlanketBase">
-      <path d="M24 388 Q155 292 320 296 Q485 292 616 388 L632 404 L8 404 Z" fill="url(#gLapBlanket)" stroke="#9e5c3e" stroke-width="2" stroke-opacity=".45"/>
-      <!-- Subtle knit rib lines on blanket -->
-      <path d="M88 366 Q205 322 320 326 Q435 322 552 366" fill="none" stroke="#b36e4b" stroke-width="3" stroke-dasharray="12 10" opacity=".28"/>
-      <path d="M56 390 Q190 348 320 352 Q450 348 584 390" fill="none" stroke="#471d0e" stroke-width="3.5" stroke-dasharray="14 11" opacity=".32"/>
-      <!-- Deep contact shadow where cat's warm weight sinks into the blanket -->
-      <ellipse cx="326" cy="340" rx="224" ry="44" fill="url(#gLapShadow)"/>
+      <path d="M4 432 L14 282 Q92 178 228 176 Q290 176 320 198 Q350 176 412 176 Q548 178 626 282 L636 432 Z" fill="url(#gLapBlanket)" stroke="#aa6544" stroke-width="2" stroke-opacity=".42"/>
+      <!-- Soft firelight highlight over both knees -->
+      <ellipse cx="190" cy="240" rx="135" ry="64" fill="url(#gLapThighGlow)"/>
+      <ellipse cx="450" cy="240" rx="135" ry="64" fill="url(#gLapThighGlow)"/>
+      <!-- Subtle soft shadow trough between left & right thigh -->
+      <rect x="292" y="196" width="56" height="236" fill="url(#gLapValley)"/>
+      <!-- Tactile knitted blanket stitch ribs following thigh curvature -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M58 296 Q156 226 296 244 M344 244 Q484 226 582 296" stroke="#b97552" stroke-width="3" stroke-dasharray="11 10" opacity=".28"/>
+        <path d="M36 346 Q156 286 298 302 M342 302 Q484 286 604 346" stroke="#3c170b" stroke-width="3.5" stroke-dasharray="14 11" opacity=".32"/>
+        <path d="M26 392 Q158 344 300 356 M340 356 Q482 344 614 392" stroke="#b97552" stroke-width="2.5" stroke-dasharray="12 11" opacity=".2"/>
+      </g>
+      <!-- Deep grounded contact shadow under curled cat's weight -->
+      <ellipse cx="332" cy="252" rx="206" ry="104" fill="url(#gLapShadow)"/>
     </g>
 
+    <!-- Curled Tabby Cat seen from Top-Down (~65 deg looking down at your lap) -->
     <g id="lapCatWhole">
-      <!-- Plush curved striped tail wrapping softly along the right flank -->
+      <!-- Plush Striped Tail curling warmly around front-bottom of lap -->
       <g id="lapCatTailGrp">
-        <path d="M462 308 C542 306 588 262 572 214 C558 174 514 182 508 214 C504 234 528 248 522 268 C515 288 474 294 448 294" fill="none" stroke="#7d3b15" stroke-width="40" stroke-linecap="round"/>
-        <path d="M462 306 C542 304 586 260 570 214 C556 175 516 183 510 214 C506 234 529 248 523 268 C516 286 474 292 448 292" fill="none" stroke="url(#gCatTail)" stroke-width="34" stroke-linecap="round"/>
-        <!-- Tail tabby rings & cream tip -->
-        <path d="M542 284 Q554 276 556 264 M568 246 Q576 236 574 224 M546 192 Q536 184 526 190" fill="none" stroke="#96491d" stroke-width="6.5" stroke-linecap="round" opacity=".68"/>
-        <path d="M510 212 C508 220 513 227 518 231" fill="none" stroke="#fff1dc" stroke-width="14" stroke-linecap="round" opacity=".88"/>
-        <path d="M484 296 C540 290 572 254 564 216" fill="none" stroke="#ffdfaa" stroke-width="4" stroke-linecap="round" opacity=".32"/>
+        <path d="M466 266 C498 308 468 358 394 358 C344 358 306 342 276 324" fill="none" stroke="#793814" stroke-width="40" stroke-linecap="round"/>
+        <path d="M464 265 C495 306 465 355 394 355 C345 355 308 339 278 322" fill="none" stroke="url(#gCatTail)" stroke-width="33" stroke-linecap="round"/>
+        <!-- Top-down tail tabby rings & cream tip -->
+        <path d="M478 302 Q466 306 458 296 M456 338 Q444 334 440 322 M414 355 Q408 346 410 338 M366 353 Q364 344 368 336" fill="none" stroke="#8e431a" stroke-width="6.5" stroke-linecap="round" opacity=".68"/>
+        <path d="M298 333 C290 329 282 325 276 321" fill="none" stroke="#fff1dc" stroke-width="17" stroke-linecap="round" opacity=".9"/>
+        <path d="M472 284 C484 316 454 344 394 346" fill="none" stroke="#ffdfaa" stroke-width="4" stroke-linecap="round" opacity=".32"/>
       </g>
 
-      <!-- Rounded Dimensional Body & Fluffy Chest -->
+      <!-- Rounded Top-Down Curled Back, Shoulders & Haunches -->
       <g id="lapCatBodyGrp">
-        <!-- Main curled back & haunches -->
-        <path d="M126 304 C122 224 196 168 326 168 C454 168 522 224 516 298 C510 350 434 364 322 364 C208 364 130 350 126 304 Z" fill="url(#gCatFurBody)" stroke="#884017" stroke-width="2.5"/>
-        <!-- Warm fireplace rim light along top back contour -->
-        <path d="M158 242 C202 184 276 170 364 176 C426 180 472 204 494 236" fill="none" stroke="url(#gCatRim)" stroke-width="8" stroke-linecap="round"/>
-        <!-- Tabby saddle & flank stripes curving naturally over 3D back -->
-        <g fill="none" stroke="#9d4d1e" stroke-linecap="round" opacity=".56">
-          <path d="M236 184 Q326 166 416 188" stroke-width="11"/>
-          <path d="M202 214 Q328 192 454 218" stroke-width="10"/>
-          <path d="M180 248 Q242 232 288 244" stroke-width="8.5"/>
-          <path d="M372 246 Q428 234 480 254" stroke-width="8.5"/>
-          <path d="M402 284 Q452 276 496 292" stroke-width="7.5"/>
+        <!-- Main curled croissant/oval body seen from above -->
+        <path d="M188 228 C178 164 252 118 356 124 C454 130 518 188 504 258 C492 316 420 342 332 334 C252 326 196 286 188 228 Z" fill="url(#gCatFurBody)" stroke="#843d16" stroke-width="2.5"/>
+        <!-- Warm fireplace rim light along top-back contour -->
+        <path d="M236 144 C296 124 388 128 456 164 C484 180 498 202 500 226" fill="none" stroke="url(#gCatSpineRim)" stroke-width="9" stroke-linecap="round"/>
+        <!-- Signature Top-Down Dorsal Spine Stripe + Curved Mackerel Flank Stripes -->
+        <g fill="none" stroke="#96481c" stroke-linecap="round" opacity=".6">
+          <!-- Dorsal spine center stripe curving from neck to haunch -->
+          <path d="M266 172 C328 156 398 166 446 210 C464 228 470 250 464 270" stroke-width="11"/>
+          <!-- Symmetrical mackerel rib bands curving over the 3D back -->
+          <path d="M286 144 Q306 166 300 198" stroke-width="8.5"/>
+          <path d="M332 134 Q354 166 340 218" stroke-width="9.5"/>
+          <path d="M380 138 Q398 176 376 236" stroke-width="9.5"/>
+          <path d="M426 154 Q436 198 408 258" stroke-width="9"/>
+          <path d="M466 184 Q468 230 436 284" stroke-width="8.5"/>
+          <!-- Lower flank shadow stripes -->
+          <path d="M294 258 Q336 284 386 286" stroke-width="8" opacity=".55"/>
+          <path d="M322 294 Q374 314 426 306" stroke-width="7.5" opacity=".5"/>
         </g>
-        <!-- Soft cream chest bib -->
-        <path d="M244 252 C254 314 282 346 318 346 C356 346 382 314 390 254 C362 270 274 270 244 252 Z" fill="url(#gCatCream)" opacity=".92"/>
-        <!-- Soft fur texture strokes on chest -->
-        <path d="M294 294 Q306 308 318 296 Q330 308 342 294" fill="none" stroke="#e4c298" stroke-width="2.8" stroke-linecap="round" opacity=".62"/>
+        <!-- Soft sunlit fur-tuft highlight strokes along dorsal ridge -->
+        <path d="M312 162 Q358 156 402 174 M350 184 Q392 186 426 212" fill="none" stroke="#ffe5b8" stroke-width="3.2" stroke-linecap="round" opacity=".32"/>
 
-        <!-- Left Front Paw (tucked/kneading) -->
+        <!-- Soft cream chest bib peeking at bottom-left under chin -->
+        <path d="M180 254 C190 296 228 318 266 312 C282 308 290 290 284 272 C254 272 204 266 180 254 Z" fill="url(#gCatCream)" opacity=".92"/>
+
+        <!-- Left Front Paw peeking from beneath chin (seen from above) -->
         <g id="lapCatPawL">
-          <ellipse cx="226" cy="336" rx="44" ry="24" fill="#bd6a2c" opacity=".36"/>
-          <path d="M184 316 C182 294 212 284 242 290 C264 295 274 312 268 332 C262 348 228 352 204 346 C188 342 185 330 184 316 Z" fill="url(#gCatCream)" stroke="#c79b70" stroke-width="2"/>
-          <path d="M196 310 C206 296 228 294 246 298" fill="none" stroke="#ebb072" stroke-width="7" stroke-linecap="round" opacity=".48"/>
-          <!-- Soft paw toe dividers -->
-          <path d="M214 344 Q216 332 220 326 M234 346 Q236 334 238 328 M252 341 Q252 331 251 325" fill="none" stroke="#c3956a" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="170" cy="284" rx="34" ry="20" fill="#a85a22" opacity=".34"/>
+          <path d="M138 276 C134 258 158 248 184 252 C204 256 212 272 206 288 C198 302 168 304 150 296 C140 292 139 284 138 276 Z" fill="url(#gCatCream)" stroke="#c5996e" stroke-width="2"/>
+          <path d="M150 294 Q156 284 162 278 M168 298 Q172 287 176 281 M186 294 Q188 285 190 280" fill="none" stroke="#bf9066" stroke-width="2.1" stroke-linecap="round"/>
         </g>
 
-        <!-- Right Front Paw (tucked/kneading) -->
+        <!-- Right Front Paw tucked slightly forward-bottom (seen from above) -->
         <g id="lapCatPawR">
-          <ellipse cx="394" cy="336" rx="44" ry="24" fill="#bd6a2c" opacity=".36"/>
-          <path d="M352 332 C346 312 356 295 378 290 C408 284 438 294 436 316 C435 330 432 342 416 346 C392 352 358 348 352 332 Z" fill="url(#gCatCream)" stroke="#c79b70" stroke-width="2"/>
-          <path d="M374 298 C392 294 414 296 424 310" fill="none" stroke="#ebb072" stroke-width="7" stroke-linecap="round" opacity=".48"/>
-          <path d="M368 341 Q368 331 369 325 M386 346 Q384 334 382 328 M406 344 Q404 332 400 326" fill="none" stroke="#c3956a" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="250" cy="306" rx="35" ry="20" fill="#a85a22" opacity=".34"/>
+          <path d="M214 304 C210 286 234 274 260 278 C280 282 290 298 282 314 C274 328 242 330 224 322 C216 318 215 312 214 304 Z" fill="url(#gCatCream)" stroke="#c5996e" stroke-width="2"/>
+          <path d="M228 320 Q232 310 238 304 M246 324 Q248 313 252 307 M264 320 Q264 311 266 306" fill="none" stroke="#bf9066" stroke-width="2.1" stroke-linecap="round"/>
         </g>
       </g>
 
-      <!-- Expressive Dimensional Head -->
+      <!-- Top-Down 3/4 Expressive Head (prominent crown on top, face tilted UP looking into your eyes!) -->
       <g id="lapCatHeadGrp">
-        <!-- Soft chin/neck cast shadow onto chest -->
-        <ellipse cx="316" cy="264" rx="84" ry="26" fill="#5e270c" opacity=".34"/>
+        <!-- Head cast shadow onto left shoulder & chest -->
+        <ellipse cx="222" cy="236" rx="74" ry="38" fill="#54220a" opacity=".34"/>
 
-        <!-- Left Ear (layered fur + warm pink interior + ear tuft) -->
+        <!-- Left Ear (seen from high top-down angle: broad ginger outer back + inner pink peek) -->
         <g id="lapCatEarL">
-          <path d="M220 144 C200 104 202 68 220 60 C236 53 266 80 282 114 Z" fill="#cf7936" stroke="#8f451a" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M225 134 C213 106 215 80 226 75 C236 70 256 90 268 114 Z" fill="url(#gCatEarIn)"/>
-          <path d="M228 118 Q238 112 248 118 M232 106 Q240 102 248 106" fill="none" stroke="#fff0dc" stroke-width="2.6" stroke-linecap="round" opacity=".78"/>
+          <path d="M156 164 C132 132 128 96 146 86 C164 78 194 102 208 134 Z" fill="#cb7432" stroke="#8a4218" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M158 154 C144 130 142 106 154 99 C164 94 184 112 194 134 Z" fill="url(#gCatEarIn)"/>
+          <path d="M158 140 Q168 134 178 139 M162 128 Q170 124 178 128" fill="none" stroke="#fff0dc" stroke-width="2.5" stroke-linecap="round" opacity=".78"/>
         </g>
 
         <!-- Right Ear -->
         <g id="lapCatEarR">
-          <path d="M412 144 C432 104 430 68 412 60 C396 53 366 80 350 114 Z" fill="#cf7936" stroke="#8f451a" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M407 134 C419 106 417 80 406 75 C396 70 376 90 364 114 Z" fill="url(#gCatEarIn)"/>
-          <path d="M404 118 Q394 112 384 118 M400 106 Q392 102 384 106" fill="none" stroke="#fff0dc" stroke-width="2.6" stroke-linecap="round" opacity=".78"/>
+          <path d="M286 156 C306 120 306 86 286 78 C268 72 242 98 232 130 Z" fill="#cb7432" stroke="#8a4218" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M280 148 C294 122 293 98 280 92 C270 88 252 108 244 130 Z" fill="url(#gCatEarIn)"/>
+          <path d="M278 136 Q268 130 258 136 M274 124 Q266 120 258 124" fill="none" stroke="#fff0dc" stroke-width="2.5" stroke-linecap="round" opacity=".78"/>
         </g>
 
-        <!-- Main Head Contour with fluffy cheek tufts -->
-        <path d="M210 184 C202 142 242 102 316 102 C390 102 430 142 422 184 C432 198 424 224 402 238 C380 254 352 264 316 264 C280 264 252 254 230 238 C208 224 200 198 210 184 Z" fill="url(#gCatFurHead)" stroke="#92461b" stroke-width="2.5"/>
-        <!-- Soft fireplace rim light across crown -->
-        <path d="M242 122 C276 105 336 104 378 120" fill="none" stroke="#ffedc6" stroke-width="6.5" stroke-linecap="round" opacity=".52"/>
+        <!-- Rounded Top-Down Crown & Cheek Contour (larger crown on top, foreshortened muzzle below) -->
+        <path d="M140 184 C136 138 172 108 222 108 C272 108 308 138 304 184 C310 202 300 226 280 242 C262 256 244 264 222 264 C200 264 182 256 164 242 C144 226 134 202 140 184 Z" fill="url(#gCatFurHead)" stroke="#8d4219" stroke-width="2.5"/>
+        <!-- Top-down crown specular sheen (warms the top of head where you pet!) -->
+        <ellipse cx="222" cy="142" rx="52" ry="22" fill="#ffe9c0" opacity=".28"/>
+        <path d="M174 126 C202 112 242 112 270 126" fill="none" stroke="#fff0cc" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
 
-        <!-- Forehead Tabby 'M' & Cheek Stripes -->
-        <g fill="none" stroke="#a65220" stroke-linecap="round" stroke-linejoin="round" opacity=".68">
-          <path d="M286 124 L298 144 L316 120 L334 144 L346 124" stroke-width="5.2"/>
-          <path d="M316 112 L316 138" stroke-width="4.2"/>
-          <path d="M222 184 Q236 182 250 188 M224 202 Q238 200 250 205" stroke-width="4"/>
-          <path d="M410 184 Q396 182 382 188 M408 202 Q394 200 382 205" stroke-width="4"/>
+        <!-- Prominent Top-Down Crown Stripes & Tabby 'M' -->
+        <g fill="none" stroke="#a04d1d" stroke-linecap="round" stroke-linejoin="round" opacity=".68">
+          <path d="M222 114 L222 156" stroke-width="4.8"/>
+          <path d="M196 122 Q204 142 206 160 M248 122 Q240 142 238 160" stroke-width="4.4"/>
+          <path d="M196 154 L208 168 L222 150 L236 168 L248 154" stroke-width="4.2"/>
+          <path d="M150 198 Q162 197 174 202 M152 212 Q164 212 174 216" stroke-width="3.6"/>
+          <path d="M294 198 Q282 197 270 202 M292 212 Q280 212 270 216" stroke-width="3.6"/>
         </g>
 
-        <!-- Soft Cream Muzzle, Chin & Under-eye Fur -->
-        <ellipse cx="316" cy="224" rx="58" ry="34" fill="url(#gCatCream)" opacity=".92"/>
-        <ellipse cx="294" cy="218" rx="24" ry="18" fill="#fff7ea" opacity=".88"/>
-        <ellipse cx="338" cy="218" rx="24" ry="18" fill="#fff7ea" opacity=".88"/>
+        <!-- Foreshortened Soft Cream Muzzle (lower part of head looking up) -->
+        <ellipse cx="222" cy="236" rx="46" ry="25" fill="url(#gCatCream)" opacity=".93"/>
+        <ellipse cx="204" cy="234" rx="20" ry="14" fill="#fff8ec" opacity=".88"/>
+        <ellipse cx="240" cy="234" rx="20" ry="14" fill="#fff8ec" opacity=".88"/>
 
-        <!-- Rosy Cozy Blush (brightens when petted) -->
+        <!-- Rosy Cozy Blush -->
         <g id="lapBlush">
-          <ellipse cx="256" cy="210" rx="22" ry="11" fill="url(#gCatBlush)"/>
-          <ellipse cx="376" cy="210" rx="22" ry="11" fill="url(#gCatBlush)"/>
+          <ellipse cx="170" cy="222" rx="19" ry="9.5" fill="url(#gCatBlush)"/>
+          <ellipse cx="274" cy="222" rx="19" ry="9.5" fill="url(#gCatBlush)"/>
         </g>
 
-        <!-- Soulful Luminous Open Eyes -->
+        <!-- Upward-Gazing Soulful Eyes (looking UP at you from your lap!) -->
         <g id="lapEyesOpen">
           <!-- Left Eye -->
-          <ellipse cx="274" cy="180" rx="21" ry="22" fill="#3c1f0e"/>
-          <ellipse cx="274" cy="180" rx="19" ry="20" fill="url(#gCatEye)"/>
+          <ellipse cx="188" cy="200" rx="18.5" ry="16.5" fill="#3a1e0d"/>
+          <ellipse cx="188" cy="200" rx="16.5" ry="14.5" fill="url(#gCatEye)"/>
           <g class="lap-pupil">
-            <ellipse cx="275" cy="180" rx="8.2" ry="15" fill="#1d1007"/>
-            <circle cx="268" cy="172" r="5.2" fill="#fffdf6"/>
-            <circle cx="281" cy="187" r="2.3" fill="#ffe9bd" opacity=".82"/>
+            <ellipse cx="189" cy="197.5" rx="7.6" ry="11.2" fill="#1b0e06"/>
+            <circle cx="183" cy="192.5" r="4.6" fill="#fffdf6"/>
+            <circle cx="195" cy="203" r="2" fill="#ffe9bd" opacity=".84"/>
           </g>
-          <path d="M254 176 Q274 156 294 176" fill="none" stroke="#472310" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M170 197 Q188 182 206 197" fill="none" stroke="#472310" stroke-width="3" stroke-linecap="round"/>
 
           <!-- Right Eye -->
-          <ellipse cx="358" cy="180" rx="21" ry="22" fill="#3c1f0e"/>
-          <ellipse cx="358" cy="180" rx="19" ry="20" fill="url(#gCatEye)"/>
+          <ellipse cx="256" cy="200" rx="18.5" ry="16.5" fill="#3a1e0d"/>
+          <ellipse cx="256" cy="200" rx="16.5" ry="14.5" fill="url(#gCatEye)"/>
           <g class="lap-pupil">
-            <ellipse cx="357" cy="180" rx="8.2" ry="15" fill="#1d1007"/>
-            <circle cx="350" cy="172" r="5.2" fill="#fffdf6"/>
-            <circle cx="363" cy="187" r="2.3" fill="#ffe9bd" opacity=".82"/>
+            <ellipse cx="255" cy="197.5" rx="7.6" ry="11.2" fill="#1b0e06"/>
+            <circle cx="249" cy="192.5" r="4.6" fill="#fffdf6"/>
+            <circle cx="261" cy="203" r="2" fill="#ffe9bd" opacity=".84"/>
           </g>
-          <path d="M338 176 Q358 156 378 176" fill="none" stroke="#472310" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M238 197 Q256 182 274 197" fill="none" stroke="#472310" stroke-width="3" stroke-linecap="round"/>
         </g>
 
         <!-- Sleepy Slow-Blink Eyes -->
-        <g id="lapEyesBlink" fill="none" stroke="#4c2612" stroke-width="4.2" stroke-linecap="round">
-          <path d="M254 182 Q274 192 294 182"/>
-          <path d="M338 182 Q358 192 378 182"/>
+        <g id="lapEyesBlink" fill="none" stroke="#4c2612" stroke-width="4" stroke-linecap="round">
+          <path d="M170 202 Q188 211 206 202"/>
+          <path d="M238 202 Q256 211 274 202"/>
         </g>
 
-        <!-- Blissful Happy Petted Crescent Eyes -->
-        <g id="lapEyesBliss" fill="none" stroke="#4c2612" stroke-width="4.4" stroke-linecap="round">
-          <path d="M255 186 Q274 166 293 186"/>
-          <path d="M339 186 Q358 166 377 186"/>
-          <!-- Tiny happy lash accents -->
-          <path d="M255 186 L249 183 M377 186 L383 183" stroke-width="2.8" opacity=".75"/>
+        <!-- Blissful Happy Petted Eyes -->
+        <g id="lapEyesBliss" fill="none" stroke="#4c2612" stroke-width="4.2" stroke-linecap="round">
+          <path d="M171 205 Q188 188 205 205"/>
+          <path d="M239 205 Q256 188 273 205"/>
+          <path d="M171 205 L165 202 M273 205 L279 202" stroke-width="2.6" opacity=".75"/>
         </g>
 
-        <!-- Cute Dimensional Pink Nose & Gentle Smile -->
-        <path d="M306 204 Q316 200 326 204 Q324 214 316 216 Q308 214 306 204 Z" fill="#dc766d" stroke="#a64b45" stroke-width="1.4"/>
-        <ellipse cx="313" cy="206" rx="4" ry="1.8" fill="#ffc4bd" opacity=".7"/>
-        <path d="M316 216 L316 222 M298 223 Q307 231 316 222 Q325 231 334 223" fill="none" stroke="#6d351c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Tiny whisker dots -->
+        <!-- Cute Upturned Pink Nose & Smile -->
+        <path d="M213 224 Q222 220 231 224 Q229 233 222 234 Q215 233 213 224 Z" fill="#dc766d" stroke="#a64b45" stroke-width="1.3"/>
+        <ellipse cx="219.5" cy="225.5" rx="3.4" ry="1.5" fill="#ffc4bd" opacity=".72"/>
+        <path d="M222 234 L222 239 M207 240 Q214.5 247 222 239 Q229.5 247 237 240" fill="none" stroke="#6d351c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         <g fill="#c28c62" opacity=".68">
-          <circle cx="288" cy="217" r="1.7"/><circle cx="281" cy="222" r="1.7"/><circle cx="291" cy="224" r="1.5"/>
-          <circle cx="344" cy="217" r="1.7"/><circle cx="351" cy="222" r="1.7"/><circle cx="341" cy="224" r="1.5"/>
+          <circle cx="198" cy="233" r="1.5"/><circle cx="192" cy="237" r="1.5"/>
+          <circle cx="246" cy="233" r="1.5"/><circle cx="252" cy="237" r="1.5"/>
         </g>
 
-        <!-- Layered Delicate Whiskers -->
+        <!-- Delicate Top-Down Whiskers fanning outward -->
         <g id="lapWhiskersL" fill="none" stroke="#fff7eb" stroke-linecap="round" opacity=".82">
-          <path d="M276 214 Q236 206 196 208" stroke-width="2.1"/>
-          <path d="M274 221 Q232 220 190 228" stroke-width="2"/>
-          <path d="M277 228 Q238 232 204 244" stroke-width="1.7"/>
+          <path d="M188 230 Q152 222 118 224" stroke-width="2"/>
+          <path d="M186 236 Q148 236 112 244" stroke-width="1.9"/>
+          <path d="M189 242 Q154 246 124 258" stroke-width="1.6"/>
         </g>
         <g id="lapWhiskersR" fill="none" stroke="#fff7eb" stroke-linecap="round" opacity=".82">
-          <path d="M356 214 Q396 206 436 208" stroke-width="2.1"/>
-          <path d="M358 221 Q400 220 442 228" stroke-width="2"/>
-          <path d="M355 228 Q394 232 428 244" stroke-width="1.7"/>
+          <path d="M256 230 Q292 222 326 224" stroke-width="2"/>
+          <path d="M258 236 Q296 236 332 244" stroke-width="1.9"/>
+          <path d="M255 242 Q290 246 320 258" stroke-width="1.6"/>
         </g>
-
-        <!-- Dynamic Soft Cast Shadow from Petting Hand (gives real 3D contact on fur) -->
-        <ellipse id="lapHeadShadow" cx="316" cy="134" rx="56" ry="20" fill="url(#gHeadPetShadow)"/>
       </g>
+
+      <!-- Dynamic 3D Contact Shadow gliding smoothly over crown AND striped back when petting -->
+      <ellipse id="lapPetShadow" cx="250" cy="156" rx="58" ry="26" fill="url(#gPetHandShadow)"/>
     </g>
 
-    <!-- Generous Interactive Petting Hit Zone over head, ears & back -->
-    <ellipse id="lapCatHit" cx="320" cy="224" rx="188" ry="134" fill="transparent"/>
+    <!-- Generous Interactive Petting Hit Zone covering BOTH the head crown AND full striped back -->
+    <ellipse id="lapCatHit" cx="322" cy="212" rx="198" ry="122" fill="transparent"/>
   </svg>
   <button type="button" id="lapCatLeaveBtn" title="ให้น้องแมวลงไปนอนต่อหน้าเตาผิง" aria-label="ให้น้องแมวลงไปนอนต่อหน้าเตาผิง"></button>
 </div>
 <div id="lapCatParticles" aria-hidden="true"></div>
 
-<!-- First-Person Dimensional Left Hand for Realistic Head Petting -->
+<!-- First-Person Top-Down Left Hand (back of hand reaching smoothly from bottom-left onto crown & back) -->
 <div id="fpPetHand" aria-hidden="true">
-  <svg viewBox="0 0 260 250" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="gPetSkin" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#f9d5b8"/>
-        <stop offset=".55" stop-color="#eab48b"/>
-        <stop offset="1" stop-color="#c98b62"/>
+      <linearGradient id="gPetSkin" x1=".1" y1=".1" x2=".9" y2=".9">
+        <stop offset="0" stop-color="#fad8bd"/>
+        <stop offset=".52" stop-color="#ebb48a"/>
+        <stop offset="1" stop-color="#c6875e"/>
       </linearGradient>
-      <linearGradient id="gPetSkinShade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#d89b72"/>
+      <linearGradient id="gPetSkinShade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#dfa278"/>
         <stop offset="1" stop-color="#b4754d"/>
       </linearGradient>
       <linearGradient id="gPetSleeve" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#c23c32"/>
-        <stop offset=".6" stop-color="#9e2a22"/>
-        <stop offset="1" stop-color="#6c1914"/>
+        <stop offset="0" stop-color="#c43e33"/>
+        <stop offset=".58" stop-color="#9e2a22"/>
+        <stop offset="1" stop-color="#691813"/>
       </linearGradient>
     </defs>
-    <!-- Soft curved fingers gently resting & stroking cat's crown -->
-    <path d="M132 54 C156 30 198 28 214 48 C222 58 210 74 190 74 L144 78 Z" fill="url(#gPetSkinShade)" stroke="#a86d48" stroke-width="2"/>
-    <path d="M126 68 C162 44 214 44 228 66 C236 78 220 96 196 94 L140 94 Z" fill="url(#gPetSkin)" stroke="#ae734d" stroke-width="2.2"/>
-    <path d="M122 86 C158 66 208 70 220 92 C226 104 208 118 184 114 L132 110 Z" fill="url(#gPetSkin)" stroke="#ae734d" stroke-width="2.2"/>
-    <path d="M116 104 C146 92 186 96 196 114 C202 126 184 138 164 132 L120 124 Z" fill="url(#gPetSkin)" stroke="#ae734d" stroke-width="2"/>
-    <!-- Back of palm & wrist coming from cozy left sweater -->
-    <path d="M52 154 C74 110 102 72 138 66 C168 62 188 86 178 118 C168 148 134 166 96 184 Z" fill="url(#gPetSkin)" stroke="#b07550" stroke-width="2.4"/>
-    <!-- Gentle thumb contour -->
-    <path d="M128 118 C154 120 176 134 176 148 C176 162 152 164 128 154 Z" fill="url(#gPetSkin)" stroke="#b07550" stroke-width="2"/>
-    <!-- Warm fireplace light specular on knuckles & hand back -->
-    <path d="M112 92 Q144 74 176 74" fill="none" stroke="#ffebd9" stroke-width="6" stroke-linecap="round" opacity=".38"/>
-    <path d="M156 64 Q186 58 208 66" fill="none" stroke="#ffebd9" stroke-width="4" stroke-linecap="round" opacity=".35"/>
-    <!-- Cozy cream knit cuff + warm red sweater sleeve -->
-    <path d="M22 164 L96 124 L120 170 L46 210 Z" fill="#fff4e3" stroke="#d5bda0" stroke-width="2.4"/>
-    <path d="M40 162 L58 196 M62 150 L80 184 M82 138 L100 172" stroke="#dfc7a8" stroke-width="2.2" opacity=".72"/>
-    <path d="M-18 192 L46 156 L82 224 L12 260 Z" fill="url(#gPetSleeve)"/>
+    <!-- Soft relaxed fingers seen from top-down, curved gently downward to stroke fur -->
+    <!-- Pinky / outer finger -->
+    <path d="M124 88 C134 52 154 28 168 34 C180 40 174 68 158 96 Z" fill="url(#gPetSkinShade)" stroke="#a86d48" stroke-width="2"/>
+    <!-- Ring finger -->
+    <path d="M142 94 C162 48 188 22 204 32 C216 40 202 74 178 106 Z" fill="url(#gPetSkin)" stroke="#ae734d" stroke-width="2.1"/>
+    <!-- Middle finger -->
+    <path d="M158 106 C188 58 220 34 236 48 C246 58 224 92 192 120 Z" fill="url(#gPetSkin)" stroke="#ae734d" stroke-width="2.1"/>
+    <!-- Index finger -->
+    <path d="M170 124 C202 84 234 68 244 84 C252 96 226 122 194 140 Z" fill="url(#gPetSkin)" stroke="#ae734d" stroke-width="2.1"/>
+    <!-- Back of hand & knuckles (top-down perspective) -->
+    <path d="M72 196 C88 144 114 96 146 86 C178 76 206 100 198 136 C190 172 152 196 116 218 Z" fill="url(#gPetSkin)" stroke="#b07550" stroke-width="2.4"/>
+    <!-- Relaxed thumb on inner-right side -->
+    <path d="M168 136 C194 134 218 148 214 164 C210 178 182 178 156 164 Z" fill="url(#gPetSkin)" stroke="#b07550" stroke-width="2"/>
+    <!-- Soft warm fireplace light specular across knuckles & fingers -->
+    <path d="M126 116 Q156 100 184 108" fill="none" stroke="#ffedd9" stroke-width="6.5" stroke-linecap="round" opacity=".4"/>
+    <path d="M178 74 Q202 58 224 54" fill="none" stroke="#ffedd9" stroke-width="4" stroke-linecap="round" opacity=".32"/>
+    <path d="M158 64 Q176 46 196 40" fill="none" stroke="#ffedd9" stroke-width="3.5" stroke-linecap="round" opacity=".28"/>
+    <!-- Cozy cream knitted sweater cuff + warm burgundy sleeve from bottom-left -->
+    <path d="M36 206 L112 162 L138 206 L62 250 Z" fill="#fff4e3" stroke="#d5bda0" stroke-width="2.4"/>
+    <path d="M56 202 L74 234 M78 190 L96 222 M98 178 L116 210" stroke="#dfc7a8" stroke-width="2.2" opacity=".72"/>
+    <path d="M-12 238 L58 196 L96 264 L22 292 Z" fill="url(#gPetSleeve)"/>
   </svg>
 </div>
 
@@ -2692,7 +2756,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   let masterVolume = 0.8;
   let musicOn = true;
   let musicDuck = 1; // smoothly ducks during TV video playback
-  let windGain = null, windWhistleGain = null, fireGain = null;
+  let windGain = null, windWhistleGain = null, snowAirGain = null, fireGain = null;
   let mediaUnlocked = false;
   let musicTimer = null;
   let crackleTimer = null;
@@ -2798,13 +2862,13 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     const brownBuf = createNoiseBuffer(4);
     sharedNoiseBuf = createWhiteNoiseBuffer(2.5);
 
-    // Winter wind: warm low breeze + phone-audible crisp whistling air layer
+    // Winter wind: warm low breeze + gentle whistling winter air + delicate falling snow shimmer
     const windSrc = actx.createBufferSource();
     windSrc.buffer = brownBuf; windSrc.loop = true;
-    const windLP = actx.createBiquadFilter(); windLP.type = 'lowpass'; windLP.frequency.value = 460;
+    const windLP = actx.createBiquadFilter(); windLP.type = 'lowpass'; windLP.frequency.value = 410;
     const windLFO = actx.createOscillator();
     const windLFOGain = actx.createGain();
-    windLFO.frequency.value = 0.09; windLFOGain.gain.value = 180;
+    windLFO.frequency.value = 0.09; windLFOGain.gain.value = 145;
     windLFO.connect(windLFOGain); windLFOGain.connect(windLP.frequency); windLFO.start();
     windGain = actx.createGain(); windGain.gain.value = 0.0001;
     windSrc.connect(windLP); windLP.connect(windGain); windGain.connect(masterComp);
@@ -2812,28 +2876,45 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
     const whistleSrc = actx.createBufferSource();
     whistleSrc.buffer = sharedNoiseBuf; whistleSrc.loop = true;
-    const whistleBP = actx.createBiquadFilter(); whistleBP.type = 'bandpass'; whistleBP.frequency.value = 780; whistleBP.Q.value = 2.8;
+    const whistleBP = actx.createBiquadFilter(); whistleBP.type = 'bandpass'; whistleBP.frequency.value = 740; whistleBP.Q.value = 2.6;
     const whistleLFO = actx.createOscillator();
     const whistleLFOGain = actx.createGain();
-    whistleLFO.frequency.value = 0.14; whistleLFOGain.gain.value = 240;
+    whistleLFO.frequency.value = 0.13; whistleLFOGain.gain.value = 210;
     whistleLFO.connect(whistleLFOGain); whistleLFOGain.connect(whistleBP.frequency); whistleLFO.start();
     windWhistleGain = actx.createGain(); windWhistleGain.gain.value = 0.0001;
     whistleSrc.connect(whistleBP); whistleBP.connect(windWhistleGain); windWhistleGain.connect(masterComp);
     whistleSrc.start();
 
-    // Cozy hearth fire: warm mid-range rumble audible on phones + crisp wood crackles
+    // Soft crystalline snow-air flutter heard outdoors in winter snowfall
+    const snowSrc = actx.createBufferSource();
+    snowSrc.buffer = sharedNoiseBuf; snowSrc.loop = true;
+    const snowBP = actx.createBiquadFilter(); snowBP.type = 'bandpass'; snowBP.frequency.value = 3400; snowBP.Q.value = 0.9;
+    const snowLFO = actx.createOscillator();
+    const snowLFOGain = actx.createGain();
+    snowLFO.frequency.value = 0.22; snowLFOGain.gain.value = 620;
+    snowLFO.connect(snowLFOGain); snowLFOGain.connect(snowBP.frequency); snowLFO.start();
+    snowAirGain = actx.createGain(); snowAirGain.gain.value = 0.0001;
+    snowSrc.connect(snowBP); snowBP.connect(snowAirGain); snowAirGain.connect(masterComp);
+    snowSrc.start();
+
+    // Cozy sculpted hearth fire: warm non-muddy glow (HP 110Hz -> LP 320Hz with gentle flame breath)
     const fireSrc = actx.createBufferSource();
     fireSrc.buffer = brownBuf; fireSrc.loop = true;
-    const fireLP = actx.createBiquadFilter(); fireLP.type = 'lowpass'; fireLP.frequency.value = 390;
+    const fireHP = actx.createBiquadFilter(); fireHP.type = 'highpass'; fireHP.frequency.value = 110;
+    const fireLP = actx.createBiquadFilter(); fireLP.type = 'lowpass'; fireLP.frequency.value = 315;
+    const fireLFO = actx.createOscillator();
+    const fireLFOGain = actx.createGain();
+    fireLFO.frequency.value = 0.24; fireLFOGain.gain.value = 55;
+    fireLFO.connect(fireLFOGain); fireLFOGain.connect(fireLP.frequency); fireLFO.start();
     fireGain = actx.createGain(); fireGain.gain.value = 0.0001;
-    fireSrc.connect(fireLP); fireLP.connect(fireGain); fireGain.connect(masterComp);
+    fireSrc.connect(fireHP); fireHP.connect(fireLP); fireLP.connect(fireGain); fireGain.connect(masterComp);
     fireSrc.start();
 
     crackleTimer = setInterval(()=>{
       if(muted || !actx || actx.state !== 'running' || currentAmbience !== 'in') return;
       if(musicDuck < 1) return; // stay quiet during TV video playback
-      if(Math.random() < 0.62) playFireCrackle();
-    }, 420);
+      if(Math.random() < 0.42) playFireCrackle();
+    }, 680);
 
     startCozyMusicLoop();
     startHomecomingMusic();
@@ -2860,41 +2941,48 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(!actx || !windGain || !fireGain) return;
     const t = actx.currentTime;
     const duck = musicDuck < 1 ? 0.12 : 1;
-    const wTarget = (mode === 'ext' ? 0.26 : (mode === 'night' ? 0.17 : (mode === 'hush' ? 0.025 : 0.03))) * duck;
-    const wwTarget = (mode === 'ext' ? 0.055 : (mode === 'night' ? 0.035 : 0.0001)) * duck;
-    const fTarget = (mode === 'in' ? 0.28 : (mode === 'hush' ? 0.05 : 0.0001)) * duck;
+    // Balanced mix: exterior feels brisk & snowy; interior is warm, sculpted & harmonious
+    const wTarget = (mode === 'ext' ? 0.19 : (mode === 'night' ? 0.14 : (mode === 'hush' ? 0.014 : 0.016))) * duck;
+    const wwTarget = (mode === 'ext' ? 0.034 : (mode === 'night' ? 0.024 : (mode === 'in' ? 0.003 : 0.0001))) * duck;
+    const snTarget = (mode === 'ext' ? 0.022 : (mode === 'night' ? 0.014 : 0.0001)) * duck;
+    const fTarget = (mode === 'in' ? 0.115 : (mode === 'hush' ? 0.032 : 0.0001)) * duck;
     windGain.gain.cancelScheduledValues(t);
     fireGain.gain.cancelScheduledValues(t);
-    windGain.gain.setTargetAtTime(Math.max(0.0001, wTarget), t, 0.75);
-    fireGain.gain.setTargetAtTime(Math.max(0.0001, fTarget), t, 0.75);
+    windGain.gain.setTargetAtTime(Math.max(0.0001, wTarget), t, 0.85);
+    fireGain.gain.setTargetAtTime(Math.max(0.0001, fTarget), t, 0.85);
     if(windWhistleGain){
       windWhistleGain.gain.cancelScheduledValues(t);
-      windWhistleGain.gain.setTargetAtTime(Math.max(0.0001, wwTarget), t, 0.75);
+      windWhistleGain.gain.setTargetAtTime(Math.max(0.0001, wwTarget), t, 0.85);
+    }
+    if(snowAirGain){
+      snowAirGain.gain.cancelScheduledValues(t);
+      snowAirGain.gain.setTargetAtTime(Math.max(0.0001, snTarget), t, 0.85);
     }
   }
 
   function playFireCrackle(){
     if(muted || !actx || !sharedNoiseBuf) return;
     const t = actx.currentTime;
-    const dur = 0.022 + Math.random()*0.045;
+    const calm = (lapCatState === 'on' || clockOpen) ? 0.78 : 1.0;
+    const dur = 0.02 + Math.random()*0.038;
     const src = actx.createBufferSource(); src.buffer = sharedNoiseBuf;
     const bp = actx.createBiquadFilter(); bp.type = 'bandpass';
-    bp.frequency.value = 1600 + Math.random()*2600;
-    bp.Q.value = 1.3;
+    bp.frequency.value = 1450 + Math.random()*1600;
+    bp.Q.value = 1.8;
     const g = actx.createGain();
-    g.gain.setValueAtTime(0.13 + Math.random()*0.12, t);
+    g.gain.setValueAtTime((0.048 + Math.random()*0.038) * calm, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     src.connect(bp); bp.connect(g); g.connect(masterComp);
     src.start(t, Math.random()*1.5, dur + 0.02);
-    // Occasional sharp bright wood snap (very clear on phone speakers)
-    if(Math.random() < 0.45){
+    // Occasional gentle warm ember pop (audible on phones without harshness)
+    if(Math.random() < 0.26){
       const snap = actx.createBufferSource(); snap.buffer = sharedNoiseBuf;
-      const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3200;
+      const bp2 = actx.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.value = 2600 + Math.random()*900; bp2.Q.value = 2.0;
       const sg = actx.createGain();
-      sg.gain.setValueAtTime(0.11 + Math.random()*0.09, t + 0.015);
-      sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
-      snap.connect(hp); hp.connect(sg); sg.connect(masterComp);
-      snap.start(t + 0.015, Math.random()*1.5, 0.025);
+      sg.gain.setValueAtTime((0.038 + Math.random()*0.028) * calm, t + 0.022);
+      sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.044);
+      snap.connect(bp2); bp2.connect(sg); sg.connect(masterComp);
+      snap.start(t + 0.022, Math.random()*1.5, 0.03);
     }
   }
 
@@ -2950,37 +3038,112 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   function playSnowSteps(count=3){
-    if(muted || !actx || !sharedNoiseBuf) return;
+    if(muted || !actx || !sharedNoiseBuf || !masterComp) return;
     for(let s=0;s<count;s++){
       setTimeout(()=>{
-        if(muted || !actx) return;
-        const dur = 0.24;
-        const src = actx.createBufferSource(); src.buffer = sharedNoiseBuf;
-        const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100 + s*80; bp.Q.value = 1.4;
+        if(muted || !actx || !masterComp) return;
         const t = actx.currentTime;
+        // 1) Soft muffled boot-weight thump into packed snow
+        const th = actx.createOscillator();
+        const thG = actx.createGain();
+        th.type = 'sine';
+        th.frequency.setValueAtTime(98 + Math.random()*14, t);
+        th.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+        thG.gain.setValueAtTime(0.0001, t);
+        thG.gain.linearRampToValueAtTime(0.11, t + 0.015);
+        thG.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+        th.connect(thG); thG.connect(masterComp);
+        th.start(t); th.stop(t + 0.15);
+
+        // 2) Crisp granular snow compression crunch (heel-then-toe envelope)
+        const src = actx.createBufferSource(); src.buffer = sharedNoiseBuf;
+        const bp = actx.createBiquadFilter(); bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1750 + Math.random()*380, t);
+        bp.frequency.exponentialRampToValueAtTime(1250, t + 0.24);
+        bp.Q.value = 1.05;
         const g = actx.createGain();
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(0.085, t + 0.08);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        g.gain.linearRampToValueAtTime(0.17, t + 0.045);
+        g.gain.linearRampToValueAtTime(0.095, t + 0.11);
+        g.gain.linearRampToValueAtTime(0.14, t + 0.155);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.27);
         src.connect(bp); bp.connect(g); g.connect(masterComp);
-        src.start(t, Math.random()*1, dur + 0.02);
-      }, s * 680);
+        src.start(t, Math.random()*1.1, 0.3);
+
+        // 3) High ice-crystal crispness (clear on phones)
+        const hi = actx.createBufferSource(); hi.buffer = sharedNoiseBuf;
+        const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3400;
+        const hg = actx.createGain();
+        hg.gain.setValueAtTime(0.0001, t + 0.02);
+        hg.gain.linearRampToValueAtTime(0.065, t + 0.065);
+        hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        hi.connect(hp); hp.connect(hg); hg.connect(masterComp);
+        hi.start(t + 0.02, Math.random()*1.3, 0.24);
+      }, s * 700);
     }
   }
 
   function playDoorCreak(){
     if(muted || !actx || !masterComp) return;
     const t = actx.currentTime;
-    const osc = actx.createOscillator();
+    // 1) Brass handle / door latch click-clack
+    playTone(1480, 0.045, 'triangle', 0.052);
+    setTimeout(()=>playTone(940, 0.055, 'triangle', 0.042), 55);
+    if(sharedNoiseBuf){
+      const cl = actx.createBufferSource(); cl.buffer = sharedNoiseBuf;
+      const clBP = actx.createBiquadFilter(); clBP.type = 'bandpass'; clBP.frequency.value = 2300; clBP.Q.value = 2.2;
+      const clG = actx.createGain();
+      clG.gain.setValueAtTime(0.0001, t);
+      clG.gain.linearRampToValueAtTime(0.11, t + 0.008);
+      clG.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
+      cl.connect(clBP); clBP.connect(clG); clG.connect(masterComp);
+      cl.start(t, Math.random()*1.2, 0.08);
+    }
+
+    // 2) Authentic warm wooden cabin hinge creak (stick-slip FM modulation through wood resonance)
+    const creakStart = t + 0.1;
+    const o1 = actx.createOscillator();
+    const o2 = actx.createOscillator();
+    const lfo = actx.createOscillator();
+    const lfoG = actx.createGain();
+    const bp = actx.createBiquadFilter();
     const g = actx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(148, t);
-    osc.frequency.exponentialRampToValueAtTime(84, t + 1.35);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.07, t + 0.16);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
-    osc.connect(g); g.connect(masterComp);
-    osc.start(t); osc.stop(t + 1.55);
+    o1.type = 'sawtooth'; o2.type = 'triangle';
+    o1.frequency.setValueAtTime(248, creakStart);
+    o1.frequency.exponentialRampToValueAtTime(340, creakStart + 0.36);
+    o1.frequency.exponentialRampToValueAtTime(192, creakStart + 1.05);
+    o2.frequency.setValueAtTime(496, creakStart);
+    o2.frequency.exponentialRampToValueAtTime(670, creakStart + 0.36);
+    o2.frequency.exponentialRampToValueAtTime(378, creakStart + 1.05);
+    lfo.frequency.setValueAtTime(18, creakStart);
+    lfo.frequency.linearRampToValueAtTime(11, creakStart + 1.05);
+    lfoG.gain.value = 22;
+    lfo.connect(lfoG); lfoG.connect(o1.frequency);
+    bp.type = 'bandpass'; bp.frequency.value = 540; bp.Q.value = 3.2;
+    const g2 = actx.createGain(); g2.gain.value = 0.35;
+    g.gain.setValueAtTime(0.0001, creakStart);
+    g.gain.linearRampToValueAtTime(0.095, creakStart + 0.14);
+    g.gain.setValueAtTime(0.08, creakStart + 0.65);
+    g.gain.exponentialRampToValueAtTime(0.0001, creakStart + 1.18);
+    o1.connect(bp); o2.connect(g2); g2.connect(bp);
+    bp.connect(g); g.connect(masterComp);
+    o1.start(creakStart); o2.start(creakStart); lfo.start(creakStart);
+    o1.stop(creakStart + 1.24); o2.stop(creakStart + 1.24); lfo.stop(creakStart + 1.24);
+
+    // 3) Soft warm interior air draft welcoming you inside
+    if(sharedNoiseBuf){
+      const air = actx.createBufferSource(); air.buffer = sharedNoiseBuf;
+      const lp = actx.createBiquadFilter(); lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(280, creakStart + 0.15);
+      lp.frequency.exponentialRampToValueAtTime(620, creakStart + 0.65);
+      lp.frequency.exponentialRampToValueAtTime(220, creakStart + 1.35);
+      const ag = actx.createGain();
+      ag.gain.setValueAtTime(0.0001, creakStart + 0.15);
+      ag.gain.linearRampToValueAtTime(0.065, creakStart + 0.52);
+      ag.gain.exponentialRampToValueAtTime(0.0001, creakStart + 1.35);
+      air.connect(lp); lp.connect(ag); ag.connect(masterComp);
+      air.start(creakStart + 0.15, Math.random()*1.1, 1.28);
+    }
   }
 
   function playCocoaLift(){
@@ -3074,8 +3237,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     vib.connect(vibG); vibG.connect(o1.frequency);
     const g2 = actx.createGain(); g2.gain.value = 0.22;
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.085, t + 0.06);
-    g.gain.setValueAtTime(0.075, t + dur * 0.55);
+    g.gain.linearRampToValueAtTime(0.06, t + 0.06);
+    g.gain.setValueAtTime(0.052, t + dur * 0.55);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o1.connect(bp); o2.connect(g2); g2.connect(bp);
     bp.connect(g); g.connect(masterComp);
@@ -3129,7 +3292,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 920 + Math.random()*220; bp.Q.value = 0.85;
     const g = actx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.055, t + 0.06);
+    g.gain.linearRampToValueAtTime(0.038, t + 0.06);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
     src.connect(bp); bp.connect(g); g.connect(masterComp);
     src.start(t, Math.random()*1.6, 0.28);
@@ -3153,12 +3316,12 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       const baseG = actx.createGain();
       o1.type = 'sawtooth'; o1.frequency.value = 26;
       o2.type = 'triangle'; o2.frequency.value = 52;
-      lp.type = 'lowpass'; lp.frequency.value = 185; lp.Q.value = 1.2;
-      tremor.frequency.value = 23; tremorG.gain.value = 0.35;
-      breath.frequency.value = 0.34; breathG.gain.value = 0.28;
-      baseG.gain.value = 0.65;
+      lp.type = 'lowpass'; lp.frequency.value = 155; lp.Q.value = 1.0;
+      tremor.frequency.value = 23; tremorG.gain.value = 0.32;
+      breath.frequency.value = 0.32; breathG.gain.value = 0.24;
+      baseG.gain.value = 0.62;
       outG.gain.setValueAtTime(0.0001, t);
-      outG.gain.setTargetAtTime(0.048, t, 0.65);
+      outG.gain.setTargetAtTime(0.034, t, 0.65);
       o1.connect(lp); o2.connect(lp);
       lp.connect(baseG); baseG.connect(outG); outG.connect(masterComp);
       tremor.connect(tremorG); tremorG.connect(baseG.gain);
@@ -3173,12 +3336,12 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(!lapPurrNodes) return;
     const t = actx.currentTime;
     lapPurrNodes.outG.gain.cancelScheduledValues(t);
-    lapPurrNodes.outG.gain.setTargetAtTime(0.115, t, 0.14);
+    lapPurrNodes.outG.gain.setTargetAtTime(0.072, t, 0.16);
     clearTimeout(lapPurrBoostTimer);
     lapPurrBoostTimer = setTimeout(()=>{
       if(lapPurrNodes && actx){
         const now = actx.currentTime;
-        lapPurrNodes.outG.gain.setTargetAtTime(currentAmbience === 'hush' ? 0.022 : 0.048, now, 0.65);
+        lapPurrNodes.outG.gain.setTargetAtTime(currentAmbience === 'hush' ? 0.016 : 0.034, now, 0.65);
       }
     }, ms);
   }
@@ -3202,18 +3365,19 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   function playWoodStep(){
     if(muted || !actx || !masterComp || !sharedNoiseBuf) return;
     const t = actx.currentTime;
+    // Hollow warm oak floorboard tap + subtle shoe brush
     const src = actx.createBufferSource(); src.buffer = sharedNoiseBuf;
-    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 0.9;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 520 + Math.random()*90; bp.Q.value = 1.4;
     const g = actx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.085, t + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
-    src.connect(lp); lp.connect(g); g.connect(masterComp);
-    src.start(t, Math.random()*1.5, 0.2);
+    g.gain.linearRampToValueAtTime(0.115, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+    src.connect(bp); bp.connect(g); g.connect(masterComp);
+    src.start(t, Math.random()*1.5, 0.18);
     const o = actx.createOscillator(); const og = actx.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(92, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.13);
-    og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(0.1, t + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-    o.connect(og); og.connect(masterComp); o.start(t); o.stop(t + 0.2);
+    o.type = 'triangle'; o.frequency.setValueAtTime(112 + Math.random()*12, t); o.frequency.exponentialRampToValueAtTime(52, t + 0.12);
+    og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(0.125, t + 0.009); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+    o.connect(og); og.connect(masterComp); o.start(t); o.stop(t + 0.18);
   }
 
   function playDoorShut(){
@@ -3233,7 +3397,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   function playClockTick(isAccent=false){
     if(muted || !actx) return;
-    playTone(isAccent ? 980 : 760, 0.045, 'triangle', isAccent ? 0.055 : 0.028);
+    playTone(isAccent ? 860 : 660, 0.04, 'sine', isAccent ? 0.038 : 0.018);
   }
 
   function playPaperRustleSequence(){
@@ -3463,11 +3627,16 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(homeBus || !actx) return;
     homeBus = actx.createGain();
     homeBus.gain.value = 0.0001;
-    homeBus.connect(masterComp);
+    // Gentle high-pass keeps piano crystal-warm without muddying fireplace glow or cat purr
+    const hp = actx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 120;
+    homeBus.connect(hp);
+    hp.connect(masterComp);
     if(reverbNode){
       const send = actx.createGain();
-      send.gain.value = 0.42;
-      homeBus.connect(send);
+      send.gain.value = 0.34;
+      hp.connect(send);
       send.connect(reverbNode);
     }
   }
@@ -3540,9 +3709,10 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(hcOn && musicOn){
       if(musicDuck < 1) level = 0;                      // silent while unmuted TV video plays
       else if(currentAmbience === 'hush') level = 0.14; // tender whisper during 10s countdown
-      else if(scene === 8) level = 0.34;                // softer underneath booming fireworks
-      else if(finaleMode) level = 0.9;                  // full warm swell walking home & postcard
-      else level = 0.48;                                // gentle cozy underscore letting wind & fire shine
+      else if(scene === 8) level = 0.32;                // softer underneath booming fireworks
+      else if(finaleMode) level = 0.78;                 // warm emotional swell walking home & postcard
+      else if(currentAmbience === 'in') level = (lapCatState === 'on' || clockOpen) ? 0.29 : 0.36; // harmonious indoor balance
+      else level = 0.42;                                // crisp winter exterior underscore
     }
     const tc = (hcOn && musicDuck < 1) ? 0.35 : 1.1;
     homeBus.gain.setTargetAtTime(Math.max(0.0001, level), actx.currentTime, tc);
@@ -3656,12 +3826,13 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   let advanceLineNow = null;
 
   function setCaption(text, isNight=false){
-    narrationToken++;
+    const tok = ++narrationToken;
     advanceLineNow = null;
     if(!text){ captionEl.classList.remove('on'); return; }
     captionEl.classList.toggle('night', !!isNight);
     captionEl.style.opacity = '0';
     setTimeout(()=>{
+      if(tok !== narrationToken) return;
       captionEl.textContent = text;
       captionEl.style.opacity = '';
       captionEl.classList.add('on');
@@ -3946,8 +4117,12 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(scene !== 1) return;
     scene = 1.2;
     setButtons([]);
-    playSnowSteps(3);
-    animateCamera(camExt, 0, -55, 1.48, 3000);
+    const token = ++walkToken;
+    walkSkip = false;
+    firstPersonWalk(camExt, [
+      { tx:0, ty:0, s:1.0 },
+      { tx:0, ty:-55, s:1.48 }
+    ], 3000, { token, bob:2.2, stepMs:720, onStep:()=>playSnowSteps(1) });
     sayLines(CFG_NARR.extPorch || [
       'เสียงรองเท้าค่อยๆ ย่ำลงบนหิมะนุ่มๆ...',
       'มีตู้ไปรษณีย์เล็กๆ กับมนุษย์หิมะคอยต้อนรับอยู่ข้างทางด้วยนะ',
@@ -3991,13 +4166,21 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(!alive()) return;
     setAmbience('in');
     extCamWalked = true;
-    // Walk straight through the glowing open doorway (door center y=670)
+    // Walk straight through the glowing open doorway: snowy porch steps -> warm oak threshold
     const startPt = fromFar ? { tx:0, ty:-145, s:1.58 } : { tx:0, ty:-55, s:1.48 };
+    let doorStepIdx = 0;
     const walkDone = firstPersonWalk(camExt, [
       startPt,
       { tx:0, ty:-440, s:2.62 },
       { tx:0, ty:-900, s:4.4 }
-    ], 3400, { token, bob:3.5, stepMs:740, onStep:()=>playSnowSteps(1) });
+    ], 3400, {
+      token, bob:3.2, stepMs:720,
+      onStep:()=>{
+        doorStepIdx++;
+        if(doorStepIdx <= 2) playSnowSteps(1);
+        else playWoodStep();
+      }
+    });
     await wait(2250);
     if(!alive()) return;
     fadeEl.classList.add('warm');
@@ -4226,7 +4409,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   const lapCatWrap = document.getElementById('lapCatWrap');
   const lapCatHit = document.getElementById('lapCatHit');
   const lapCatWhole = document.getElementById('lapCatWhole');
-  const lapHeadShadow = document.getElementById('lapHeadShadow');
+  const lapPetShadow = document.getElementById('lapPetShadow');
   const lapCatHint = document.getElementById('lapCatHint');
   const lapCatLeaveBtn = document.getElementById('lapCatLeaveBtn');
   const lapCatParticles = document.getElementById('lapCatParticles');
@@ -4266,7 +4449,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   function resetRoomCatPos(){
     inCatEl.setAttribute('transform', 'translate(1395,650)');
-    inCatEl.classList.remove('walking', 'crouch', 'on-lap', 'awake', 'swish', 'yawn', 'stretch');
+    inCatEl.classList.remove('walking', 'walking-back', 'crouch', 'on-lap', 'awake', 'swish', 'yawn', 'stretch');
   }
 
   function animateRoomCatWalk(pts, durMs, token){
@@ -4403,6 +4586,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     startLapPurr();
     boostLapPurr(2000);
     syncCatActionButtons();
+    updateHomeBus();
     showWhisper('ตุบ~ น้องแมวกระโดดขึ้นมานอนตักแล้ว นวดผ้าห่มเบาๆ ก่อนขดตัวลงอย่างสบายใจ', 4200, 'paw');
     const r = lapCatHit.getBoundingClientRect();
     if(r.width > 0){
@@ -4420,8 +4604,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   async function dismissLapCat(instant=false){
     lapCatToken++;
-    stopAutoPet();
-    endPointerPet();
+    forceHidePetHand();
     clearTimeout(lapSniffTimer);
     clearTimeout(lapBlissTimer);
     stopLapPurr();
@@ -4431,11 +4614,9 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       catBusy = false;
       document.body.classList.remove('cat-on-lap');
       lapCatWrap.classList.remove('on', 'jumping', 'hopping-down', 'kneading', 'petting', 'bliss', 'sniffing', 'blinking', 'ear-twitch');
-      lapCatWhole.style.setProperty('--pet-x', '0px');
-      lapCatWhole.style.setProperty('--pet-y', '0px');
-      lapCatWhole.style.setProperty('--pet-rot', '0deg');
       resetRoomCatPos();
       syncCatActionButtons();
+      updateHomeBus();
       return;
     }
     const tk = lapCatToken;
@@ -4450,20 +4631,21 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     document.body.classList.remove('cat-on-lap');
     lapCatState = 'off';
     syncCatActionButtons();
+    updateHomeBus();
 
-    // Gently walk room cat back to its warm spot on the rug
-    inCatEl.classList.remove('on-lap');
+    // Turn & walk away (rear 3/4 view facing the fireplace rug!) back to its warm spot
+    inCatEl.classList.remove('on-lap', 'walking', 'crouch', 'awake');
     if(!clockOpen && wIn.classList.contains('on') && !inTvCorner){
-      inCatEl.classList.add('walking');
+      inCatEl.classList.add('walking-back');
       const okBack = await animateRoomCatWalk([
-        { x: 1170, y: 780, s: 1.72 },
-        { x: 1285, y: 710, s: 1.32 },
+        { x: 1170, y: 785, s: 1.72 },
+        { x: 1285, y: 715, s: 1.32 },
         { x: 1395, y: 650, s: 1.0 }
-      ], 1300, tk);
+      ], 1400, tk);
       if(!okBack || !alive()) return;
     }
     resetRoomCatPos();
-    showWhisper('น้องแมวกระโดดลงไปขดตัวนอนอุ่นๆ หน้าเตาผิงเหมือนเดิมแล้ว', 3200, 'paw');
+    showWhisper('น้องแมวกระโดดลงไปเดินกลับไปขดตัวนอนอุ่นๆ หน้าเตาผิงแล้ว', 3200, 'paw');
   }
 
   function toggleLapCat(){
@@ -4471,6 +4653,10 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     else if(lapCatState === 'on') dismissLapCat(false);
   }
 
+  lapCatLeaveBtn.addEventListener('pointerdown', (e)=>{
+    e.stopPropagation();
+    forceHidePetHand();
+  });
   lapCatLeaveBtn.addEventListener('click', (e)=>{
     e.stopPropagation();
     initAudio();
@@ -4492,12 +4678,12 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   let autoPetToken = 0;
 
   function applyPetHandTransform(){
-    // Anchor fingertips/palm gently over the cat's crown so the happy closed eyes & cheeks remain clearly visible!
-    const hw = fpPetHand.offsetWidth || 185;
-    const hh = fpPetHand.offsetHeight || 178;
+    // Anchor fingertips/palm of top-down left hand gently over the cat's crown & striped spine!
+    const hw = fpPetHand.offsetWidth || 195;
+    const hh = fpPetHand.offsetHeight || 195;
     const tx = petHandCur.x - hw * 0.68;
-    const ty = petHandCur.y - hh * 0.56;
-    fpPetHand.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${(petHandCur.rot - 8).toFixed(2)}deg) scale(${petHandCur.scale.toFixed(3)})`;
+    const ty = petHandCur.y - hh * 0.32;
+    fpPetHand.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${petHandCur.rot.toFixed(2)}deg) scale(${petHandCur.scale.toFixed(3)})`;
   }
 
   function updateCatHeadNuzzle(clientX, clientY){
@@ -4505,35 +4691,53 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(r.width <= 0) return;
     const nx = Math.max(-1, Math.min(1, ((clientX - r.left) / r.width) * 2 - 1));
     const ny = Math.max(-1, Math.min(1, ((clientY - r.top) / r.height) * 2 - 1));
-    // Cat gently leans its head upward & slightly into your palm!
-    lapCatWhole.style.setProperty('--pet-x', `${(nx * 10).toFixed(1)}px`);
-    lapCatWhole.style.setProperty('--pet-y', `${(-5.5 + ny * 3.5).toFixed(1)}px`);
-    lapCatWhole.style.setProperty('--pet-rot', `${(nx * 6.5).toFixed(2)}deg`);
-    // Sync 3D shadow directly on cat's crown
-    if(lapHeadShadow){
-      lapHeadShadow.setAttribute('cx', (316 + nx * 44).toFixed(1));
-      lapHeadShadow.setAttribute('cy', (134 + Math.max(-14, Math.min(24, ny * 26))).toFixed(1));
+    // Cat gently presses its head & ears upward into your palm
+    lapCatWhole.style.setProperty('--pet-x', `${(nx * 8).toFixed(1)}px`);
+    lapCatWhole.style.setProperty('--pet-y', `${(-4.5 + ny * 3.5).toFixed(1)}px`);
+    lapCatWhole.style.setProperty('--pet-rot', `${(nx * 6).toFixed(2)}deg`);
+    // Sync 3D shadow smoothly across BOTH head crown and striped dorsal back
+    if(lapPetShadow){
+      const svgX = 322 + nx * 138;
+      const svgY = 176 + Math.max(-42, Math.min(58, ny * 62));
+      lapPetShadow.setAttribute('cx', svgX.toFixed(1));
+      lapPetShadow.setAttribute('cy', svgY.toFixed(1));
     }
+  }
+
+  function forceHidePetHand(){
+    autoPetToken++;
+    if(petRaf){ cancelAnimationFrame(petRaf); petRaf = null; }
+    if(petPointerId !== null){
+      try{ lapCatHit.releasePointerCapture(petPointerId); }catch(_){}
+      petPointerId = null;
+    }
+    petActive = false;
+    fpPetHand.classList.remove('on');
+    lapCatWrap.classList.remove('petting', 'bliss');
+    lapCatWhole.style.setProperty('--pet-x', '0px');
+    lapCatWhole.style.setProperty('--pet-y', '0px');
+    lapCatWhole.style.setProperty('--pet-rot', '0deg');
   }
 
   function startPetLoop(){
     if(petRaf) return;
     function tick(){
+      if(!petActive || lapCatState !== 'on'){
+        petRaf = null;
+        return;
+      }
       petHandCur.x += (petHandTarget.x - petHandCur.x) * 0.24;
       petHandCur.y += (petHandTarget.y - petHandCur.y) * 0.24;
       petHandCur.rot += (petHandTarget.rot - petHandCur.rot) * 0.22;
       petHandCur.scale += (petHandTarget.scale - petHandCur.scale) * 0.22;
       applyPetHandTransform();
-      if(petActive){
-        petRaf = requestAnimationFrame(tick);
-      } else {
-        petRaf = null;
-      }
+      petRaf = requestAnimationFrame(tick);
     }
     petRaf = requestAnimationFrame(tick);
   }
 
   function registerPetStroke(clientX, clientY){
+    if(lapCatState !== 'on') return;
     lapHasPetted = true;
     lapCatHint.classList.remove('show');
     lapPetCount++;
@@ -4552,33 +4756,40 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   function stopAutoPet(){
     autoPetToken++;
+    if(!petActive){
+      fpPetHand.classList.remove('on');
+      lapCatWrap.classList.remove('petting');
+    }
   }
 
-  async function runAutoPetStrokes(originX, originY){
+  async function runAutoPetStrokes(){
+    if(lapCatState !== 'on') return;
     const tk = ++autoPetToken;
     const alive = ()=> tk === autoPetToken && lapCatState === 'on' && !petActive;
     const r = lapCatHit.getBoundingClientRect();
     if(r.width <= 0) return;
-    const cx = r.left + r.width * 0.5;
-    const cy = r.top + r.height * 0.14;
+    // Stroke gracefully from the cat's crown (left-center) all the way across its warm striped back (center-right)!
+    const crownX = r.left + r.width * 0.26;
+    const crownY = r.top + r.height * 0.22;
+    const backX  = r.left + r.width * 0.66;
+    const backY  = r.top + r.height * 0.34;
 
     lapHasPetted = true;
     lapCatHint.classList.remove('show');
     lapCatWrap.classList.add('petting');
     boostLapPurr(2600);
 
-    // Smooth 2-pass dimensional stroke from forehead over crown to ears/neck
     const waypoints = [
-      { x: cx - r.width * 0.14, y: cy - 18, rot: -12, sc: 1.06, ms: 260, stroke: false },
-      { x: cx - r.width * 0.08, y: cy + 2,  rot: -4,  sc: 0.96, ms: 240, stroke: true  },
-      { x: cx + r.width * 0.14, y: cy + 12, rot: 9,   sc: 0.95, ms: 460, stroke: false },
-      { x: cx - r.width * 0.08, y: cy - 6,  rot: -8,  sc: 1.02, ms: 340, stroke: false },
-      { x: cx - r.width * 0.04, y: cy + 4,  rot: -2,  sc: 0.96, ms: 240, stroke: true  },
-      { x: cx + r.width * 0.16, y: cy + 16, rot: 11,  sc: 0.95, ms: 480, stroke: false },
-      { x: cx - r.width * 0.12, y: cy - 26, rot: -14, sc: 1.04, ms: 280, stroke: false }
+      { x: crownX - 10, y: crownY - 16, rot: -10, sc: 1.05, ms: 240, stroke: false },
+      { x: crownX + 4,  y: crownY + 2,  rot: -2,  sc: 0.96, ms: 220, stroke: true  },
+      { x: backX,       y: backY,       rot: 10,  sc: 0.94, ms: 520, stroke: false },
+      { x: crownX + 6,  y: crownY - 12, rot: -8,  sc: 1.02, ms: 340, stroke: false },
+      { x: crownX + 10, y: crownY + 4,  rot: -1,  sc: 0.96, ms: 220, stroke: true  },
+      { x: backX + 12,  y: backY + 8,   rot: 12,  sc: 0.94, ms: 540, stroke: false },
+      { x: crownX - 18, y: crownY - 22, rot: -14, sc: 1.04, ms: 260, stroke: false }
     ];
 
-    petHandCur = { x: cx - r.width * 0.24, y: cy - 32, rot: -16, scale: 1.08 };
+    petHandCur = { x: crownX - 30, y: crownY - 26, rot: -14, scale: 1.06 };
     applyPetHandTransform();
     fpPetHand.classList.add('on');
 
@@ -4605,30 +4816,52 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       });
     }
 
-    if(tk === autoPetToken && !petActive){
+    // Always hide petting hand when loop exits unless user took over with live pointer drag
+    if(!petActive){
       fpPetHand.classList.remove('on');
       lapCatWrap.classList.remove('petting');
-      lapCatWrap.classList.add('bliss');
       lapCatWhole.style.setProperty('--pet-x', '0px');
       lapCatWhole.style.setProperty('--pet-y', '0px');
       lapCatWhole.style.setProperty('--pet-rot', '0deg');
-      clearTimeout(lapBlissTimer);
-      lapBlissTimer = setTimeout(()=>lapCatWrap.classList.remove('bliss'), 1800);
+      if(tk === autoPetToken && lapCatState === 'on'){
+        lapCatWrap.classList.add('bliss');
+        clearTimeout(lapBlissTimer);
+        lapBlissTimer = setTimeout(()=>lapCatWrap.classList.remove('bliss'), 1800);
+      }
     }
   }
 
   function endPointerPet(){
-    if(!petActive) return;
+    if(petRaf){ cancelAnimationFrame(petRaf); petRaf = null; }
+    if(!petActive){
+      fpPetHand.classList.remove('on');
+      lapCatWrap.classList.remove('petting');
+      return;
+    }
     petActive = false;
     petPointerId = null;
     fpPetHand.classList.remove('on');
     lapCatWrap.classList.remove('petting');
-    lapCatWrap.classList.add('bliss');
     lapCatWhole.style.setProperty('--pet-x', '0px');
     lapCatWhole.style.setProperty('--pet-y', '0px');
     lapCatWhole.style.setProperty('--pet-rot', '0deg');
-    clearTimeout(lapBlissTimer);
-    lapBlissTimer = setTimeout(()=>lapCatWrap.classList.remove('bliss'), 1700);
+    if(lapCatState === 'on'){
+      lapCatWrap.classList.add('bliss');
+      clearTimeout(lapBlissTimer);
+      lapBlissTimer = setTimeout(()=>lapCatWrap.classList.remove('bliss'), 1700);
+    }
+  }
+
+  function clampTopDownPetTarget(clientX, clientY){
+    const hr = lapCatHit.getBoundingClientRect();
+    if(hr.width <= 0) return { x: clientX, y: clientY };
+    // Keep hand gracefully gliding over the crown & curved dorsal spine without covering the eyes on the lower-left!
+    const relX = (clientX - hr.left) / hr.width;
+    const maxYFrac = relX < 0.42 ? 0.30 : 0.62;
+    return {
+      x: Math.max(hr.left + hr.width * 0.14, Math.min(hr.right - hr.width * 0.12, clientX)),
+      y: Math.max(hr.top + hr.height * 0.08, Math.min(hr.top + hr.height * maxYFrac, clientY))
+    };
   }
 
   lapCatHit.addEventListener('pointerdown', (e)=>{
@@ -4643,46 +4876,43 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     petLastPt = { x: e.clientX, y: e.clientY };
     petDragDist = 0;
     petStrokeAcc = 0;
-    const hr0 = lapCatHit.getBoundingClientRect();
-    const startY = hr0.height > 0 ? Math.min(e.clientY, hr0.top + hr0.height * 0.34) : e.clientY;
-    petHandCur = { x: e.clientX - 24, y: startY - 20, rot: -10, scale: 1.04 };
-    petHandTarget = { x: e.clientX, y: startY, rot: -2, scale: 0.96 };
+    const pt = clampTopDownPetTarget(e.clientX, e.clientY);
+    petHandCur = { x: pt.x - 22, y: pt.y - 16, rot: -10, scale: 1.04 };
+    petHandTarget = { x: pt.x, y: pt.y, rot: -2, scale: 0.96 };
     applyPetHandTransform();
     fpPetHand.classList.add('on');
     lapCatWrap.classList.add('petting');
     lapCatWrap.classList.remove('bliss');
-    updateCatHeadNuzzle(e.clientX, e.clientY);
+    updateCatHeadNuzzle(pt.x, pt.y);
     boostLapPurr(2000);
     startPetLoop();
   });
 
   lapCatHit.addEventListener('pointermove', (e)=>{
-    if(!petActive || e.pointerId !== petPointerId) return;
+    if(!petActive || e.pointerId !== petPointerId || lapCatState !== 'on') return;
     const dx = e.clientX - petLastPt.x;
     const dy = e.clientY - petLastPt.y;
     const d = Math.hypot(dx, dy);
     petDragDist += d;
     petStrokeAcc += d;
     petLastPt = { x: e.clientX, y: e.clientY };
-    const tilt = Math.max(-14, Math.min(14, dx * 0.85));
-    const hr = lapCatHit.getBoundingClientRect();
-    const clampedY = hr.height > 0 ? Math.min(e.clientY, hr.top + hr.height * 0.34) : e.clientY;
-    petHandTarget = { x: e.clientX, y: clampedY, rot: tilt, scale: 0.95 };
-    updateCatHeadNuzzle(e.clientX, e.clientY);
+    const tilt = Math.max(-14, Math.min(14, dx * 0.75));
+    const pt = clampTopDownPetTarget(e.clientX, e.clientY);
+    petHandTarget = { x: pt.x, y: pt.y, rot: tilt, scale: 0.95 };
+    updateCatHeadNuzzle(pt.x, pt.y);
     if(petStrokeAcc >= 48){
       petStrokeAcc = 0;
-      registerPetStroke(e.clientX, e.clientY);
+      registerPetStroke(pt.x, pt.y);
     }
   });
 
   function handlePetPointerUp(e){
     if(!petActive || e.pointerId !== petPointerId) return;
     const wasTap = petDragDist < 16;
-    const tapX = e.clientX, tapY = e.clientY;
     try{ lapCatHit.releasePointerCapture(e.pointerId); }catch(_){}
     endPointerPet();
     if(wasTap && lapCatState === 'on'){
-      runAutoPetStrokes(tapX, tapY);
+      runAutoPetStrokes();
     }
   }
   lapCatHit.addEventListener('pointerup', handlePetPointerUp);
