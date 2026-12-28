@@ -1134,16 +1134,19 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     width:min(94vw,372px);
     bottom:0;
   }
+  /* Keep modals & countdown cleanly below top-left clock pill & progress dots on all phones */
+  #panel{padding-top:calc(env(safe-area-inset-top,0px) + 68px)}
+  #pcOv{padding-top:calc(env(safe-area-inset-top,0px) + 68px);justify-content:flex-start}
   body.cat-on-lap.clock-open #cd{
-    top:calc(env(safe-area-inset-top,0px) + 52px);
+    top:calc(env(safe-area-inset-top,0px) + 68px);
   }
   body.cat-on-lap.clock-open .cdBox{
-    padding:12px 14px 11px;
+    padding:11px 14px 10px;
   }
   body.cat-on-lap.clock-open .cdNote{
-    font-size:12px;margin:6px auto 2px;
+    font-size:12px;margin:5px auto 2px;
   }
-  body.cat-on-lap.clock-open #cdBtns{margin-top:9px}
+  body.cat-on-lap.clock-open #cdBtns{margin-top:8px}
   body.cat-on-lap.clock-open #cdBtns .btn{font-size:12px;padding:7px 11px}
   body.cat-on-lap.clock-open #cdCozyBtns{margin-top:7px;padding-top:7px}
   body.cat-on-lap.clock-open #cdCozyBtns .btn{font-size:11.5px;padding:6px 10px}
@@ -1152,6 +1155,33 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     width:min(58vw,228px);
   }
   #fpPetHand{width:min(42vw,164px)}
+}
+/* Extra-compact spacing for shorter phones (e.g. iPhone SE 375x667) */
+@media(max-width:640px) and (max-height:720px){
+  body.cat-on-lap.clock-open #cd{
+    top:calc(env(safe-area-inset-top,0px) + 72px);
+  }
+  body.cat-on-lap.clock-open .cdBox{
+    padding:8px 11px 8px;
+  }
+  body.cat-on-lap.clock-open .cdTitle{font-size:10.5px;margin-bottom:2px}
+  body.cat-on-lap.clock-open .cdHeadline{font-size:16.5px;margin-bottom:2px}
+  body.cat-on-lap.clock-open .cdSubDate{font-size:11.5px;margin-bottom:5px}
+  body.cat-on-lap.clock-open .cdTime{font-size:clamp(21px,4.2vh,28px)}
+  body.cat-on-lap.clock-open .cdSync{font-size:10.5px;padding:3px 8px;margin-top:4px}
+  body.cat-on-lap.clock-open .cdNote{display:none}
+  body.cat-on-lap.clock-open #cdBtns{margin-top:6px;gap:6px}
+  body.cat-on-lap.clock-open #cdBtns .btn{font-size:11.5px;padding:6px 10px}
+  body.cat-on-lap.clock-open #cdCozyBtns{margin-top:6px;padding-top:6px;gap:6px}
+  body.cat-on-lap.clock-open #cdCozyBtns .btn{font-size:11px;padding:5px 9px}
+  body.clock-open #lapCatWrap{
+    width:min(78vw,292px);
+  }
+  body.cat-on-lap.clock-open #whisper{
+    bottom:calc(env(safe-area-inset-bottom,0px) + 196px);
+    font-size:12px;
+    padding:7px 12px;
+  }
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.2s !important}
