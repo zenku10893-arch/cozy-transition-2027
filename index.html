@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#0c1026">
 <meta name="description" content="The Cozy Transition 2026 → 2027 ค่ำคืนส่งท้ายปีเก่าต้อนรับปีใหม่ในบ้านไม้กลางหิมะ พร้อมนาฬิกาเวลาจริงประเทศไทย (Asia/Bangkok, UTC+7) มุมทีวีความทรงจำ และพลุฉลองปีใหม่">
 <title>The Cozy Transition · 2026 → 2027</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Cozy Transition · 2026 → 2027">
+<meta property="og:description" content="คืนข้ามปีเงียบๆ ในบ้านไม้กลางหิมะ — ค่อยๆ พักใจ ปล่อยวางปีเก่า แล้วต้อนรับปี 2027 ไปด้วยกัน">
+<meta property="og:url" content="https://zenku10893-arch.github.io/cozy-transition-2027/">
+<meta property="og:image" content="https://zenku10893-arch.github.io/cozy-transition-2027/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Cozy Transition · 2026 → 2027">
+<meta name="twitter:image" content="https://zenku10893-arch.github.io/cozy-transition-2027/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1535'/%3E%3Cpath d='M12 36L32 18L52 36Z' fill='%23a93028'/%3E%3Crect x='18' y='35' width='28' height='18' rx='2' fill='%236f4128'/%3E%3Crect x='28' y='40' width='8' height='13' fill='%23ffe394'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23f3c969'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,7 +292,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   transform:translate(-50%,16px);z-index:33;
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
   padding:7px 10px;border-radius:12px;
-  max-width:94vw;
+  width:max-content;max-width:94vw;
   background:rgba(16,11,8,.76);
   border:1px solid rgba(243,201,105,.24);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
@@ -327,7 +335,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 #btnPanRight{right:14px}
 #btnPanLeft{left:14px}
 @media(max-width:640px){
-  .room-edge-btn span{display:none}
+  .room-edge-btn > span:not([id]){display:none}
   .room-edge-btn{padding:10px}
 }
 
@@ -749,6 +757,53 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   opacity:.82;font-size:12px;line-height:1.65;text-shadow:0 1px 8px rgba(0,0,0,.65);
 }
 
+/* ===== Cat animation (wake / peek / yawn / stretch) ===== */
+#catRig{transform-box:fill-box;transform-origin:50% 100%}
+#catHead{transform-box:fill-box;transform-origin:85% 88%;transition:transform .75s cubic-bezier(.3,1.25,.5,1)}
+#catEyesClosed,#catEyesOpen{transition:opacity .25s ease}
+#catEyesOpen{opacity:0}
+#catMouth{transform-box:fill-box;transform-origin:50% 0%;transform:scaleY(0);transition:transform .5s ease}
+#inCat.awake #catHead{transform:translate(-1px,-5px) rotate(-7deg)}
+#inCat.awake #catEyesOpen{opacity:1}
+#inCat.awake #catEyesClosed{opacity:0}
+#inCat.yawn #catHead{transform:translate(-2px,-7px) rotate(-16deg)}
+#inCat.yawn #catEyesOpen{opacity:0}
+#inCat.yawn #catEyesClosed{opacity:1}
+#inCat.yawn #catMouth{transform:scaleY(1)}
+#inCat.stretch #catHead{transform:translate(-4px,6px) rotate(13deg)}
+#inCat.stretch #catRig{animation:catStretch 3.2s ease-in-out}
+#inCat.swish #catTail{animation-duration:.55s}
+@keyframes catStretch{0%{transform:scale(1,1)}30%,70%{transform:scale(1.15,.86)}100%{transform:scale(1,1)}}
+#catZs{transition:opacity .4s ease}
+#inCat.awake #catZs{opacity:0}
+.catz{opacity:0;animation:catZ 4.6s ease-in-out infinite}
+.catz.z2{animation-delay:1.5s}
+.catz.z3{animation-delay:3s}
+@keyframes catZ{0%{opacity:0;transform:translate(0,4px)}25%{opacity:.85}100%{opacity:0;transform:translate(9px,-16px)}}
+
+/* ===== Small helpers & finale UI ===== */
+.link-btn{background:none;border:0;color:var(--gold2);opacity:.72;font-size:12px;text-decoration:underline;margin-top:10px;cursor:pointer;font-family:inherit}
+.link-btn:hover{opacity:1}
+#tvStandby{padding:clamp(6px,2%,12px);gap:clamp(3px,1.5%,7px);overflow:hidden}
+#tvPostcardBtn,#tvStandbySkip{display:none}
+body.finale-mode #tvPostcardBtn{display:inline-flex}
+body.finale-mode #tvStandbySkip{display:inline-flex;margin-top:4px}
+body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px)}
+@media(max-width:640px){
+  #tvStandby{padding:6px 8px;gap:4px;font-size:10.5px;line-height:1.35}
+  #tvStandby .tv-tag,#tvStandbyMsg small,#tvStandbyMsg br{display:none}
+  #tvStandby .tv-pick-btn{margin-top:1px;padding:4px 8px;font-size:10px;line-height:1.25}
+  body.finale-mode #tvStandbySkip{margin-top:1px}
+  #tvControls{gap:4px;padding:6px 7px;width:min(94vw,372px);max-width:96vw}
+  .tv-ctrl-btn{height:32px;padding:0 8px;font-size:12px}
+  .tv-ctrl-btn.icon-only{width:32px}
+  .tv-vol-wrap input[type=range]{width:44px}
+  .tv-ctrl-sep{display:none}
+  #tvBackHearthBtn span,#tvToSkyBtn span{display:none}
+  #tvBackHearthBtn,#tvToSkyBtn{width:32px;padding:0;justify-content:center}
+  body.tv-mode #btnPanLeft{display:none}
+  body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 102px);font-size:13.5px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.2s !important}
 }
@@ -1088,18 +1143,33 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   <ellipse cx="1200" cy="760" rx="385" ry="82" fill="#781f1b"/>
   <ellipse cx="1200" cy="760" rx="342" ry="64" fill="#992e28" stroke="#f3c969" stroke-width="3" stroke-dasharray="10 8"/>
 
-  <!-- Sleeping Cat -->
+  <!-- Sleeping Cat (animated: breathing, tail, ear twitch, wakes / peeks / yawns / stretches) -->
   <g id="inCat" class="tap" transform="translate(1395,650)" role="button" aria-label="แมวกำลังหลับ">
     <ellipse cx="52" cy="54" rx="54" ry="15" fill="#3a100c" opacity=".42"/>
-    <g id="catBody">
-      <path id="catTail" d="M88 46 Q116 40 112 24 Q108 16 96 22" fill="none" stroke="#d88f4c" stroke-width="11" stroke-linecap="round"/>
-      <ellipse cx="48" cy="40" rx="46" ry="26" fill="#e29a58"/>
-      <path d="M26 24 Q40 18 54 24 M42 18 Q58 18 68 28" stroke="#b96d32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <circle cx="24" cy="36" r="20" fill="#eab070"/>
-      <polygon points="10,22 14,5 25,18" fill="#d88f4c"/>
-      <g id="catEar"><polygon points="27,18 39,6 40,24" fill="#d88f4c"/></g>
-      <path d="M13 38 Q17 42 21 38 M26 38 Q30 42 34 38" stroke="#4a2815" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-      <circle cx="23.5" cy="43" r="2.2" fill="#b45a50"/>
+    <g id="catRig">
+      <g id="catBody">
+        <path id="catTail" d="M88 46 Q116 40 112 24 Q108 16 96 22" fill="none" stroke="#d88f4c" stroke-width="11" stroke-linecap="round"/>
+        <ellipse cx="48" cy="40" rx="46" ry="26" fill="#e29a58"/>
+        <path d="M26 24 Q40 18 54 24 M42 18 Q58 18 68 28" stroke="#b96d32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <g id="catHead">
+          <circle cx="24" cy="36" r="20" fill="#eab070"/>
+          <polygon points="10,22 14,5 25,18" fill="#d88f4c"/>
+          <g id="catEar"><polygon points="27,18 39,6 40,24" fill="#d88f4c"/></g>
+          <path id="catEyesClosed" d="M13 38 Q17 42 21 38 M26 38 Q30 42 34 38" stroke="#4a2815" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <g id="catEyesOpen">
+            <ellipse cx="17" cy="37" rx="3.7" ry="4.5" fill="#a6cf6b"/><ellipse cx="17" cy="37.4" rx="1.5" ry="3.5" fill="#2a170b"/><circle cx="16" cy="35.4" r="1" fill="#fff"/>
+            <ellipse cx="30" cy="37" rx="3.7" ry="4.5" fill="#a6cf6b"/><ellipse cx="30" cy="37.4" rx="1.5" ry="3.5" fill="#2a170b"/><circle cx="29" cy="35.4" r="1" fill="#fff"/>
+          </g>
+          <ellipse id="catMouth" cx="23.5" cy="46.5" rx="3.6" ry="4.8" fill="#7a2f2f"/>
+          <circle cx="23.5" cy="43" r="2.2" fill="#b45a50"/>
+          <path d="M9 42 L1 40 M9 45 L2 47 M38 42 L45 40 M38 45 L44 47" stroke="#fff4e3" stroke-width="1" opacity=".55" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+    <g id="catZs" fill="#fff4e3" font-size="13" font-weight="700" pointer-events="none">
+      <text class="catz z1" x="-2" y="4">z</text>
+      <text class="catz z2" x="6" y="-6" font-size="10">z</text>
+      <text class="catz z3" x="14" y="-14" font-size="8">z</text>
     </g>
   </g>
 
@@ -1302,12 +1372,13 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   <div id="tvScanStartup"><div id="tvScanLine"></div></div>
   <div id="tvStandby">
     <div class="tv-tag" id="tvStandbyTag"></div>
-    <div id="tvStandbyMsg">ยังไม่ได้กำหนดไฟล์วิดีโอ<br>ใส่ลิงก์หรือ path ใน <code>config.js</code> (<code>memoryVideoUrl</code>)</div>
+    <div id="tvStandbyMsg">ยังไม่มีวิดีโอสรุปปีอยู่ในแผ่นนี้<br><small>(ผู้จัดทำใส่ได้ที่ <code>config.js</code> → <code>memoryVideoUrl</code>)</small></div>
     <label class="tv-pick-btn" id="tvPickLabel">
       <span id="tvPickIcon"></span>
       เลือกไฟล์วิดีโอจากเครื่องเพื่อเล่น
       <input type="file" id="tvLocalFileInput" accept="video/*" style="display:none">
     </label>
+    <button type="button" class="tv-pick-btn" id="tvStandbySkip"></button>
   </div>
   <button type="button" id="tvTapToPlay" aria-label="แตะเพื่อเริ่มเล่นวิดีโอ"></button>
 </div>
@@ -1323,6 +1394,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     <button type="button" class="tv-ctrl-btn icon-only" id="tvMuteBtn" aria-label="ปิดหรือเปิดเสียงวิดีโอ" title="เสียงวิดีโอ"></button>
     <input type="range" id="tvVolRange" min="0" max="1" step="0.05" value="0.85" aria-label="ระดับเสียงวิดีโอ">
   </div>
+  <button type="button" class="tv-ctrl-btn primary" id="tvPostcardBtn"></button>
   <span class="tv-ctrl-sep"></span>
   <button type="button" class="tv-ctrl-btn" id="tvBackHearthBtn"></button>
   <button type="button" class="tv-ctrl-btn" id="tvToSkyBtn"></button>
@@ -1357,6 +1429,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     <span class="cdot" data-step="6"></span>
     <span class="cdot" data-step="7"></span>
     <span class="cdot" data-step="8"></span>
+    <span class="cdot" data-step="9"></span>
   </div>
 </div>
 
@@ -1458,8 +1531,8 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 
 <!-- Cinematic New Year Message (floating gently over sky) -->
 <div id="hny">
-  <div class="t1">สวัสดีปี 2027</div>
-  <div class="t2">ขอให้ปีใหม่นี้ เป็นปีที่ใจดีกับคุณ</div>
+  <div class="t1" id="hnyT1">สวัสดีปี 2027</div>
+  <div class="t2" id="hnyT2">ขอให้ปีใหม่นี้ เป็นปีที่ใจดีกับคุณ</div>
 </div>
 
 <!-- Heirloom Postcard Overlay (optional keepsake) -->
@@ -1475,6 +1548,8 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     <button type="button" class="btn gold" id="btnDownloadPc"></button>
     <button type="button" class="btn soft" id="btnEditName"></button>
     <button type="button" class="btn soft" id="btnCopyWish"></button>
+    <button type="button" class="btn soft" id="btnSharePc"></button>
+    <button type="button" class="btn ghost" id="btnClosePc"></button>
     <button type="button" class="btn ghost" id="btnBackToSky"></button>
     <button type="button" class="btn ghost" id="btnReplay"></button>
   </div>
@@ -1485,7 +1560,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 <div id="fade"></div>
 <div id="start">
   <div class="start-card">
-    <div class="stYear">THE COZY TRANSITION · 2026 → 2027</div>
+    <div class="stYear" id="startYearLabel">THE COZY TRANSITION · 2026 → 2027</div>
     <h1 id="startHeadline">คืนนี้ไม่ต้องรีบไปไหนนะ</h1>
     <div class="start-th-sub" id="startSubYear">ค่ำคืนข้ามปี ๒๕๖๙ → ๒๕๗๐</div>
     <p id="startDesc">ลองปล่อยให้เวลาค่อยๆ เดินไป<br>และให้ตัวเองได้พักจากเรื่องราวตลอดทั้งปีสักครู่</p>
@@ -1495,6 +1570,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     </div><br>
     <button type="button" class="btn gold" id="btnStart"></button>
     <small>แนะนำให้เปิดเสียง เพื่อฟังเสียงลมหนาว เปลวไฟแตก มุมทีวี และพลุฉลองปีใหม่ตามเวลาจริงของประเทศไทย</small>
+    <div><button type="button" class="link-btn" id="btnClearSaved" style="display:none"></button></div>
   </div>
 </div>
 
@@ -1546,6 +1622,8 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     'lamp': '<path d="M8 2h8l4 10H4L8 2Z"/><path d="M12 12v6"/><path d="M8 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H8Z"/>'
   };
 
+  ICONS['share-2'] = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>';
+
   function ico(name, extraClass=''){
     const body = ICONS[name] || ICONS['sparkles'];
     return `<svg class="ico ${extraClass}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
@@ -1554,6 +1632,20 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   function setBtnContent(el, iconName, text, trailIcon=''){
     if(!el) return;
     el.innerHTML = `${iconName ? ico(iconName) : ''}${text ? `<span>${text}</span>` : ''}${trailIcon ? ico(trailIcon) : ''}`;
+  }
+
+  // Click cooldowns (so repeated taps never stack whispers / sounds) & line picker
+  const _thrAt = {};
+  function throttle(key, ms){
+    const n = performance.now();
+    if(_thrAt[key] && n - _thrAt[key] < ms) return false;
+    _thrAt[key] = n;
+    return true;
+  }
+  function pickLine(v, i, fallback){
+    if(Array.isArray(v) && v.length) return v[i % v.length];
+    if(typeof v === 'string' && v) return v;
+    return fallback;
   }
 
   // Hydrate static buttons & controls with crisp Lucide icons
@@ -1588,6 +1680,13 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   setBtnContent(document.getElementById('tvMuteBtn'), 'volume-2', '');
   setBtnContent(document.getElementById('tvBackHearthBtn'), 'arrow-left', 'เตาผิง');
   setBtnContent(document.getElementById('tvToSkyBtn'), 'sparkles', 'ท้องฟ้า');
+  document.getElementById('tvBackHearthBtn').title = 'กลับไปที่เตาผิง';
+  document.getElementById('tvToSkyBtn').title = 'ออกไปดูท้องฟ้า';
+  setBtnContent(document.getElementById('tvPostcardBtn'), 'mail', 'รับโปสการ์ด');
+  setBtnContent(document.getElementById('tvStandbySkip'), 'mail', 'ข้ามไปรับโปสการ์ดส่งท้าย');
+  setBtnContent(document.getElementById('btnSharePc'), 'share-2', 'แชร์โปสการ์ด');
+  setBtnContent(document.getElementById('btnClosePc'), 'home', 'กลับมานั่งพักในบ้าน');
+  setBtnContent(document.getElementById('btnClearSaved'), '', 'ล้างข้อความที่บันทึกไว้ในเครื่องนี้');
   setBtnContent(document.getElementById('tvStandbyTag'), 'tv', 'MEMORY TAPE STANDBY');
   document.getElementById('tvPickIcon').innerHTML = ico('upload', 'ico-sm');
   setBtnContent(document.getElementById('tvTapToPlay'), 'play', 'แตะที่หน้าจอทีวีเพื่อเริ่มเล่น');
@@ -1615,6 +1714,14 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   if(CFG.startButton){
     setBtnContent(document.getElementById('btnStart'), 'door-open', String(CFG.startButton).replace(/[\u2726\u2728]/g,'').trim());
   }
+
+  if(CFG.yearLabel){
+    document.getElementById('startYearLabel').textContent = 'THE COZY TRANSITION · ' + CFG.yearLabel;
+  }
+  const NY_TITLE = CFG.newYearTitle || 'สวัสดีปี 2027';
+  const NY_SUB = CFG.newYearSub || 'ขอให้ปีใหม่นี้ เป็นปีที่ใจดีกับคุณ';
+  document.getElementById('hnyT1').textContent = NY_TITLE;
+  document.getElementById('hnyT2').textContent = NY_SUB;
 
   /* ===== 2. TIMEZONE ENGINE — ASIA/BANGKOK (UTC+7) 3-STATE MACHINE ===== */
   const TARGET_UTC_MS = Date.parse(CFG.targetDateISO || '2027-01-01T00:00:00+07:00');
@@ -1666,12 +1773,12 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   }
 
   async function syncThailandServerClock(){
-    const tryFetch = async (url, parseFn) => {
+    const tryFetch = async (url, parseFn, init={}) => {
       const ctrl = new AbortController();
       const timer = setTimeout(()=>ctrl.abort(), 3200);
       try{
         const t0 = Date.now();
-        const res = await fetch(url, { cache:'no-store', signal:ctrl.signal });
+        const res = await fetch(url, Object.assign({ cache:'no-store', signal:ctrl.signal }, init));
         const t1 = Date.now();
         clearTimeout(timer);
         if(!res.ok) return null;
@@ -1691,7 +1798,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       off = await tryFetch(location.href.split('#')[0], async r=>{
         const d = r.headers.get('Date');
         return d ? Date.parse(d) : null;
-      });
+      }, { method:'HEAD' });
     }
     if(off !== null && Math.abs(off) < 1000 * 60 * 60 * 48){
       clockOffsetMs = off;
@@ -1963,7 +2070,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     if(musicTimer) clearInterval(musicTimer);
     musicTimer = setInterval(()=>{
       if(muted || !musicOn || !actx || actx.state !== 'running') return;
-      if(currentAmbience === 'hush') return;
+      if(currentAmbience === 'hush' || hcOn) return;
       const chord = CHORDS[chordIdx % CHORDS.length];
       chordIdx++;
       chord.forEach((freq, i)=>{
@@ -2053,6 +2160,38 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     osc.connect(lp); lp.connect(g); g.connect(masterComp);
     osc.start(t); lfo.start(t);
     osc.stop(t + 1.65); lfo.stop(t + 1.65);
+  }
+
+  function playWoodStep(){
+    if(muted || !actx || !masterComp || !sharedNoiseBuf) return;
+    const t = actx.currentTime;
+    const src = actx.createBufferSource(); src.buffer = sharedNoiseBuf;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 0.9;
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.085, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
+    src.connect(lp); lp.connect(g); g.connect(masterComp);
+    src.start(t, Math.random()*1.5, 0.2);
+    const o = actx.createOscillator(); const og = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(92, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.13);
+    og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(0.1, t + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    o.connect(og); og.connect(masterComp); o.start(t); o.stop(t + 0.2);
+  }
+
+  function playDoorShut(){
+    if(muted || !actx || !masterComp || !sharedNoiseBuf) return;
+    const t = actx.currentTime;
+    const o = actx.createOscillator(); const og = actx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(118, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.4);
+    og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(0.14, t + 0.02); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    o.connect(og); og.connect(masterComp); o.start(t); o.stop(t + 0.55);
+    const src = actx.createBufferSource(); src.buffer = sharedNoiseBuf;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    src.connect(lp); lp.connect(g); g.connect(masterComp); src.start(t, Math.random()*1.2, 0.35);
+    setTimeout(()=>playTone(1250, 0.05, 'triangle', 0.03), 330); // latch click
   }
 
   function playClockTick(isAccent=false){
@@ -2233,6 +2372,145 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     else fireNow();
   }
 
+  /* ===== 4b. "HOMECOMING" THEME — slow, tender piano for a tiring year =====
+     Procedurally composed: A minor → C major, 54 bpm, 16 bars (~71 s loop).
+     Soft felt-piano melody over a warm pad, a low pedal bass and a gentle arpeggio. */
+  const HC_BPM = 54, HC_BEAT = 60 / HC_BPM, HC_BAR = HC_BEAT * 4;
+  function hcNote(n){
+    const m = /^([A-G])(#|b)?(\d)$/.exec(n);
+    const semis = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 }[m[1]] + (m[2] === '#' ? 1 : (m[2] === 'b' ? -1 : 0));
+    const midi = (parseInt(m[3], 10) + 1) * 12 + semis;
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+  const HC_CHORDS = {
+    Am: { b:'A2', a:['A3','C4','E4','A4'] },
+    F:  { b:'F2', a:['F3','A3','C4','F4'] },
+    C:  { b:'C3', a:['G3','C4','E4','G4'] },
+    G:  { b:'G2', a:['G3','B3','D4','G4'] },
+    Dm: { b:'D3', a:['F3','A3','D4','F4'] }
+  };
+  const HC_PROG = ['Am','F','C','G','Am','F','C','G','F','C','Dm','Am','F','C','G','C'];
+  const HC_MELODY = [
+    [['E5',0,3],['D5',3,1]],
+    [['C5',0,2],['A4',2,2]],
+    [['E5',0,1.5],['G5',1.5,.5],['E5',2,2]],
+    [['D5',0,2],['B4',2,1],['D5',3,1]],
+    [['A4',0,1],['C5',1,1],['E5',2,2]],
+    [['F5',0,1.5],['E5',1.5,.5],['C5',2,2]],
+    [['G4',0,1],['C5',1,1],['E5',2,1],['D5',3,1]],
+    [['B4',0,2],['D5',2,2]],
+    [['A4',0,1],['C5',1,1],['F5',2,2]],
+    [['E5',0,2],['G5',2,1],['E5',3,1]],
+    [['F5',0,2],['D5',2,2]],
+    [['C5',0,1],['E5',1,3]],
+    [['C5',0,1],['F5',1,1],['A5',2,2]],
+    [['G5',0,2],['E5',2,1],['C5',3,1]],
+    [['D5',0,1],['B4',1,1],['G4',2,2]],
+    [['C5',0,4]]
+  ];
+  let homeBus = null, hcTimer = null, hcNextTime = 0, hcBar = 0;
+
+  function ensureHomeBus(){
+    if(homeBus || !actx) return;
+    homeBus = actx.createGain();
+    homeBus.gain.value = 0.0001;
+    homeBus.connect(masterComp);
+    if(reverbNode){
+      const send = actx.createGain();
+      send.gain.value = 0.42;
+      homeBus.connect(send);
+      send.connect(reverbNode);
+    }
+  }
+
+  function hcPiano(freq, t, dur, vel){
+    const g = actx.createGain();
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(Math.min(4800, freq*6 + 500), t);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(420, freq*1.5), t + dur);
+    [[1,'sine',1],[2,'triangle',0.2],[3,'sine',0.05]].forEach(([mul, type, amp])=>{
+      const o = actx.createOscillator(); o.type = type; o.frequency.value = freq*mul;
+      o.detune.value = (Math.random() - 0.5) * 5;
+      const og = actx.createGain(); og.gain.value = amp;
+      o.connect(og); og.connect(lp);
+      o.start(t); o.stop(t + dur + 0.1);
+    });
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vel, t + 0.014);
+    g.gain.exponentialRampToValueAtTime(vel*0.5, t + 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    lp.connect(g); g.connect(homeBus);
+  }
+
+  function hcPad(freqs, t, dur, vel){
+    freqs.forEach(f=>{
+      [-7, 7].forEach(det=>{
+        const o = actx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = det;
+        const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 820;
+        const g = actx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vel, t + Math.min(2.2, dur*0.45));
+        g.gain.setValueAtTime(vel, t + dur*0.7);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 1.4);
+        o.connect(lp); lp.connect(g); g.connect(homeBus);
+        o.start(t); o.stop(t + dur + 1.5);
+      });
+    });
+  }
+
+  function hcPlayBar(i, t){
+    const ch = HC_CHORDS[HC_PROG[i]];
+    hcPad(ch.a.slice(0, 3).map(hcNote), t, HC_BAR, 0.012);
+    hcPiano(hcNote(ch.b), t, HC_BAR * 0.98, 0.13);
+    hcPiano(hcNote(ch.b) * 2, t + HC_BEAT*2, HC_BEAT * 2, 0.035);
+    [0,2,1,3,2,1,2,1].forEach((k, n)=>{
+      hcPiano(hcNote(ch.a[k]), t + n*HC_BEAT/2 + Math.random()*0.01, 1.8, 0.034);
+    });
+    if(hcBar >= 2){ // the first two bars are just warmth, then the melody enters
+      HC_MELODY[i].forEach(([nn, st, du])=>{
+        hcPiano(hcNote(nn), t + st*HC_BEAT + (Math.random() - 0.3)*0.012, Math.min(5.5, du*HC_BEAT + 1.4), 0.11);
+      });
+    }
+    if(i === 15) hcPiano(hcNote('C6'), t + HC_BEAT*2, 4.5, 0.02);
+  }
+
+  function hcSchedule(){
+    if(!hcOn || !actx || actx.state !== 'running') return;
+    const now = actx.currentTime;
+    if(hcNextTime < now) hcNextTime = now + 0.15;
+    while(hcNextTime < now + 1.8){
+      hcPlayBar(hcBar % 16, hcNextTime);
+      hcNextTime += HC_BAR;
+      hcBar++;
+    }
+  }
+
+  function updateHomeBus(){
+    if(!actx || !homeBus) return;
+    const target = hcOn ? (musicOn ? 1 : 0) * (musicDuck < 1 ? 0.06 : 1) * 0.95 : 0;
+    homeBus.gain.setTargetAtTime(Math.max(0.0001, target), actx.currentTime, hcOn ? 1.4 : 0.7);
+  }
+
+  function startHomecomingMusic(){
+    if(!actx || hcOn) return;
+    ensureHomeBus();
+    hcOn = true;
+    hcBar = 0;
+    hcNextTime = actx.currentTime + 0.4;
+    clearInterval(hcTimer);
+    hcTimer = setInterval(()=>{ hcSchedule(); updateHomeBus(); }, 250);
+    hcSchedule();
+    updateHomeBus();
+  }
+
+  function stopHomecomingMusic(){
+    if(!hcOn) return;
+    hcOn = false;
+    clearInterval(hcTimer);
+    hcTimer = null;
+    updateHomeBus();
+  }
+
   // Audio controls & popover
   const musicBtn = document.getElementById('musicBtn');
   const audioBtn = document.getElementById('audioBtn');
@@ -2256,6 +2534,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   syncAudioUI();
 
   musicBtn.addEventListener('click', ()=>{
+    if(!throttle('music', 600)) return;
     initAudio();
     musicOn = !musicOn;
     syncAudioUI();
@@ -2412,6 +2691,49 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     showBurnOnCard: false,
     cocoaSips: 0
   };
+  const STATE_DEFAULTS = Object.assign({}, state);
+
+  /* --- Autosave of the letters (stays on this device only) --- */
+  const SAVE_KEY = 'cozy2027_saved_v1';
+  const SAVE_FIELDS = ['mood2026','reflectionNote','goodMemory','badMemory','word2027','wish2027','signerName','postcardTheme'];
+  let badBurned = false; // once burned, "let go" text is never kept
+  function saveState(){
+    try{
+      const o = {};
+      SAVE_FIELDS.forEach(k=>{
+        if(k === 'badMemory' && badBurned) return;
+        o[k] = state[k];
+      });
+      localStorage.setItem(SAVE_KEY, JSON.stringify(o));
+    }catch(_){}
+  }
+  function loadSaved(){
+    try{
+      const raw = localStorage.getItem(SAVE_KEY);
+      if(!raw) return false;
+      const o = JSON.parse(raw);
+      let any = false;
+      SAVE_FIELDS.forEach(k=>{
+        if(typeof o[k] === 'string' && o[k]){ state[k] = o[k]; any = true; }
+      });
+      return any;
+    }catch(_){ return false; }
+  }
+  function clearSaved(){
+    try{ localStorage.removeItem(SAVE_KEY); }catch(_){}
+    SAVE_FIELDS.forEach(k=>{ state[k] = STATE_DEFAULTS[k]; });
+    badBurned = false;
+  }
+  const hasSaved = loadSaved();
+  (function(){
+    const b = document.getElementById('btnClearSaved');
+    if(hasSaved && (state.reflectionNote || state.goodMemory || state.badMemory || state.wish2027)) b.style.display = 'inline';
+    b.addEventListener('click', ()=>{
+      clearSaved();
+      setBtnContent(b, 'check', 'ล้างข้อความที่บันทึกไว้แล้ว');
+      b.disabled = true;
+    });
+  })();
 
   let fxMode = 'snow'; // 'snow' | 'embers' | 'fireworks'
   let scene = 0; // 0 start, 1 ext far, 1.2 ext porch, 2 inside hearth, 2.5 tv corner, 3..5 letters, 6 relax, 7 clock, 8 fireworks, 10 postcard
@@ -2422,6 +2744,15 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   let clockOpen = false;
   let celebrationShowRunning = false;
   let showTimers = [];
+  // Finale (fireworks → first-person walk home → TV recap → postcard)
+  let finaleMode = false;      // true once the walk home has begun, until the user leaves the finale
+  let finaleBusy = false;      // true while a cinematic walk / closing narration is running
+  let finalePcPending = false;
+  let walkToken = 0;           // bumping this cancels any walk in progress
+  let walkSkip = false;
+  let fwAutoLaunch = true;     // auto fireworks / lanterns in the sky
+  let extCamWalked = false;
+  let hcOn = false;            // homecoming theme playing
   function clearShowTimers(){
     showTimers.forEach(id => clearTimeout(id));
     showTimers = [];
@@ -2465,9 +2796,11 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   const tvControls = document.getElementById('tvControls');
 
   function updateEdgeButtons(){
-    const insideFree = wIn.classList.contains('on') && !panel.classList.contains('on') && !clockOpen;
+    const pcOn = document.getElementById('pcOv').classList.contains('on');
+    const insideFree = wIn.classList.contains('on') && !panel.classList.contains('on') && !clockOpen && !finaleBusy && !pcOn;
     btnPanRight.classList.toggle('on', insideFree && !inTvCorner);
     btnPanLeft.classList.toggle('on', insideFree && inTvCorner);
+    document.body.classList.toggle('tv-mode', wIn.classList.contains('on') && inTvCorner);
   }
 
   // Top-right Home button returns smoothly to Scene 1 welcome
@@ -2498,6 +2831,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 
   /* --- SCENE 1: Arrival --- */
   function enterScene1(){
+    resetFinale();
     clearInterval(relaxTimer);
     clearShowTimers();
     scene = 1;
@@ -2592,32 +2926,39 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     else if(scene === 1.2) triggerWalkIntoHouse();
   });
 
-  // Exterior gentle Easter eggs
+  // Exterior gentle Easter eggs (each tap has a short cooldown)
   const SNOWMAN_NOTES = CFG_WHISP.snowman || [
     'มนุษย์หิมะยิ้มให้คุณ: "ดีใจนะที่เดินมาถึงปลายปีนี้ได้"',
     '"คืนนี้หนาวหน่อย แต่ข้างในเตาผิงอุ่นมากเลยนะ"',
-    'กดที่ดวงจันทร์บนฟ้าได้ด้วยนะ ถ้าอยากแอบขอพรเล็กๆ'
+    '"กดที่ดวงจันทร์บนฟ้าได้ด้วยนะ ถ้าอยากแอบขอพรเล็กๆ"'
   ];
-  let snowmanClicks = 0;
+  const MAILBOX_NOTES = CFG_WHISP.mailbox || 'การ์ดเล็กๆ ในตู้จดหมาย: "ไม่ว่าปีนี้จะหนักแค่ไหน คุณก็เก่งมากแล้วจริงๆ นะ"';
+  const MOON_NOTES = CFG_WHISP.moon || 'ดาวตกพาดผ่านท้องฟ้า... ลองเก็บคำอธิษฐานไว้ในใจเงียบๆ นะ';
+  let snowmanClicks = 0, mailboxClicks = 0, moonClicks = 0;
   document.getElementById('exSnowman').addEventListener('click', ()=>{
+    if(!throttle('snowman', 2600)) return;
     initAudio();
     const b = document.getElementById('snowmanBody');
     b.classList.remove('wobble'); void b.offsetWidth; b.classList.add('wobble');
     playBellNote(784, 1.1, 0.05);
-    showWhisper(SNOWMAN_NOTES[snowmanClicks % SNOWMAN_NOTES.length], 4200, 'sparkles');
+    showWhisper(pickLine(SNOWMAN_NOTES, snowmanClicks, ''), 4200, 'sparkles');
     snowmanClicks++;
   });
   document.getElementById('exMailbox').addEventListener('click', ()=>{
+    if(!throttle('mailbox', 3000)) return;
     initAudio();
     document.getElementById('mailFlag').classList.toggle('up');
     playBellNote(659.25, 1.2, 0.05);
-    showWhisper(CFG_WHISP.mailbox || 'การ์ดเล็กๆ ในตู้จดหมาย: "ไม่ว่าปีนี้จะหนักแค่ไหน คุณก็เก่งมากแล้วจริงๆ นะ"', 4800, 'mail');
+    showWhisper(pickLine(MAILBOX_NOTES, mailboxClicks, ''), 4800, 'mail');
+    mailboxClicks++;
   });
   document.getElementById('exMoon').addEventListener('click', ()=>{
+    if(!throttle('moon', 3500)) return;
     initAudio();
     playBellNote(1046.5, 2.2, 0.04);
     spawnShootingStar();
-    showWhisper(CFG_WHISP.moon || 'ดาวตกพาดผ่านท้องฟ้า... ลองเก็บคำอธิษฐานไว้ในใจเงียบๆ นะ', 4500, 'moon');
+    showWhisper(pickLine(MOON_NOTES, moonClicks, ''), 4500, 'moon');
+    moonClicks++;
   });
 
   /* --- SCENE 2: Inside Cabin Hearth --- */
@@ -2667,56 +3008,113 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     });
   }
 
-  // Interior interactive details
+  // Interior interactive details (each tap has a short cooldown)
   const COCOA_LINES = CFG_WHISP.cocoa || [
     'จิบแรกอุ่นๆ ไหลลงคอ... ให้ร่างกายได้ค่อยๆ ผ่อนคลายลงนะ',
     'กลิ่นช็อกโกแลตกับมาร์ชเมลโลว์หอมฟุ้ง... ปีนี้ทำดีที่สุดแล้วจริงๆ',
     'ค่อยๆ จิบต่อไปก็ได้ เวลานี้ไม่มีใครเร่งเธอแล้วนะ'
   ];
   function sipCocoa(){
+    if(!throttle('cocoa', 3200)) return;
     initAudio();
     playBellNote(587.33, 1.0, 0.045);
     state.cocoaSips++;
-    showWhisper(COCOA_LINES[(state.cocoaSips - 1) % COCOA_LINES.length], 4200, 'coffee');
+    showWhisper(pickLine(COCOA_LINES, state.cocoaSips - 1, ''), 4200, 'coffee');
   }
   document.getElementById('inMug').addEventListener('click', sipCocoa);
 
   const CAT_LINES = CFG_WHISP.cat || [
     'ครืด... ครืด... น้องแมวหลับตาพริ้ม รับความอบอุ่นข้างเตาผิง',
-    'ขนนุ่มๆ อุ่นมากเลย... เหมือนใจที่ค่อยๆ สงบลงในคืนนี้',
-    'น้องแมวขยับหูเบาๆ เหมือนจะบอกว่า "ฝันดีปีเก่า แล้วเจอกันปีหน้านะ"'
+    'น้องแมวแอบเปิดตาข้างหนึ่งมองคุณ แล้วหลับต่อด้วยความสบายใจ',
+    'หาว~ น้องแมวบิดขี้เกียจ... เหมือนจะบอกว่า "พักบ้างก็ได้นะ"',
+    'น้องแมวยืดตัวยาวๆ แล้วขดกลับเข้าที่เดิม ฝันดีปีเก่า แล้วเจอกันปีหน้านะ'
   ];
-  let catClicks = 0;
-  document.getElementById('inCat').addEventListener('click', ()=>{
+  const inCatEl = document.getElementById('inCat');
+  const CAT_ACTS = {
+    purr:    [1900, 'swish'],
+    peek:    [2700, 'awake'],
+    yawn:    [2900, 'awake yawn'],
+    stretch: [3300, 'awake stretch']
+  };
+  const CAT_ORDER = ['purr','peek','yawn','stretch'];
+  let catBusy = false, catClicks = 0;
+  async function catAct(kind){
+    if(catBusy) return false;
+    catBusy = true;
+    const act = CAT_ACTS[kind] || CAT_ACTS.peek;
+    act[1].split(' ').forEach(c=>inCatEl.classList.add(c));
+    await wait(act[0]);
+    ['awake','swish','yawn','stretch'].forEach(c=>inCatEl.classList.remove(c));
+    catBusy = false;
+    return true;
+  }
+  inCatEl.addEventListener('click', ()=>{
+    if(!throttle('cat', 3600)) return;
     initAudio();
     playCatPurr();
     const cb = document.getElementById('catBody');
     cb.classList.remove('cat-purr'); void cb.offsetWidth; cb.classList.add('cat-purr');
-    showWhisper(CAT_LINES[catClicks % CAT_LINES.length], 4200, 'sparkles');
+    catAct(CAT_ORDER[catClicks % CAT_ORDER.length]);
+    showWhisper(pickLine(CAT_LINES, catClicks, ''), 4200, 'sparkles');
     catClicks++;
   });
+  // The cat stirs by itself now and then while you sit by the fire
+  setInterval(()=>{
+    if(document.hidden || catBusy) return;
+    if(!wIn.classList.contains('on') || inTvCorner || panel.classList.contains('on') || clockOpen) return;
+    if(Math.random() < 0.7) catAct(['peek','stretch','yawn','purr'][Math.floor(Math.random()*4)]);
+  }, 11000);
+
+  const TREE_NOTES = CFG_WHISP.tree || 'ลูกแก้วบนต้นคริสต์มาสส่งเสียงกริ๊งเบาๆ ต้อนรับปีใหม่';
+  const LAMP_NOTES = CFG_WHISP.lamp || 'แสงโคมไฟสีส้มอ่อน ช่วยโอบกอดมุมเงียบๆ ของคุณไว้';
+  let treeClicks = 0, lampClicks = 0;
   document.getElementById('inTree').addEventListener('click', ()=>{
+    if(!throttle('tree', 2200)) return;
     initAudio();
     [523.25, 659.25, 783.99, 1046.5].forEach((f,i)=>setTimeout(()=>playBellNote(f, 1.5, 0.03), i*140));
-    showWhisper('ลูกแก้วบนต้นคริสต์มาสส่งเสียงกริ๊งเบาๆ ต้อนรับปีใหม่', 3600, 'star');
+    showWhisper(pickLine(TREE_NOTES, treeClicks, ''), 3800, 'star');
+    treeClicks++;
   });
   document.getElementById('inLamp').addEventListener('click', ()=>{
+    if(!throttle('lamp', 1800)) return;
     initAudio();
     playTone(440, 0.4, 'sine', 0.03);
-    showWhisper('แสงโคมไฟสีส้มอ่อน ช่วยโอบกอดมุมเงียบๆ ของคุณไว้', 3400, 'lamp');
+    showWhisper(pickLine(LAMP_NOTES, lampClicks, ''), 3600, 'lamp');
+    lampClicks++;
   });
   document.getElementById('inMusicBox').addEventListener('click', ()=>musicBtn.click());
   document.getElementById('inClockGroup').addEventListener('click', ()=>{
+    if(finaleBusy) return;
     initAudio();
     if(scene >= 2 && scene <= 7) openThailandClockView();
   });
   document.getElementById('thClockPill').addEventListener('click', ()=>{
+    if(finaleBusy) return;
     initAudio();
     openThailandClockView();
   });
   document.getElementById('inEnv').addEventListener('click', ()=>{
     if(scene === 2) pickUpLetter();
   });
+
+  let letterResumeStep = 1;
+  function closeLetterForNow(){
+    commitDraft(); saveState();
+    letterResumeStep = paperStep;
+    panel.classList.remove('on');
+    scene = 2;
+    setChapter(2);
+    animateCamera(camIn, 0, -18, 1.04, 1800);
+    inMugHint.style.display = 'block';
+    inEnvHint.style.display = 'block';
+    setCaption('วางจดหมายไว้ตรงนี้ก่อนก็ได้นะ... ไว้พร้อมเมื่อไหร่ค่อยกลับมาเขียนต่อ');
+    setButtons([
+      { label: 'จิบโกโก้อุ่นๆ', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
+      { label: 'เขียนจดหมายต่อ', icon: 'mail', cls: 'gold', onClick: pickUpLetter },
+      { label: 'ไปมุมทีวี', icon: 'tv', cls: 'soft', onClick: panToTvCorner }
+    ], 400);
+    updateEdgeButtons();
+  }
 
   async function pickUpLetter(){
     if(scene !== 2) return;
@@ -2732,10 +3130,24 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     playPaperRustleSequence();
     handEl.style.opacity = '0';
     await wait(440);
-    openPaperStep(1);
+    openPaperStep(letterResumeStep);
   }
 
   /* ===== 7. STORYTELLING LETTERS (REFLECTION, MEMORIES, LETTING GO, HOPE) ===== */
+  function commitDraft(){
+    const v = pInput.value.trim();
+    if(paperStep === 1) state.reflectionNote = v;
+    else if(paperStep === 2) state.goodMemory = v;
+    else if(paperStep === 3){ state.badMemory = v; badBurned = false; }
+    else if(paperStep === 4) state.wish2027 = v;
+  }
+  let draftTimer = null;
+  pInput.addEventListener('input', ()=>{
+    if(paperStep === 5) return;
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(()=>{ commitDraft(); saveState(); }, 350);
+  });
+
   function populateChips(items, mode='append'){
     pChips.innerHTML = '';
     items.forEach(txt=>{
@@ -2753,7 +3165,9 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
           state.word2027 = txt;
         } else {
           pInput.value = pInput.value ? (pInput.value + ' · ' + txt) : txt;
+          commitDraft();
         }
+        saveState();
       });
       pChips.appendChild(c);
     });
@@ -2777,6 +3191,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
         wrap.querySelectorAll('.chip').forEach(x=>x.classList.remove('picked'));
         b.classList.add('picked');
         state.mood2026 = txt;
+        saveState();
       });
       wrap.appendChild(b);
     });
@@ -2811,7 +3226,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       pLabel.textContent = 'ความรู้สึกหรือคำสั้นๆ ที่อยากฝากถึงปีนี้ (เว้นว่างได้)';
       pInput.value = state.reflectionNote;
       pInput.placeholder = 'เช่น ขอบคุณที่อดทน, ปีที่สอนให้ใจเย็นขึ้น...';
-      pChips.innerHTML = '';
+      populateChips(CFG_CHOICE.reflectionChips || ['ขอบคุณที่อดทนนะ','ปีนี้เก่งมากแล้ว','ขอโทษที่เคยกดดันตัวเอง','ขอบคุณที่ยังไม่ยอมแพ้','ขอบคุณคนที่อยู่ข้างๆ กัน']);
       setBtnContent(pSubmit, '', 'ค่อยๆ เดินต่อไป', 'arrow-right');
     } else if(step === 2){
       // Scene 3 — Memories
@@ -2833,6 +3248,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       pTitle.textContent = 'บางเรื่องราว ไม่จำเป็นต้องพาไปต่อ';
       pDesc.textContent = 'เราอาจเปลี่ยนแปลงอดีตไม่ได้ และบางความทรงจำก็อาจยังคงอยู่ แต่เราเลือกได้ว่าจะไม่ปล่อยให้มันกำหนดทุกก้าวต่อจากนี้';
       pLabel.textContent = 'สิ่งที่อยากเขียนปล่อยวางลงหน้าเตาผิงคืนนี้';
+      if(badBurned){ state.badMemory = ''; badBurned = false; }
       pInput.value = state.badMemory;
       pInput.placeholder = 'พิมพ์สิ่งที่อยากวางลงที่นี่ (ซ่อนไว้บนโปสการ์ดโดยอัตโนมัติ)...';
       populateChips(CFG_CHOICE.burnChips || ['ความกดดันตัวเอง','ความเหนื่อยสะสม','คำพูดที่ยังติดค้างในใจ','เรื่องที่คิดมากเกินไป','ความผิดหวังที่ผ่านมา']);
@@ -2862,6 +3278,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
           wRow.querySelectorAll('.chip').forEach(x=>x.classList.remove('picked'));
           b.classList.add('picked');
           state.word2027 = txt;
+          saveState();
         });
         wRow.appendChild(b);
       });
@@ -2882,6 +3299,18 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       pChips.innerHTML = '';
       pBack.style.display = 'inline-flex';
       setBtnContent(pSubmit, '', 'อัปเดตโปสการ์ด', 'arrow-right');
+    }
+
+    // Back / rest button for every letter step
+    if(step === 1 || step === 4){
+      pBack.style.display = 'inline-flex';
+      setBtnContent(pBack, 'arrow-left', 'พักไว้ก่อน');
+    } else if(step === 2 || step === 3){
+      pBack.style.display = 'inline-flex';
+      setBtnContent(pBack, 'arrow-left', 'ย้อนกลับ');
+    } else if(step === 5){
+      pBack.style.display = 'inline-flex';
+      setBtnContent(pBack, 'arrow-left', 'ปิดไว้ก่อน');
     }
   }
 
@@ -2916,10 +3345,22 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     await runSlowBreath(1);
     panel.classList.add('on');
   });
-  pBack.addEventListener('click', ()=>{
-    panel.classList.remove('on');
-    if(paperStep === 5) document.getElementById('pcOv').classList.add('on');
-    updateEdgeButtons();
+  pBack.addEventListener('click', async ()=>{
+    if(paperStep === 5){
+      panel.classList.remove('on');
+      document.getElementById('pcOv').classList.add('on');
+      updateEdgeButtons();
+      return;
+    }
+    commitDraft(); saveState();
+    if(paperStep === 1 || paperStep === 4){
+      closeLetterForNow();
+    } else {
+      const prev = paperStep - 1;
+      panel.classList.remove('on');
+      await wait(450);
+      openPaperStep(prev);
+    }
   });
 
   async function floatKeepsakeOrb(fromEl, svgTargetX, svgTargetY, msg){
@@ -3187,12 +3628,14 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     if(paperStep === 1){
       // Reflection → Memories
       state.reflectionNote = val;
+      saveState();
       panel.classList.remove('on');
       await wait(450);
       openPaperStep(2);
     } else if(paperStep === 2){
       // Memories → Letting Go
-      state.goodMemory = val || 'ความอบอุ่นเล็กๆ ที่ยังจำได้จากปี 2026';
+      state.goodMemory = val;
+      saveState();
       panel.classList.remove('on');
       await floatKeepsakeOrb(paperBox, 1735, 220, 'เก็บความทรงจำนี้ไว้บนดาวสีทองของปี 2026 แล้ว');
       animateCamera(camIn, 0, -108, 1.32, 2600);
@@ -3209,10 +3652,12 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       });
     } else if(paperStep === 3){
       // Letting Go → 5-Stage Release → Hope
-      state.badMemory = val || 'ความเหนื่อยล้าและความกังวลทั้งหมดในปีเก่า';
+      state.badMemory = val;
       pSubmit.disabled = true;
       await animatePaperRelease();
       pSubmit.disabled = false;
+      badBurned = true; // the burned words are never kept on this device
+      saveState();
       sayLines([
         'เปลวไฟค่อยๆ สงบลง... อากาศในห้องรู้สึกเบาสบายขึ้นนิดหนึ่งแล้วใช่ไหม',
         'เมื่อพร้อมแล้ว มาเขียนจดหมายถึงตัวคุณในปี 2027 กัน'
@@ -3226,12 +3671,15 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       });
     } else if(paperStep === 4){
       // Hope → Countdown/Relax
-      state.wish2027 = val || 'ขอให้ปี 2027 เป็นปีที่ใจดี อบอุ่น และเต็มไปด้วยพื้นที่ให้เติบโต';
+      state.wish2027 = val;
+      saveState();
+      letterResumeStep = 1;
       panel.classList.remove('on');
       await floatKeepsakeOrb(paperBox, 700, 290, 'ส่งจดหมายถึงปี 2027 เก็บไว้ข้างดวงดาวแล้ว');
       enterCozyFeetRelax();
     } else if(paperStep === 5){
       state.signerName = val || 'แด่ตัวฉันในปี 2027';
+      saveState();
       panel.classList.remove('on');
       await renderAndShowPostcard();
     }
@@ -3262,13 +3710,14 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 
   let discState = 'on_coaster'; // 'on_coaster' | 'animating' | 'loaded'
   let tvPowered = false;
-  let configuredVideoUrl = String(CFG.memoryVideoUrl || '').trim();
+  let configuredVideoUrl = String(CFG.memoryVideoUrl || CFG.recapVideoUrl || '').trim();
   let activeObjectUrl = null;
   let tvSourceReady = false;
 
   if(configuredVideoUrl){
     tvVideo.src = configuredVideoUrl;
-    if(CFG.memoryVideoPoster) tvVideo.poster = CFG.memoryVideoPoster;
+    const posterUrl = CFG.memoryVideoPoster || CFG.recapImageUrl;
+    if(posterUrl) tvVideo.poster = posterUrl;
     tvSourceReady = true;
   }
 
@@ -3289,14 +3738,16 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   });
 
   function computeTvPanTarget(){
-    // Compute translate so the TV Corner (center x=2315, y=435) frames cleanly on desktop, iPad & mobile
+    // Frame the TV corner (center x=2315, y=435) cleanly on desktop, tablet & portrait phones.
+    // The interior SVG is "slice"-fitted, so work out how many SVG units are really visible across.
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const isNarrow = vw < 680;
-    const scale = isNarrow ? 1.42 : (vw < 1050 ? 1.24 : 1.16);
+    const base = Math.max(vw / 1600, vh / 900);
+    const visUnitsW = vw / base;
+    const scale = Math.max(0.85, Math.min(1.18, visUnitsW / 520));
     // SVG center is x=1200, y=450; delta to TV center (2315, 435) is (+1115, -15)
     const tx = -1115 * scale;
-    const ty = isNarrow ? 18 : 10;
+    const ty = vw < 680 ? 18 : 10;
     return { tx, ty, scale };
   }
 
@@ -3350,11 +3801,13 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     feetWrap.classList.remove('on');
     panel.classList.remove('on');
     inTvCorner = true;
-    scene = 2.5;
+    scene = finaleMode ? 9 : 2.5;
     setButtons([]);
     setCaption(discState === 'loaded'
       ? 'มุมทีวีความทรงจำ · ควบคุมการเล่นได้จากแถบด้านล่าง'
-      : 'มุมทีวีของบ้านไม้ · แตะที่แผ่นซีดีข้างเครื่องเล่นเพื่อเริ่มดู');
+      : (finaleMode
+          ? 'แตะแผ่นซีดีข้างเครื่องเล่น เพื่อนั่งดูเรื่องราวของปี 2026 ด้วยกัน'
+          : 'มุมทีวีของบ้านไม้ · แตะที่แผ่นซีดีข้างเครื่องเล่นเพื่อเริ่มดู'));
     const p = computeTvPanTarget();
     animateCamera(camIn, p.tx, p.ty, p.scale, 2300);
     updateEdgeButtons();
@@ -3373,11 +3826,15 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       musicDuck = 1;
     }
     syncTvOverlayRect();
-    scene = 2;
+    scene = finaleMode ? 9 : 2;
     animateCamera(camIn, 0, -18, 1.04, 2200);
     updateEdgeButtons();
     setCaption('กลับมาพักข้างเตาผิงที่คุ้นเคย...');
-    setButtons([
+    setButtons(finaleMode ? [
+      { label: 'จิบโกโก้อุ่นๆ', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
+      { label: 'ไปมุมทีวีความทรงจำ', icon: 'tv', cls: 'soft', onClick: panToTvCorner },
+      { label: 'รับโปสการ์ดส่งท้าย', icon: 'mail', cls: 'gold', onClick: ()=>showFinalePostcard(true) }
+    ] : [
       { label: 'จิบโกโก้อุ่นๆ', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
       { label: 'ไปมุมทีวีความทรงจำ', icon: 'tv', cls: 'gold', onClick: panToTvCorner },
       { label: 'ดูนาฬิกานับถอยหลัง', icon: 'clock', cls: 'soft', onClick: openThailandClockView }
@@ -3389,8 +3846,9 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   document.getElementById('tvBackHearthBtn').addEventListener('click', ()=>{ initAudio(); panBackToHearth(); });
   document.getElementById('tvToSkyBtn').addEventListener('click', ()=>{
     initAudio();
+    const grand = !finaleMode;
     stopTvVideo(false);
-    enterScene8Fireworks();
+    enterScene8Fireworks(grand);
   });
 
   function syncTvControlsUI(){
@@ -3493,7 +3951,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     } else {
       dvdLcd.textContent = 'READY';
       tvStandby.classList.add('on');
-      setCaption('เครื่องพร้อมแล้ว — ยังไม่ได้กำหนดไฟล์วิดีโอใน config.js (สามารถเลือกไฟล์จากเครื่องบนหน้าจอทีวีได้)');
+      setCaption('เครื่องพร้อมแล้ว — แต่ยังไม่มีวิดีโอสรุปปีในแผ่นนี้ (เลือกไฟล์จากเครื่อง หรือข้ามไปรับโปสการ์ดได้บนหน้าจอทีวี)');
     }
   }
 
@@ -3570,6 +4028,11 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     musicDuck = 1;
     dvdLcd.textContent = 'END';
     syncTvControlsUI();
+    // Finale: when the recap video ends, the postcard arrives as the closing summary
+    if(finaleMode && scene === 9){
+      const tk = walkToken;
+      setTimeout(()=>{ if(tk === walkToken && finaleMode && scene === 9) showFinalePostcard(false); }, 1800);
+    }
   });
   tvVideo.addEventListener('timeupdate', ()=>{
     if(!tvVideo.paused && tvSourceReady && discState === 'loaded'){
@@ -3601,6 +4064,8 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     }
   });
   tvTapToPlay.addEventListener('click', ()=>{ initAudio(); startTvVideoPlayback(); });
+  document.getElementById('tvPostcardBtn').addEventListener('click', ()=>{ initAudio(); showFinalePostcard(true); });
+  document.getElementById('tvStandbySkip').addEventListener('click', ()=>{ initAudio(); showFinalePostcard(true); });
   tvPlayPauseBtn.addEventListener('click', ()=>{
     initAudio();
     if(!tvSourceReady) return;
@@ -3688,7 +4153,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     setCaption('');
     if(wIn.classList.contains('on')){
       scene = 7;
-      setChapter(6);
+      setChapter(7);
       inClockHint.style.display = 'block';
       document.getElementById('winNight').style.opacity = '1';
       animateCamera(camIn, -260, 96, 1.48, 2600);
@@ -3704,6 +4169,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     cdEl.classList.remove('on');
     inClockHint.style.display = 'none';
     updateEdgeButtons();
+    if(finaleMode){ panToTvCorner(); return; }
     if(wIn.classList.contains('on')) enterCozyFeetRelax();
   });
   document.getElementById('btnPreview10').addEventListener('click', startSimulated10Seconds);
@@ -3754,6 +4220,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       sessionCelebrationDone = true;
       try{ sessionStorage.setItem('cozy2027_celebrated', '1'); }catch(_){}
       nyState = 'MOMENT';
+      if(finaleMode || finaleBusy) return; // already walking home / sitting at the TV
     }
     cdEl.classList.remove('on');
     clockOpen = false;
@@ -3852,6 +4319,15 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 
   /* ===== 11. SCENE 7 — NEW BEGINNING & GRAND FIREWORKS CLIMAX ===== */
   async function enterScene8Fireworks(runGrandOpening=true){
+    // (Re)entering the sky always ends any finale in progress
+    walkToken++;
+    finaleMode = false; finaleBusy = false; finalePcPending = false; walkSkip = false; fwAutoLaunch = true;
+    stopHomecomingMusic();
+    document.body.classList.remove('finale-mode', 'tv-mode');
+    setSkipHandler(null);
+    fireEl.classList.remove('flare');
+    panel.classList.remove('on');
+    document.getElementById('pcOv').classList.remove('on');
     clearShowTimers();
     clearInterval(relaxTimer);
     stopTvVideo(false);
@@ -3864,6 +4340,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     tvControls.classList.remove('on');
     feetWrap.classList.remove('on');
     setButtons([]);
+    setCaption('');
     updateEdgeButtons();
     syncTvOverlayRect();
 
@@ -3878,6 +4355,13 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     exSpill.style.opacity = '0.72';
     document.getElementById('vignette').classList.remove('hush');
     document.getElementById('vignette').classList.add('night');
+    if(extCamWalked){
+      // coming back out after the walk home: snap the camera so we don't zoom out from the doorstep
+      extCamWalked = false;
+      camExt.style.transition = 'none';
+      camExt.style.transform = 'translate(0px, 12px) scale(1)';
+      void camExt.getBoundingClientRect();
+    }
     animateCamera(camExt, 0, 12, 1.0, 2200);
     setAmbience('hush');
     fxMode = 'fireworks';
@@ -3887,6 +4371,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     if(runGrandOpening){
       // Quiet anticipation hush before the opening shell rises!
       await wait(1100);
+      if(scene !== 8) return;
       setAmbience('night');
       launchGrandOpeningSequence();
     } else {
@@ -3903,42 +4388,222 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 
     showTimers.push(setTimeout(()=>{
       if(scene !== 8) return;
-      sayLines([
-        'ขอให้ปีใหม่นี้ เป็นปีที่คุณได้ใช้ชีวิตในแบบที่อยากเป็น',
-        'ไม่จำเป็นต้องสมบูรณ์แบบในทุกวัน ขอเพียงยังมีพื้นที่ให้ความหวัง ความสุข และการเติบโตอยู่เสมอ'
+      sayLines(CFG_NARR.fireworksArrive || [
+        'ท้องฟ้าเปิดกว้างต้อนรับปีใหม่ 2027 แล้ว...',
+        'ขอให้ทุกความตั้งใจดีๆ ของคุณ ค่อยๆ เป็นจริงไปทีละอย่างนะ',
+        'ลองแตะท้องฟ้าเพื่อจุดพลุ หรือปล่อยโคมลอยของตัวเองได้เลย'
       ], {
         night: true,
-        holdMs: 4600,
+        holdMs: 4400,
         gapMs: 750,
         onDone: ()=>{
           if(scene !== 8) return;
           setButtons([
-            { label: 'ปล่อยโคมลอย', icon: 'sparkles', cls: 'soft', onClick: ()=>{ spawnSkyLantern(); showWhisper('โคมลอยพาคำอธิษฐานของคุณขึ้นสู่ท้องฟ้าแล้ว', 3200, 'sparkles'); } },
-            { label: 'กลับเข้าบ้าน · มุมทีวี', icon: 'tv', cls: 'gold', onClick: returnHomeFromFireworks },
-            { label: 'โปสการ์ดที่ระลึก', icon: 'mail', cls: 'ghost', onClick: enterScene10Postcard }
+            { label: 'ปล่อยโคมลอย', icon: 'sparkles', cls: 'soft', onClick: ()=>{ if(!throttle('lantern', 1500)) return; spawnSkyLantern(); showWhisper('โคมลอยพาคำอธิษฐานของคุณขึ้นสู่ท้องฟ้าแล้ว', 3200, 'sparkles'); } },
+            { label: 'เดินกลับเข้าบ้าน', icon: 'footprints', cls: 'gold', trailIcon: 'arrow-right', onClick: walkBackHome }
           ], 500);
         }
       });
     }, runGrandOpening ? 6800 : 2000));
   }
 
-  async function returnHomeFromFireworks(){
+  /* ===== 11b. FINALE — FIRST-PERSON WALK HOME → TV RECAP → POSTCARD ===== */
+  function resetFinale(){
+    finaleMode = false; finaleBusy = false; finalePcPending = false; walkSkip = false; fwAutoLaunch = true;
+    walkToken++;
+    stopHomecomingMusic();
+    document.body.classList.remove('finale-mode', 'tv-mode');
+    document.getElementById('pcOv').classList.remove('on');
+    fireEl.classList.remove('flare');
+    fadeEl.style.opacity = '0';
+    setSkipHandler(null);
+  }
+
+  // Camera walk with head-bob and a little sway; pts = [{tx,ty,s}, ...] eased overall (slow start, slow stop)
+  function firstPersonWalk(camGroup, pts, durMs, opt={}){
+    return new Promise(resolve=>{
+      const token = opt.token;
+      const isIn = (camGroup === camIn);
+      const t0 = performance.now();
+      let lastPh = -1;
+      camGroup.style.transition = 'none';
+      function put(tx, ty, sc, rot){
+        camGroup.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)` + (rot ? ` rotate(${rot.toFixed(3)}deg)` : '') + ` scale(${sc.toFixed(4)})`;
+      }
+      function frame(now){
+        if(token !== walkToken){ resolve(false); return; }
+        const t = walkSkip ? 1 : Math.min(1, (now - t0) / durMs);
+        const last = pts[pts.length - 1];
+        if(t >= 1){
+          put(last.tx, last.ty, last.s, 0);
+          if(isIn){ currentCamIn = { tx:last.tx, ty:last.ty, scale:last.s }; syncTvOverlayRect(); }
+          resolve(true);
+          return;
+        }
+        const e = t*t*(3 - 2*t);
+        const seg = (pts.length - 1) * e;
+        const i = Math.min(pts.length - 2, Math.floor(seg));
+        const f = seg - i;
+        const a = pts[i], b = pts[i+1];
+        const tx = a.tx + (b.tx - a.tx)*f, ty = a.ty + (b.ty - a.ty)*f, sc = a.s + (b.s - a.s)*f;
+        const env = Math.sin(Math.PI * t);
+        const ph = (now - t0) / (opt.stepMs || 780);
+        const swing = Math.sin(Math.PI * ph);
+        const bob = -Math.abs(swing) * (opt.bob || 0) * env;
+        const rot = swing * (opt.sway || 0) * env;
+        put(tx, ty + bob, sc, rot);
+        const fl = Math.floor(ph);
+        if(fl !== lastPh){
+          lastPh = fl;
+          if(opt.onStep && t > 0.03 && t < 0.96) opt.onStep(fl);
+        }
+        if(isIn) syncTvOverlayRect();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  async function waitW(ms, token){
+    const end = performance.now() + ms;
+    while(performance.now() < end){
+      if(walkSkip || token !== walkToken) return;
+      await wait(80);
+    }
+  }
+
+  async function walkBackHome(){
+    if(finaleBusy) return;
+    initAudio();
+    const token = ++walkToken;
+    const alive = ()=> token === walkToken;
+    finaleBusy = true; finaleMode = true; walkSkip = false; fwAutoLaunch = false;
+    document.body.classList.add('finale-mode');
     clearShowTimers();
     hnyEl.classList.remove('on');
     setButtons([]);
-    setCaption('');
+    scene = 8.5;
+    setChapter(8);
+    inTvCorner = false;
+    updateEdgeButtons();
+    setSkipHandler(()=>{ walkSkip = true; });
+    startHomecomingMusic();
+    setAmbience('night');
+
+    // 1) the fireworks fade, then the slow walk across the snow toward the house
+    sayLines(CFG_NARR.finaleWalkOut || [
+      'เสียงพลุค่อยๆ จางลง... เหลือแต่ลมหนาวเบาๆ',
+      'ได้เวลากลับบ้านแล้วนะ',
+      'ค่อยๆ เดินไป ไม่ต้องรีบ... ปีนี้เราวิ่งมาเยอะพอแล้ว'
+    ], { night:true, holdMs:3800, gapMs:700 });
+    await waitW(2600, token);
+    if(!alive()) return;
+    fxMode = 'snow';
+    rockets.length = 0; sparks.length = 0; lanterns.length = 0;
+    setAmbience('ext');
+    extCamWalked = true;
+    await firstPersonWalk(camExt, [
+      { tx:0, ty:12, s:1.0 }, { tx:0, ty:-38, s:1.45 }, { tx:0, ty:-92, s:2.3 }
+    ], 13000, { token, bob:9, sway:0.45, stepMs:780, onStep:()=>playSnowSteps(1) });
+    if(!alive()) return;
+
+    // 2) cross the threshold
+    playDoorCreak();
     fadeEl.style.opacity = '1';
-    await wait(950);
+    await wait(1450);
+    if(!alive()) return;
     wExt.classList.remove('on');
     wIn.classList.add('on');
     document.getElementById('vignette').classList.remove('night', 'hush');
+    document.getElementById('winNight').style.opacity = '1';
     fxMode = 'embers';
     inTvCorner = false;
-    animateCamera(camIn, 0, -18, 1.04, 0);
+    tvControls.classList.remove('on');
+    inMugHint.style.display = 'none';
+    inEnvHint.style.display = 'none';
+    inClockHint.style.display = 'none';
+    setAmbience('in');
+    camIn.style.transition = 'none';
+    camIn.style.transform = 'translate(520px, -10px) scale(1.25)';
+    currentCamIn = { tx:520, ty:-10, scale:1.25 };
+    syncTvOverlayRect();
+    await wait(300);
+    if(!alive()) return;
+    playDoorShut();
     fadeEl.style.opacity = '0';
-    await wait(650);
-    // Preserve exact same house interior, highlighting discovery of right-side TV Corner
-    enterScene2(true);
+
+    // 3) first-person steps across the room toward the fireplace
+    sayLines(CFG_NARR.finaleHome || [
+      'ถึงบ้านแล้ว ไฟในเตายังอุ่นอยู่เหมือนเดิม',
+      'ปีนี้เหนื่อยมามากกว่าที่ใครรู้ แต่คุณก็ยังยิ้มได้ และยังลุกขึ้นมาทุกเช้า',
+      'ไม่ต้องแข็งแกร่งตลอดเวลาก็ได้นะ... คืนนี้ที่นี่ปลอดภัย'
+    ], { holdMs:3700, gapMs:700 });
+    await firstPersonWalk(camIn, [
+      { tx:520, ty:-10, s:1.25 }, { tx:240, ty:-18, s:1.12 }, { tx:0, ty:-18, s:1.04 }
+    ], 11000, { token, bob:8, sway:0.4, stepMs:820, onStep:()=>playWoodStep() });
+    if(!alive()) return;
+    fireEl.classList.add('flare');
+    await waitW(1800, token);
+    if(!alive()) return;
+    fireEl.classList.remove('flare');
+
+    // 4) on toward the old TV in the corner
+    sayLines(CFG_NARR.finaleTv || [
+      'ทีวีเครื่องเก่าๆ ตรงมุมห้อง กำลังรอเราอยู่',
+      'มีแผ่นที่เก็บเรื่องราวของปี 2026 วางอยู่... มานั่งดูมันด้วยกันนะ'
+    ], { holdMs:3700, gapMs:700 });
+    const p = computeTvPanTarget();
+    await firstPersonWalk(camIn, [
+      { tx:0, ty:-18, s:1.04 },
+      { tx:p.tx*0.5, ty:(-18 + p.ty)/2, s:(1.04 + p.scale)/2 },
+      { tx:p.tx, ty:p.ty, s:p.scale }
+    ], 9500, { token, bob:7, sway:0.35, stepMs:820, onStep:()=>playWoodStep() });
+    if(!alive()) return;
+
+    // 5) arrival at the TV corner
+    finaleBusy = false;
+    setSkipHandler(null);
+    inTvCorner = true;
+    scene = 9;
+    setChapter(9);
+    updateEdgeButtons();
+    tvControls.classList.add('on');
+    syncTvControlsUI();
+    syncTvOverlayRect();
+    setCaption(discState === 'loaded'
+      ? 'มุมทีวีความทรงจำ · ควบคุมการเล่นได้จากแถบด้านล่าง'
+      : 'แตะแผ่นซีดีข้างเครื่องเล่น เพื่อนั่งดูเรื่องราวของปี 2026 ด้วยกัน');
+  }
+
+  // Closing summary: narration, then the postcard arrives
+  async function showFinalePostcard(quick){
+    if(!finaleMode || finalePcPending || scene === 10) return;
+    initAudio();
+    finalePcPending = true;
+    finaleBusy = true;
+    const tk = walkToken;
+    tvVideo.pause();
+    tvControls.classList.remove('on');
+    setButtons([]);
+    updateEdgeButtons();
+    if(!quick){
+      await new Promise(res=>{
+        sayLines(CFG_NARR.finaleEnd || [
+          'ขอบคุณที่เดินผ่านปีนี้มาจนถึงตรงนี้',
+          'เหนื่อยแค่ไหนก็ยังอยู่ตรงนี้ เก่งมากแล้วจริงๆ',
+          'มีของที่ระลึกชิ้นเล็กๆ ฝากไว้ให้คุณ...'
+        ], { night:true, holdMs:3500, gapMs:650, onDone:res });
+      });
+      if(tk !== walkToken) return;
+      await wait(2400);
+      if(tk !== walkToken) return;
+    } else {
+      await wait(300);
+      if(tk !== walkToken) return;
+    }
+    finaleBusy = false;
+    finalePcPending = false;
+    enterScene10Postcard();
   }
 
   // Click sky during celebration to launch custom firework shell
@@ -4014,7 +4679,9 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   function drawPostcardCanvas(){
     const t = PC_THEMES[state.postcardTheme] || PC_THEMES.cream;
     const c = document.createElement('canvas');
-    c.width = 1440; c.height = 936;
+    const noteTxt = (state.reflectionNote || '').trim();
+    const extra = noteTxt ? 180 : 0;
+    c.width = 1440; c.height = 936 + extra;
     const g = c.getContext('2d');
 
     g.fillStyle = t.bg; g.fillRect(0, 0, c.width, c.height);
@@ -4049,10 +4716,10 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     // Header (no emoji)
     g.textAlign = 'left';
     g.fillStyle = t.title; g.font = 'bold 54px Mali, Thonburi, sans-serif';
-    g.fillText('สวัสดีปี 2027', 92, 140);
-    drawCanvasDiamond(g, 438, 122, 11, t.accent);
+    g.fillText(NY_TITLE, 92, 140);
+    drawCanvasDiamond(g, 92 + g.measureText(NY_TITLE).width + 36, 122, 11, t.accent);
     g.fillStyle = t.sub; g.font = '24px Mali, Thonburi, sans-serif';
-    g.fillText('ขอให้ปีใหม่นี้ เป็นปีที่ใจดีกับคุณ และมีพื้นที่ให้ความหวังเสมอ', 92, 192);
+    g.fillText(NY_SUB, 92, 192);
 
     g.strokeStyle = t.line; g.lineWidth = 2;
     g.beginPath(); g.moveTo(92, 232); g.lineTo(1090, 232); g.stroke();
@@ -4063,11 +4730,13 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       : 'เรื่องที่หนักใจบางอย่างได้วางไว้หน้าเตาผิง และสลายกลายเป็นแสงอุ่นๆ แล้ว';
     const wishTxt = state.wish2027 || 'ขอให้ปี 2027 เป็นปีที่ใจดี อบอุ่น และค่อยๆ เติบโตในแบบที่อยากเป็น';
 
-    const sections = [
-      { title: `ความทรงจำจากปี 2026  ·  ${state.mood2026}`, body: goodTxt, y: 274 },
-      { title: 'สิ่งที่เลือกวางไว้หน้าเตาผิง', body: burnTxt, y: 454 },
-      { title: `ถึงตัวฉันในปี 2027  ·  คำนำทาง: “${state.word2027}”`, body: wishTxt, y: 634 }
-    ];
+    const sections = [];
+    if(noteTxt) sections.push({ title: 'สิ่งที่อยากบอกปี 2026', body: noteTxt, y: 274 });
+    sections.push(
+      { title: `ความทรงจำจากปี 2026  ·  ${state.mood2026}`, body: goodTxt, y: 274 + extra },
+      { title: 'สิ่งที่เลือกวางไว้หน้าเตาผิง', body: burnTxt, y: 454 + extra },
+      { title: `ถึงตัวฉันในปี 2027  ·  คำนำทาง: “${state.word2027}”`, body: wishTxt, y: 634 + extra }
+    );
 
     sections.forEach(sec=>{
       g.fillStyle = t.card; g.strokeStyle = t.cardBorder; g.lineWidth = 2;
@@ -4081,9 +4750,9 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 
     const bkk = getBangkokParts(nowUtcMs());
     g.fillStyle = t.sub; g.font = '18px Mali, sans-serif'; g.textAlign = 'left';
-    g.fillText(`บันทึกไว้เมื่อ ${bkk.day} ${TH_MONTHS_SHORT[bkk.month-1]} ${bkk.yearBE} · เวลาประเทศไทย`, 92, 858);
+    g.fillText(`บันทึกไว้เมื่อ ${bkk.day} ${TH_MONTHS_SHORT[bkk.month-1]} ${bkk.yearBE} · เวลาประเทศไทย`, 92, 858 + extra);
     g.fillStyle = t.title; g.font = 'bold 25px Mali, Thonburi, sans-serif'; g.textAlign = 'right';
-    g.fillText(`ด้วยความหวังดี: ${state.signerName}`, 1348, 858);
+    g.fillText(`ด้วยความหวังดี: ${state.signerName}`, 1348, 858 + extra);
     return c.toDataURL('image/png');
   }
 
@@ -4094,11 +4763,17 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     }
     latestPostcardUrl = drawPostcardCanvas();
     pcImg.src = latestPostcardUrl;
+    document.querySelectorAll('.theme-pill[data-theme]').forEach(b=>b.classList.toggle('active', b.dataset.theme === state.postcardTheme));
+    document.getElementById('btnClosePc').style.display = finaleMode ? '' : 'none';
     pcOv.classList.add('on');
+    updateEdgeButtons();
   }
   async function enterScene10Postcard(){
     scene = 10;
     hnyEl.classList.remove('on');
+    tvVideo.pause();
+    tvControls.classList.remove('on');
+    setButtons([]);
     setCaption('โปสการ์ดที่ระลึกส่งท้ายปี 2026 ต้อนรับปี 2027', true);
     await renderAndShowPostcard();
   }
@@ -4108,6 +4783,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       document.querySelectorAll('.theme-pill[data-theme]').forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
       state.postcardTheme = btn.dataset.theme;
+      saveState();
       await renderAndShowPostcard();
     });
   });
@@ -4130,7 +4806,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     openPaperStep(5);
   });
   document.getElementById('btnCopyWish').addEventListener('click', async ()=>{
-    const msg = `สวัสดีปี 2027 (พ.ศ. ๒๕๗๐)\nขอให้ปีใหม่นี้ เป็นปีที่ใจดีกับคุณ\nคำนำทางปีใหม่: ${state.word2027}\nคำอธิษฐาน: ${state.wish2027 || 'ขอให้ปีนี้ใจดี อบอุ่น และมีพื้นที่ให้ความหวังเสมอ'}\n— ${state.signerName}`;
+    const msg = `${NY_TITLE} (พ.ศ. ๒๕๗๐)\n${NY_SUB}\n${state.reflectionNote ? 'ฝากถึงปี 2026: ' + state.reflectionNote + '\n' : ''}คำนำทางปีใหม่: ${state.word2027}\nคำอธิษฐาน: ${state.wish2027 || 'ขอให้ปีนี้ใจดี อบอุ่น และมีพื้นที่ให้ความหวังเสมอ'}\n— ${state.signerName}`;
     try{
       await navigator.clipboard.writeText(msg);
       showWhisper('คัดลอกข้อความอวยพรเรียบร้อยแล้ว', 3000, 'check');
@@ -4139,14 +4815,30 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     }
   });
   document.getElementById('btnBackToSky').addEventListener('click', ()=>{
+    initAudio();
+    enterScene8Fireworks(false);
+  });
+  document.getElementById('btnClosePc').addEventListener('click', ()=>{
+    initAudio();
     pcOv.classList.remove('on');
-    scene = 8;
-    hnyEl.classList.add('on');
-    setButtons([
-      { label: 'ปล่อยโคมลอย', icon: 'sparkles', cls: 'soft', onClick: ()=>spawnSkyLantern() },
-      { label: 'กลับเข้าบ้าน · มุมทีวี', icon: 'tv', cls: 'gold', onClick: returnHomeFromFireworks },
-      { label: 'ดูโปสการ์ดอีกครั้ง', icon: 'mail', cls: 'ghost', onClick: enterScene10Postcard }
-    ], 250);
+    if(finaleMode) panToTvCorner();
+    else enterScene8Fireworks(false);
+  });
+  const btnSharePc = document.getElementById('btnSharePc');
+  if(!navigator.share) btnSharePc.style.display = 'none';
+  btnSharePc.addEventListener('click', async ()=>{
+    if(!latestPostcardUrl || !navigator.share) return;
+    try{
+      const blob = await (await fetch(latestPostcardUrl)).blob();
+      const file = new File([blob], 'the-cozy-transition-2027.png', { type:'image/png' });
+      const data = { title: NY_TITLE, text: NY_SUB };
+      if(navigator.canShare && navigator.canShare({ files:[file] })) data.files = [file];
+      else data.url = location.href;
+      await navigator.share(data);
+    }catch(e){
+      if(e && e.name === 'AbortError') return;
+      showWhisper('แชร์ไม่สำเร็จ ลองกดบันทึกเป็นรูปภาพแทนนะ', 3400, 'share-2');
+    }
   });
   document.getElementById('btnReplay').addEventListener('click', ()=>{
     pcOv.classList.remove('on');
@@ -4169,6 +4861,10 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
     fxCanvas.style.width = W + 'px';
     fxCanvas.style.height = H + 'px';
     fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if(inTvCorner && !finaleBusy && wIn.classList.contains('on')){
+      const p = computeTvPanTarget();
+      animateCamera(camIn, p.tx, p.ty, p.scale, 0);
+    }
     syncTvOverlayRect();
   }
   resizeFx();
@@ -4466,14 +5162,14 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
       });
     } else if(fxMode === 'fireworks'){
       // Organic ambient rhythm after the opening climax completes
-      if(!celebrationShowRunning && ts - lastAutoShell > (prefersReducedMotion ? 5200 : 2800)){
+      if(fwAutoLaunch && !celebrationShowRunning && ts - lastAutoShell > (prefersReducedMotion ? 5200 : 2800)){
         launchRocket();
         if(!prefersReducedMotion && Math.random() < 0.35){
           setTimeout(()=>{ if(scene === 8) launchRocket({ layer:'bg' }); }, 420 + Math.random()*480);
         }
         lastAutoShell = ts;
       }
-      if(ts - lastLantern > 4200 && lanterns.length < (isMobileViewport?10:15)){
+      if(fwAutoLaunch && ts - lastLantern > 4200 && lanterns.length < (isMobileViewport?10:15)){
         spawnSkyLantern(); lastLantern = ts;
       }
 
