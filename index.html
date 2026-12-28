@@ -752,6 +752,7 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 
 /* ===== 7. SCREEN FADE & WELCOME THRESHOLD ===== */
 #fade{position:fixed;inset:0;z-index:46;pointer-events:none;opacity:0;background:#100804;transition:opacity 1.35s ease}
+#fade.warm{background:radial-gradient(circle at 50% 52%,#ffe2a8 0%,#b86c32 52%,#2a1308 100%)}
 #start{
   position:fixed;inset:0;z-index:52;
   display:flex;align-items:center;justify-content:center;
@@ -884,8 +885,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   .tv-ctrl-btn.icon-only{width:32px}
   .tv-vol-wrap input[type=range]{width:44px}
   .tv-ctrl-sep{display:none}
-  #tvBackHearthBtn span,#tvToSkyBtn span{display:none}
-  #tvBackHearthBtn,#tvToSkyBtn{width:32px;padding:0;justify-content:center}
+  #tvBackHearthBtn span{display:none}
+  #tvBackHearthBtn{width:32px;padding:0;justify-content:center}
   body.tv-mode #btnPanLeft{display:none}
   body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 102px);font-size:13.5px}
 }
@@ -1513,7 +1514,6 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   <button type="button" class="tv-ctrl-btn primary" id="tvPostcardBtn"></button>
   <span class="tv-ctrl-sep"></span>
   <button type="button" class="tv-ctrl-btn" id="tvBackHearthBtn"></button>
-  <button type="button" class="tv-ctrl-btn" id="tvToSkyBtn"></button>
 </div>
 
 <!-- Edge panning buttons within the same cabin -->
@@ -1881,9 +1881,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   setBtnContent(document.getElementById('tvEjectBtn'), 'eject', '');
   setBtnContent(document.getElementById('tvMuteBtn'), 'volume-2', '');
   setBtnContent(document.getElementById('tvBackHearthBtn'), 'arrow-left', 'เตาผิง');
-  setBtnContent(document.getElementById('tvToSkyBtn'), 'sparkles', 'ท้องฟ้า');
   document.getElementById('tvBackHearthBtn').title = 'กลับไปที่เตาผิง';
-  document.getElementById('tvToSkyBtn').title = 'ออกไปดูท้องฟ้า';
   setBtnContent(document.getElementById('tvExitFsBtn'), 'minimize-2', '');
   setBtnContent(document.getElementById('tvPostcardBtn'), 'mail', 'รับโปสการ์ด');
   setBtnContent(document.getElementById('tvStandbySkip'), 'mail', 'ข้ามไปรับโปสการ์ดส่งท้าย');
@@ -3138,28 +3136,63 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   async function triggerWalkIntoHouse(){
     if(scene !== 1 && scene !== 1.2) return;
+    const fromFar = (scene === 1);
+    const token = ++walkToken;
+    const alive = ()=> token === walkToken;
     scene = 1.5;
+    walkSkip = false;
     exDoorHint.style.display = 'none';
     setButtons([]);
+    // If clicked from far away, step up to the porch first so you see the door clearly
+    if(fromFar){
+      await firstPersonWalk(camExt, [
+        { tx:0, ty:0, s:1.0 },
+        { tx:0, ty:-145, s:1.58 }
+      ], 2600, { token, bob:7, sway:0.35, stepMs:720, onStep:()=>playSnowSteps(1) });
+      if(!alive()) return;
+    }
     playDoorCreak();
     exDoor.classList.add('opened');
     exLightIn.style.opacity = '1';
-    exSpill.style.opacity = '0.72';
+    exSpill.style.opacity = '0.78';
     setCaption('บานประตูไม้ค่อยๆ เปิดออก... แสงอุ่นสีทองสาดลงบนหิมะ');
-    await wait(1450);
+    await wait(1350);
+    if(!alive()) return;
     setAmbience('in');
-    animateCamera(camExt, 0, -95, 2.38, 2600);
-    await wait(1800);
+    extCamWalked = true;
+    // Walk straight through the glowing open doorway (door center y=670)
+    const startPt = fromFar ? { tx:0, ty:-145, s:1.58 } : { tx:0, ty:-55, s:1.48 };
+    const walkDone = firstPersonWalk(camExt, [
+      startPt,
+      { tx:0, ty:-440, s:2.62 },
+      { tx:0, ty:-900, s:4.4 }
+    ], 3400, { token, bob:8, sway:0.38, stepMs:720, onStep:()=>playSnowSteps(1) });
+    await wait(2250);
+    if(!alive()) return;
+    fadeEl.classList.add('warm');
     fadeEl.style.opacity = '1';
-    await wait(1300);
+    await walkDone;
+    await wait(450);
+    if(!alive()) return;
     wExt.classList.remove('on');
     wIn.classList.add('on');
     inTvCorner = false;
     fxMode = 'embers';
-    animateCamera(camIn, 0, 0, 1.03, 0);
+    camIn.style.transition = 'none';
+    camIn.style.transform = 'translate(360px, -12px) scale(1.18)';
+    currentCamIn = { tx:360, ty:-12, scale:1.18 };
+    syncTvOverlayRect();
     await wait(240);
+    if(!alive()) return;
+    playDoorShut();
     fadeEl.style.opacity = '0';
-    await wait(800);
+    // Step inside from the entrance toward the warm hearth
+    await firstPersonWalk(camIn, [
+      { tx:360, ty:-12, s:1.18 },
+      { tx:0, ty:-18, s:1.04 }
+    ], 2400, { token, bob:6, sway:0.3, stepMs:760, onStep:()=>playWoodStep() });
+    fadeEl.classList.remove('warm');
+    if(!alive()) return;
     enterScene2();
   }
 
@@ -4260,12 +4293,6 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   btnPanRight.addEventListener('click', ()=>{ initAudio(); panToTvCorner(); });
   btnPanLeft.addEventListener('click', ()=>{ initAudio(); panBackToHearth(); });
   document.getElementById('tvBackHearthBtn').addEventListener('click', ()=>{ initAudio(); panBackToHearth(); });
-  document.getElementById('tvToSkyBtn').addEventListener('click', ()=>{
-    initAudio();
-    const grand = !finaleMode;
-    stopTvVideo(false);
-    enterScene8Fireworks(grand);
-  });
 
   function syncTvControlsUI(){
     const hasLoaded = discState === 'loaded';
@@ -4829,9 +4856,9 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
     wIn.classList.remove('on');
     wExt.classList.add('on');
-    exDoor.classList.add('opened');
-    exLightIn.style.opacity = '1';
-    exSpill.style.opacity = '0.72';
+    exDoor.classList.remove('opened');
+    exLightIn.style.opacity = '0';
+    exSpill.style.opacity = '0';
     document.getElementById('vignette').classList.remove('hush');
     document.getElementById('vignette').classList.add('night');
     if(extCamWalked){
@@ -4901,6 +4928,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     document.getElementById('pcOv').classList.remove('on');
     fireEl.classList.remove('flare');
     fadeEl.style.opacity = '0';
+    fadeEl.classList.remove('warm');
     setSkipHandler(null);
   }
 
@@ -4988,15 +5016,32 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     rockets.length = 0; sparks.length = 0; lanterns.length = 0;
     setAmbience('ext');
     extCamWalked = true;
+    // Walk across the snowy yard up to the front porch
     await firstPersonWalk(camExt, [
-      { tx:0, ty:12, s:1.0 }, { tx:0, ty:-38, s:1.45 }, { tx:0, ty:-92, s:2.3 }
-    ], 13000, { token, bob:9, sway:0.45, stepMs:780, onStep:()=>playSnowSteps(1) });
+      { tx:0, ty:12, s:1.0 },
+      { tx:0, ty:-145, s:1.58 }
+    ], 7200, { token, bob:9, sway:0.45, stepMs:780, onStep:()=>playSnowSteps(1) });
     if(!alive()) return;
 
-    // 2) cross the threshold
+    // 2) Open the red wooden door — golden firelight spills onto the snow — then walk straight through the doorway!
     playDoorCreak();
+    exDoor.classList.add('opened');
+    exLightIn.style.opacity = '1';
+    exSpill.style.opacity = '0.78';
+    await waitW(1450, token);
+    if(!alive()) return;
+    setAmbience('in');
+    const stepInDone = firstPersonWalk(camExt, [
+      { tx:0, ty:-145, s:1.58 },
+      { tx:0, ty:-450, s:2.65 },
+      { tx:0, ty:-920, s:4.45 }
+    ], 4200, { token, bob:8, sway:0.38, stepMs:760, onStep:()=>playSnowSteps(1) });
+    await waitW(2900, token);
+    if(!alive()) return;
+    fadeEl.classList.add('warm');
     fadeEl.style.opacity = '1';
-    await wait(1450);
+    await stepInDone;
+    await wait(500);
     if(!alive()) return;
     wExt.classList.remove('on');
     wIn.classList.add('on');
@@ -5008,7 +5053,6 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     inMugHint.style.display = 'none';
     inEnvHint.style.display = 'none';
     inClockHint.style.display = 'none';
-    setAmbience('in');
     camIn.style.transition = 'none';
     camIn.style.transform = 'translate(520px, -10px) scale(1.25)';
     currentCamIn = { tx:520, ty:-10, scale:1.25 };
@@ -5017,6 +5061,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(!alive()) return;
     playDoorShut();
     fadeEl.style.opacity = '0';
+    setTimeout(()=>fadeEl.classList.remove('warm'), 1400);
 
     // 3) first-person steps across the room toward the fireplace
     sayLines(CFG_NARR.finaleHome || [
