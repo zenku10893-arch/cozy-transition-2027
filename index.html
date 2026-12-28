@@ -2487,8 +2487,9 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   function updateHomeBus(){
     if(!actx || !homeBus) return;
-    const target = hcOn ? (musicOn ? 1 : 0) * (musicDuck < 1 ? 0.06 : 1) * 0.95 : 0;
-    homeBus.gain.setTargetAtTime(Math.max(0.0001, target), actx.currentTime, hcOn ? 1.4 : 0.7);
+    const target = hcOn ? (musicOn ? 1 : 0) * (musicDuck < 1 ? 0 : 1) * 0.95 : 0;
+    const tc = (hcOn && musicDuck < 1) ? 0.35 : (hcOn ? 1.4 : 0.7);
+    homeBus.gain.setTargetAtTime(Math.max(0.0001, target), actx.currentTime, tc);
   }
 
   function startHomecomingMusic(){
@@ -3946,6 +3947,11 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     syncTvControlsUI();
 
     // Step 8: Immediately play real HTML5 video OR show honest standby placeholder
+    if(!tvSourceReady && configuredVideoUrl && !activeObjectUrl){
+      tvVideo.src = configuredVideoUrl;
+      tvVideo.load();
+      tvSourceReady = true;
+    }
     if(tvSourceReady){
       startTvVideoPlayback();
     } else {
@@ -3955,6 +3961,12 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     }
   }
 
+  function syncMusicDuck(){
+    const playingWithSound = !tvVideo.paused && !tvVideo.ended && !tvVideo.muted && tvVideo.volume > 0;
+    musicDuck = playingWithSound ? 0 : 1;
+    updateHomeBus();
+  }
+
   function startTvVideoPlayback(){
     tvStandby.classList.remove('on');
     tvTapToPlay.classList.remove('on');
@@ -3962,14 +3974,15 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     tvVideo.volume = parseFloat(tvVolRange.value);
     tvVideo.muted = muted;
     dvdLcd.textContent = 'PLAY';
-    musicDuck = 0.18;
+    musicDuck = (tvVideo.muted || tvVideo.volume === 0) ? 1 : 0;
+    updateHomeBus();
     const p = tvVideo.play();
     if(p && typeof p.catch === 'function'){
       p.catch(()=>{
         // Autoplay blocked by browser policy → show subtle tap prompt over TV glass
         tvTapToPlay.classList.add('on');
         dvdLcd.textContent = 'PAUSE';
-        musicDuck = 1;
+        syncMusicDuck();
       });
     }
     syncTvControlsUI();
@@ -3977,7 +3990,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   function stopTvVideo(eject=false){
     tvVideo.pause();
-    musicDuck = 1;
+    syncMusicDuck();
     if(eject){
       tvVideo.currentTime = 0;
       tvVideo.classList.remove('on');
@@ -4014,18 +4027,18 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   tvVideo.addEventListener('play', ()=>{
-    musicDuck = 0.18;
+    syncMusicDuck();
     tvTapToPlay.classList.remove('on');
     dvdLcd.textContent = 'PLAY';
     syncTvControlsUI();
   });
   tvVideo.addEventListener('pause', ()=>{
-    musicDuck = 1;
+    syncMusicDuck();
     if(discState === 'loaded' && tvSourceReady) dvdLcd.textContent = 'PAUSE';
     syncTvControlsUI();
   });
   tvVideo.addEventListener('ended', ()=>{
-    musicDuck = 1;
+    syncMusicDuck();
     dvdLcd.textContent = 'END';
     syncTvControlsUI();
     // Finale: when the recap video ends, the postcard arrives as the closing summary
@@ -4045,6 +4058,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     tvVideo.classList.remove('on');
     tvStandby.classList.add('on');
     dvdLcd.textContent = 'NO FILE';
+    syncMusicDuck();
     syncTvControlsUI();
   });
 
@@ -4081,12 +4095,14 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   tvEjectBtn.addEventListener('click', ()=>{ initAudio(); ejectDiscSequence(); });
   tvMuteBtn.addEventListener('click', ()=>{
     tvVideo.muted = !tvVideo.muted;
+    syncMusicDuck();
     syncTvControlsUI();
   });
   tvVolRange.addEventListener('input', e=>{
     const v = parseFloat(e.target.value);
     tvVideo.volume = v;
     if(v > 0 && tvVideo.muted) tvVideo.muted = false;
+    syncMusicDuck();
     syncTvControlsUI();
   });
 

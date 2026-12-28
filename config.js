@@ -22,7 +22,7 @@ window.COZY_CONFIG = {
   // วิธีใส่: อัปโหลดไฟล์วิดีโอไว้ในโฟลเดอร์ media/ ของ repo แล้วใส่ path ตรงนี้
   // ตัวอย่าง: './media/recap-2026.mp4'   (ปล่อยว่าง '' ไว้ก่อนได้ — ถ้ายังว่าง ทีวีจะมีปุ่มข้ามไปโปสการ์ดให้)
   // (ชื่อเดิม recapVideoUrl / recapImageUrl ก็ยังใช้ได้เหมือนกัน)
-  memoryVideoUrl: '',
+  memoryVideoUrl: './media/recap-2026.mp4',
   memoryVideoPoster: '',
 
   // ===== ชื่อผู้ส่งเริ่มต้นบนโปสการ์ด =====
