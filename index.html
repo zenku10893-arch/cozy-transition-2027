@@ -134,6 +134,17 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 .fadeEl{transition:opacity 2.4s ease}
 #fire{transform-box:fill-box;transform-origin:50% 100%;transition:transform .85s cubic-bezier(.25,1.25,.45,1)}
 #fire.flare{transform:scale(1.38,1.64)}
+#hearthGlowBed{opacity:.26;transition:opacity .7s ease}
+#inFireplace.stoking #hearthGlowBed{opacity:.88}
+#stokeLog{opacity:0;transform-box:fill-box;transform-origin:50% 50%;pointer-events:none}
+#inFireplace.stoking #stokeLog{animation:stokeLogDrop 1.35s cubic-bezier(.22,.82,.32,1) forwards}
+@keyframes stokeLogDrop{
+  0%{opacity:0;transform:translate(38px,-46px) rotate(18deg) scale(.92)}
+  24%{opacity:1;transform:translate(8px,-18px) rotate(7deg) scale(1)}
+  58%{opacity:1;transform:translate(0px,0px) rotate(-2deg) scale(1)}
+  82%{opacity:.9;transform:translate(0px,1px) rotate(0deg) scale(1)}
+  100%{opacity:0;transform:translate(0px,2px) rotate(0deg) scale(.98)}
+}
 #pendulum{transform-box:view-box;transform-origin:1535px 330px;animation:pend 2s ease-in-out infinite alternate}
 @keyframes pend{from{transform:rotate(-8.5deg)}to{transform:rotate(8.5deg)}}
 #catBody{transform-box:fill-box;transform-origin:50% 95%;animation:catBreathe 4.2s ease-in-out infinite alternate}
@@ -417,6 +428,42 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   justify-content:center;
 }
 .ap-toggle.active{background:rgba(243,201,105,.18);border-color:rgba(243,201,105,.45);color:var(--gold2)}
+
+/* Ambient / Hide-HUD Mode (cozy living wallpaper while waiting for New Year) */
+body.ambient-mode #caption,
+body.ambient-mode #ctaBar,
+body.ambient-mode #chapterDots,
+body.ambient-mode #cd,
+body.ambient-mode #audioPopover,
+body.ambient-mode #skipAnimBtn,
+body.ambient-mode #lapCatHint,
+body.ambient-mode .hint{
+  opacity:0 !important;
+  pointer-events:none !important;
+  visibility:hidden !important;
+}
+body.ambient-mode #homeBtn,
+body.ambient-mode #musicBtn,
+body.ambient-mode #audioBtn{
+  display:none !important;
+}
+body.ambient-mode #thClockPill{
+  opacity:.66;
+  background:rgba(12,16,32,.46);
+  border-color:rgba(243,201,105,.22);
+  transition:opacity .4s ease,background .4s ease;
+}
+body.ambient-mode #thClockPill:hover{opacity:1}
+body.ambient-mode #ambientBtn{
+  opacity:.42;
+  background:rgba(16,12,24,.38);
+  border-color:rgba(255,244,227,.2);
+}
+body.ambient-mode #ambientBtn:hover,
+body.ambient-mode #ambientBtn:focus-visible{opacity:1;border-color:rgba(243,201,105,.55)}
+body.ambient-mode #lapCatWrap{
+  bottom:0 !important;
+}
 
 /* Skip animation subtle button */
 #skipAnimBtn{
@@ -975,20 +1022,6 @@ body.cat-on-lap #feetWrap.on{
 }
 #lapCatHint.show{opacity:1;transform:translate(-50%,-115%)}
 
-#lapCatLeaveBtn{
-  position:absolute;right:4%;top:14%;z-index:4;
-  padding:6px 12px;border-radius:999px;
-  border:1px solid rgba(243,201,105,.32);
-  background:rgba(22,12,7,.76);color:var(--gold2);
-  font-size:12px;font-weight:500;font-family:inherit;
-  display:inline-flex;align-items:center;gap:5px;
-  cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  box-shadow:0 6px 18px rgba(0,0,0,.35);
-  opacity:.88;transition:opacity .25s ease,background .25s ease,transform .2s ease;
-}
-#lapCatLeaveBtn:hover{opacity:1;background:rgba(38,20,11,.92);transform:translateY(-1px)}
-#lapCatLeaveBtn:active{transform:scale(.96)}
-
 /* Floating petting sparkles & tiny warm hearts */
 #lapCatParticles{position:fixed;inset:0;z-index:29;pointer-events:none;overflow:hidden}
 .cat-sparkle{
@@ -1104,6 +1137,9 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   100%{opacity:0;transform:translateY(-44px) scaleX(1.25)}
 }
 @media(max-width:640px){
+  #hudTopRight{gap:5px}
+  .icon-btn{width:34px;height:34px}
+  #thClockPill{font-size:11px;padding:6px 9px}
   #tvStandby{padding:6px 8px;gap:4px;font-size:10.5px;line-height:1.35}
   #tvStandby .tv-tag,#tvStandbyMsg small,#tvStandbyMsg br{display:none}
   #tvStandby .tv-pick-btn{margin-top:1px;padding:4px 8px;font-size:10px;line-height:1.25}
@@ -1487,14 +1523,26 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   <g transform="translate(1038,308)"><path d="M0 0 H28 V42 Q44 46 42 62 Q40 72 20 70 H0 Z" fill="#b8322a"/><rect x="-3" y="0" width="34" height="12" rx="4" fill="#fff4e3"/></g>
   <g transform="translate(1324,308)"><path d="M0 0 H28 V42 Q44 46 42 62 Q40 72 20 70 H0 Z" fill="#2f6b3a"/><rect x="-3" y="0" width="34" height="12" rx="4" fill="#fff4e3"/></g>
 
-  <!-- Hearth logs & flames -->
-  <rect x="1132" y="596" width="136" height="20" rx="8" fill="#4d2612"/>
-  <rect x="1148" y="582" width="104" height="18" rx="8" fill="#633218"/>
-  <circle id="hearthCenter" cx="1200" cy="560" r="2" fill="transparent"/>
-  <g id="fire">
-    <path class="flame" d="M1200 464 C1162 514 1150 560 1174 595 C1190 612 1210 612 1226 595 C1250 560 1238 514 1200 464Z" fill="url(#gFlame)"/>
-    <path class="flame f2" d="M1174 504 C1154 538 1149 568 1168 594 C1180 605 1198 600 1198 585 C1202 555 1189 528 1174 504Z" fill="#ffab3d" opacity=".88"/>
-    <path class="flame f3" d="M1226 500 C1208 532 1205 568 1218 594 C1232 602 1246 592 1244 574 C1245 546 1238 522 1226 500Z" fill="#ffe694" opacity=".9"/>
+  <!-- Interactive Hearth logs & flames (tap to add a fresh log & stoke warm embers!) -->
+  <g id="inFireplace" class="tap" role="button" aria-label="เตาผิงอุ่นๆ แตะเพื่อเติมฟืน">
+    <!-- Generous clickable firebox area -->
+    <path d="M1086 636V482Q1086 428 1200 428Q1314 428 1314 482V636Z" fill="transparent"/>
+    <!-- Glowing ember bed under logs -->
+    <ellipse id="hearthGlowBed" cx="1200" cy="614" rx="88" ry="18" fill="#ff7a24"/>
+    <rect x="1132" y="596" width="136" height="20" rx="8" fill="#4d2612"/>
+    <rect x="1148" y="582" width="104" height="18" rx="8" fill="#633218"/>
+    <!-- Animated fresh log tucked into the fire when stoked -->
+    <g id="stokeLog">
+      <rect x="1146" y="576" width="108" height="18" rx="8" fill="#7a3e1f" stroke="#47200d" stroke-width="2"/>
+      <ellipse cx="1250" cy="585" rx="5.5" ry="7.5" fill="#d9a574" stroke="#5b2c14" stroke-width="1.5"/>
+      <path d="M1162 582 H1228 M1174 589 H1214" stroke="#ff9642" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <circle id="hearthCenter" cx="1200" cy="560" r="2" fill="transparent"/>
+    <g id="fire">
+      <path class="flame" d="M1200 464 C1162 514 1150 560 1174 595 C1190 612 1210 612 1226 595 C1250 560 1238 514 1200 464Z" fill="url(#gFlame)"/>
+      <path class="flame f2" d="M1174 504 C1154 538 1149 568 1168 594 C1180 605 1198 600 1198 585 C1202 555 1189 528 1174 504Z" fill="#ffab3d" opacity=".88"/>
+      <path class="flame f3" d="M1226 500 C1208 532 1205 568 1218 594 C1232 602 1246 592 1244 574 C1245 546 1238 522 1226 500Z" fill="#ffe694" opacity=".9"/>
+    </g>
   </g>
 
   <!-- Grandfather Clock synced to REAL Thailand Time -->
@@ -1902,6 +1950,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 </div>
 
 <div id="hudTopRight">
+  <button type="button" class="icon-btn" id="ambientBtn" title="โหมดพักสายตา (ซ่อนแถบเมนู)" aria-label="โหมดพักสายตา ซ่อนแถบเมนูชั่วคราว" style="display:none"></button>
   <button type="button" class="icon-btn" id="homeBtn" title="กลับหน้าเริ่มต้น" aria-label="กลับหน้าเริ่มต้น" style="display:none"></button>
   <button type="button" class="icon-btn" id="musicBtn" title="เปิดหรือปิดเพลงกล่องดนตรี" aria-label="เปิดหรือปิดเพลงกล่องดนตรี"></button>
   <button type="button" class="icon-btn" id="audioBtn" title="ตั้งค่าเสียงและระดับเสียง" aria-label="ตั้งค่าเสียงและระดับเสียง"></button>
@@ -2292,7 +2341,6 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     <!-- Generous Interactive Petting Hit Zone covering BOTH the head crown AND full striped back -->
     <ellipse id="lapCatHit" cx="322" cy="212" rx="198" ry="122" fill="transparent"/>
   </svg>
-  <button type="button" id="lapCatLeaveBtn" title="ให้น้องแมวลงไปนอนต่อหน้าเตาผิง" aria-label="ให้น้องแมวลงไปนอนต่อหน้าเตาผิง"></button>
 </div>
 <div id="lapCatParticles" aria-hidden="true"></div>
 
@@ -2433,7 +2481,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   </div>
 </div>
 
-<script src="./config.js?v=2027-5"></script>
+<script src="./config.js?v=2027-6"></script>
 <script>
 (function(){
   'use strict';
@@ -2511,6 +2559,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   // Hydrate static buttons & controls with crisp Lucide icons
+  setBtnContent(document.getElementById('ambientBtn'), 'eye', '');
   setBtnContent(document.getElementById('homeBtn'), 'home', '');
   setBtnContent(document.getElementById('musicBtn'), 'music', '');
   setBtnContent(document.getElementById('audioBtn'), 'volume-2', '');
@@ -3014,6 +3063,37 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       snap.connect(bp2); bp2.connect(sg); sg.connect(masterComp);
       snap.start(t + 0.022, Math.random()*1.5, 0.03);
     }
+  }
+
+  function playStokeFire(){
+    if(muted || !actx || !masterComp || !sharedNoiseBuf) return;
+    const t = actx.currentTime;
+    // 1) Warm wooden log tucking onto logs
+    const o = actx.createOscillator();
+    const og = actx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(124, t);
+    o.frequency.exponentialRampToValueAtTime(54, t + 0.14);
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.linearRampToValueAtTime(0.115, t + 0.012);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    o.connect(og); og.connect(masterComp); o.start(t); o.stop(t + 0.2);
+
+    // 2) Soft welcoming flame whoosh swelling warmly
+    const src = actx.createBufferSource(); src.buffer = sharedNoiseBuf;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(210, t + 0.08);
+    lp.frequency.exponentialRampToValueAtTime(540, t + 0.42);
+    lp.frequency.exponentialRampToValueAtTime(175, t + 1.15);
+    const wg = actx.createGain();
+    wg.gain.setValueAtTime(0.0001, t + 0.08);
+    wg.gain.linearRampToValueAtTime(0.11, t + 0.34);
+    wg.gain.exponentialRampToValueAtTime(0.0001, t + 1.18);
+    src.connect(lp); lp.connect(wg); wg.connect(masterComp);
+    src.start(t + 0.08, Math.random()*1.1, 1.16);
+
+    // 3) Lively warm cluster of wood crackles as fresh log catches
+    [120, 310, 560, 840].forEach(ms => setTimeout(()=>playFireCrackle(), ms));
   }
 
   const CHORDS = [
@@ -4067,8 +4147,33 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   const cdEl = document.getElementById('cd');
   const bigNum = document.getElementById('bigNum');
   const hnyEl = document.getElementById('hny');
+  const ambientBtn = document.getElementById('ambientBtn');
   const homeBtn = document.getElementById('homeBtn');
   const tvControls = document.getElementById('tvControls');
+  let ambientMode = false;
+
+  function setAmbientMode(on, silent=false){
+    const next = !!on;
+    if(next && (panel.classList.contains('on') || tvFullscreen || simCountdownActive || document.getElementById('pcOv').classList.contains('on'))) return;
+    ambientMode = next;
+    document.body.classList.toggle('ambient-mode', ambientMode);
+    if(ambientMode) audioPopover.classList.remove('on');
+    setBtnContent(ambientBtn, ambientMode ? 'eye-off' : 'eye', '');
+    ambientBtn.title = ambientMode ? 'แสดงปุ่มควบคุม (Esc)' : 'โหมดพักสายตา (ซ่อนแถบเมนู)';
+    ambientBtn.setAttribute('aria-label', ambientMode ? 'แสดงปุ่มควบคุม' : 'โหมดพักสายตา ซ่อนแถบเมนูชั่วคราว');
+    if(ambientMode && !silent){
+      showWhisper('โหมดพักสายตา — แตะปุ่มรูปตาด้านขวาบนเพื่อแสดงเมนูกลับมา', 3000, 'eye-off');
+    }
+  }
+  ambientBtn.addEventListener('click', ()=>{
+    initAudio();
+    setAmbientMode(!ambientMode);
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && ambientMode){
+      setAmbientMode(false, true);
+    }
+  });
 
   function updateEdgeButtons(){
     document.body.classList.toggle('tv-mode', wIn.classList.contains('on') && inTvCorner);
@@ -4097,6 +4202,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     playBellNote(523.25, 2.2, 0.08);
     document.getElementById('start').classList.add('off');
     document.getElementById('hudTopLeft').classList.add('on');
+    ambientBtn.style.display = 'inline-flex';
     homeBtn.style.display = 'inline-flex';
     enterScene1();
   });
@@ -4441,13 +4547,11 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   const lapCatWhole = document.getElementById('lapCatWhole');
   const lapPetShadow = document.getElementById('lapPetShadow');
   const lapCatHint = document.getElementById('lapCatHint');
-  const lapCatLeaveBtn = document.getElementById('lapCatLeaveBtn');
   const lapCatParticles = document.getElementById('lapCatParticles');
   const fpPetHand = document.getElementById('fpPetHand');
   const btnCdCat = document.getElementById('btnCdCat');
   const btnCdCocoa = document.getElementById('btnCdCocoa');
 
-  setBtnContent(lapCatLeaveBtn, 'paw', 'ให้น้องแมวลง');
   setBtnContent(btnCdCat, 'paw', 'เรียกน้องแมวมานั่งตัก');
   setBtnContent(btnCdCocoa, 'coffee', 'จิบโกโก้อุ่นๆ');
 
@@ -4683,15 +4787,6 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     else if(lapCatState === 'on') dismissLapCat(false);
   }
 
-  lapCatLeaveBtn.addEventListener('pointerdown', (e)=>{
-    e.stopPropagation();
-    forceHidePetHand();
-  });
-  lapCatLeaveBtn.addEventListener('click', (e)=>{
-    e.stopPropagation();
-    initAudio();
-    dismissLapCat(false);
-  });
   btnCdCat.addEventListener('click', ()=>{ initAudio(); toggleLapCat(); });
   btnCdCocoa.addEventListener('click', ()=>{ initAudio(); sipCocoa(); });
 
@@ -4976,7 +5071,41 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   const TREE_NOTES = CFG_WHISP.tree || 'ลูกแก้วบนต้นคริสต์มาสส่งเสียงกริ๊งเบาๆ ต้อนรับปีใหม่';
   const LAMP_NOTES = CFG_WHISP.lamp || 'แสงโคมไฟสีส้มอ่อน ช่วยโอบกอดมุมเงียบๆ ของคุณไว้';
-  let treeClicks = 0, lampClicks = 0;
+  const FIRE_NOTES = CFG_WHISP.fireplace || [
+    'เติมฟืนลงไปอีกท่อน... เปลวไฟลุกสว่างอบอุ่นขึ้นทั่วทั้งห้องเลย',
+    'เป๊าะ... เสียงฟืนแตกเบาๆ กับไออุ่นสีทอง ราวกับบ้านกำลังกอดคุณไว้',
+    'ประกายไฟสีส้มลอยขึ้นช้าๆ คืนนี้หนาวแค่ไหน ตรงนี้ก็ยังอุ่นเสมอ',
+    'เพิ่มไฟอุ่นไว้นั่งรอปีใหม่ไปด้วยกันนะ ไม่ต้องรีบไปไหนเลย'
+  ];
+  let treeClicks = 0, lampClicks = 0, fireClicks = 0, fireStokeTimer = null;
+  const inFireplaceEl = document.getElementById('inFireplace');
+  function stokeFireplace(){
+    if(!wIn.classList.contains('on') || inTvCorner || panel.classList.contains('on') || simCountdownActive || finaleBusy) return;
+    if(!throttle('fireplace', 3400)) return;
+    initAudio();
+    playStokeFire();
+    inFireplaceEl.classList.remove('stoking');
+    void inFireplaceEl.offsetWidth;
+    inFireplaceEl.classList.add('stoking');
+    fireEl.classList.add('flare');
+    hearthFlash.classList.add('on');
+    spawnHearthEmbers(24);
+    if(lapCatState === 'on'){
+      boostLapPurr(1800);
+      lapCatWrap.classList.add('bliss');
+      clearTimeout(lapBlissTimer);
+      lapBlissTimer = setTimeout(()=>lapCatWrap.classList.remove('bliss'), 1700);
+    }
+    showWhisper(pickLine(FIRE_NOTES, fireClicks, ''), 4000, 'flame');
+    fireClicks++;
+    clearTimeout(fireStokeTimer);
+    fireStokeTimer = setTimeout(()=>{
+      fireEl.classList.remove('flare');
+      hearthFlash.classList.remove('on');
+      inFireplaceEl.classList.remove('stoking');
+    }, 1550);
+  }
+  inFireplaceEl.addEventListener('click', stokeFireplace);
   document.getElementById('inTree').addEventListener('click', ()=>{
     if(!throttle('tree', 2200)) return;
     initAudio();
@@ -5000,6 +5129,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   document.getElementById('thClockPill').addEventListener('click', ()=>{
     if(finaleBusy) return;
     initAudio();
+    if(ambientMode) setAmbientMode(false, true);
     openThailandClockView();
   });
   document.getElementById('inEnv').addEventListener('click', ()=>{
@@ -5119,6 +5249,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   function openPaperStep(step){
+    setAmbientMode(false, true);
     letterBusy = false;
     paperStep = step;
     setCaption('');
@@ -6274,6 +6405,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   document.getElementById('btnGoFireworks').addEventListener('click', ()=>enterScene8Fireworks(true));
 
   function startSimulated10Seconds(){
+    setAmbientMode(false, true);
     if(simTimer) clearInterval(simTimer);
     simCountdownActive = true;
     inClockHint.style.display = 'none';
@@ -6315,6 +6447,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   function triggerMidnightTransition(wasSimulated=false){
+    setAmbientMode(false, true);
     // Guard against duplicate triggering on real midnight
     if(!wasSimulated){
       if(sessionCelebrationDone) return;
@@ -6515,6 +6648,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   /* ===== 11b. FINALE — FIRST-PERSON WALK HOME → TV RECAP → POSTCARD ===== */
   function resetFinale(){
+    setAmbientMode(false, true);
     cancelCocoaSip();
     dismissLapCat(true);
     exitTvFullscreen(true);
@@ -7036,6 +7170,27 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     r: Math.random()*2.1 + 0.8, vy: -(Math.random()*0.32 + 0.12),
     vx: (Math.random()-0.5)*0.2, phase: Math.random()*Math.PI*2
   }));
+  const hearthEmbers = [];
+  function spawnHearthEmbers(count=22){
+    if(prefersReducedMotion) return;
+    const hc = document.getElementById('hearthCenter');
+    const r = hc ? hc.getBoundingClientRect() : null;
+    const ox = (r && r.width >= 0 && r.left > 0 && r.left < W) ? r.left : W * 0.5;
+    const oy = (r && r.top > 0 && r.top < H) ? r.top : H * 0.62;
+    for(let i=0; i<count; i++){
+      hearthEmbers.push({
+        x: ox + (Math.random() - 0.5) * 90,
+        y: oy + (Math.random() - 0.3) * 32,
+        vx: (Math.random() - 0.5) * 1.15,
+        vy: -(1.1 + Math.random() * 2.1),
+        r: 1.4 + Math.random() * 2.4,
+        life: 1,
+        decay: 0.008 + Math.random() * 0.01,
+        sway: Math.random() * Math.PI * 2,
+        hot: Math.random() < 0.45
+      });
+    }
+  }
 
   const rockets = [];
   const sparks = [];
@@ -7296,6 +7451,23 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
         fctx.fillStyle = `rgba(255,212,135,${a.toFixed(2)})`;
         fctx.beginPath(); fctx.arc(m.x, m.y, m.r, 0, Math.PI*2); fctx.fill();
       });
+      // Rising warm embers sparked when stoking the fireplace
+      for(let i=hearthEmbers.length-1; i>=0; i--){
+        const e = hearthEmbers[i];
+        e.sway += 0.07;
+        e.x += e.vx + Math.sin(e.sway) * 0.55;
+        e.y += e.vy;
+        e.vy *= 0.992;
+        e.life -= e.decay;
+        if(e.life <= 0){ hearthEmbers.splice(i, 1); continue; }
+        const a = Math.min(1, e.life * 1.3);
+        fctx.fillStyle = e.hot
+          ? `rgba(255,232,158,${a.toFixed(2)})`
+          : `rgba(255,148,66,${(a*0.92).toFixed(2)})`;
+        fctx.beginPath();
+        fctx.arc(e.x, e.y, e.r * (0.45 + 0.55*e.life), 0, Math.PI*2);
+        fctx.fill();
+      }
     } else if(fxMode === 'fireworks'){
       // Organic ambient rhythm after the opening climax completes
       if(fwAutoLaunch && !celebrationShowRunning && ts - lastAutoShell > (prefersReducedMotion ? 5200 : 2800)){
