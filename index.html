@@ -200,6 +200,15 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 #vignette.night{background:radial-gradient(ellipse at 50% 45%,transparent 48%,rgba(3,7,26,.54) 100%)}
 #vignette.hush{background:radial-gradient(ellipse at 50% 48%,transparent 38%,rgba(4,5,14,.68) 100%)}
 
+/* Cinema backdrop behind fullscreen TV video */
+#tvCinemaBackdrop{
+  position:fixed;inset:0;z-index:37;
+  background:#050404;
+  opacity:0;pointer-events:none;
+  transition:opacity 1.65s ease;
+}
+#tvCinemaBackdrop.on{opacity:1;pointer-events:auto}
+
 /* Projected HTML5 video screen locked precisely onto the SVG vintage TV bezel */
 #tvScreenOverlay{
   position:fixed;z-index:12;
@@ -211,13 +220,31 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
   transition:opacity .35s ease;
 }
 #tvScreenOverlay.visible{opacity:1;pointer-events:auto}
+#tvScreenOverlay.fs-anim{
+  z-index:39;
+  transition:
+    left 1.95s cubic-bezier(.24,.78,.2,1),
+    top 1.95s cubic-bezier(.24,.78,.2,1),
+    width 1.95s cubic-bezier(.24,.78,.2,1),
+    height 1.95s cubic-bezier(.24,.78,.2,1),
+    border-radius 1.75s ease,
+    box-shadow 1.75s ease,
+    opacity .35s ease;
+}
+#tvScreenOverlay.fullscreen{
+  z-index:39;
+  box-shadow:none;
+  background:#050404;
+}
 #tvScreenOverlay.powered::after{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:
     radial-gradient(ellipse at 25% 18%,rgba(255,244,225,.09),transparent 52%),
     linear-gradient(180deg,rgba(255,255,255,.035) 0%,transparent 22%,transparent 82%,rgba(0,0,0,.22) 100%);
   z-index:4;
+  transition:opacity 1.3s ease;
 }
+#tvScreenOverlay.fullscreen::after{opacity:0}
 #tvVideo{
   width:100%;height:100%;display:block;
   object-fit:contain;background:#070606;
@@ -785,10 +812,64 @@ input,textarea{font-family:inherit;-webkit-user-select:text;user-select:text}
 .link-btn{background:none;border:0;color:var(--gold2);opacity:.72;font-size:12px;text-decoration:underline;margin-top:10px;cursor:pointer;font-family:inherit}
 .link-btn:hover{opacity:1}
 #tvStandby{padding:clamp(6px,2%,12px);gap:clamp(3px,1.5%,7px);overflow:hidden}
-#tvPostcardBtn,#tvStandbySkip{display:none}
+#tvPostcardBtn,#tvStandbySkip,#tvExitFsBtn{display:none}
 body.finale-mode #tvPostcardBtn{display:inline-flex}
 body.finale-mode #tvStandbySkip{display:inline-flex;margin-top:4px}
+body.tv-fullscreen #tvExitFsBtn{display:inline-flex}
+body.tv-fullscreen #tvControls{z-index:44;background:rgba(12,9,7,.68);transition:opacity .65s ease,transform .6s ease,visibility .6s ease}
+body.tv-fullscreen #tvControls.fs-idle{opacity:.14}
+body.tv-fullscreen #tvControls:hover{opacity:1}
+body.tv-fullscreen .room-edge-btn{opacity:0 !important;pointer-events:none !important}
+body.tv-fullscreen #hudTopLeft,body.tv-fullscreen #hudTopRight{opacity:.24;transition:opacity .6s ease}
+body.tv-fullscreen #hudTopLeft:hover,body.tv-fullscreen #hudTopRight:hover{opacity:1}
 body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px)}
+
+/* ===== Dimensional Hot Cocoa Drinking (First-Person) ===== */
+#inMugLift{transition:transform .58s cubic-bezier(.28,.8,.28,1),opacity .45s ease}
+#inMug.lifted #inMugLift{transform:translate(0px,-14px) scale(1.04);opacity:0}
+#cocoaWarmth{
+  position:fixed;inset:0;z-index:26;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 82%,rgba(255,184,96,.24),rgba(210,104,42,.12) 48%,transparent 78%);
+  opacity:0;transition:opacity 1.1s ease;
+}
+#cocoaWarmth.on{opacity:1}
+#fpCocoaWrap{
+  position:fixed;left:50%;bottom:-38px;z-index:27;
+  width:clamp(240px,44vmin,355px);
+  pointer-events:none;
+  opacity:0;
+  transform-origin:58% 92%;
+  transform:translate(-40%, 96%) rotate(11deg) scale(.76);
+  filter:drop-shadow(0 28px 36px rgba(10,4,1,.62));
+  transition:transform 1.05s cubic-bezier(.22,.82,.26,1),opacity .55s ease;
+  will-change:transform,opacity;
+}
+#fpCocoaWrap.raise{
+  opacity:1;
+  transform:translate(-50%, 10%) rotate(-3deg) scale(1.0);
+}
+#fpCocoaWrap.sip{
+  opacity:1;
+  transform:translate(-50%, -4%) rotate(-15deg) scale(1.22);
+  transition:transform 1.25s cubic-bezier(.34,.1,.24,1),opacity .45s ease;
+}
+#fpCocoaWrap.lower{
+  opacity:0;
+  transform:translate(-42%, 92%) rotate(9deg) scale(.82);
+  transition:transform 1.05s cubic-bezier(.42,0,.35,1),opacity .72s ease .22s;
+}
+#fpCocoaWrap svg{width:100%;height:auto;display:block;overflow:visible}
+#fpCocoaLiquid{transform-box:fill-box;transform-origin:50% 50%;transition:transform 1.2s ease}
+#fpCocoaWrap.sip #fpCocoaLiquid{transform:translate(-8px,-3px) scale(1.05,1.12)}
+.fp-steam{opacity:0;animation:fpSteamRise 3.2s ease-in-out infinite}
+.fp-steam.s2{animation-delay:-1.1s}
+.fp-steam.s3{animation-delay:-2.1s}
+@keyframes fpSteamRise{
+  0%{opacity:0;transform:translateY(14px) scaleX(.85)}
+  30%{opacity:.55}
+  70%{opacity:.32}
+  100%{opacity:0;transform:translateY(-44px) scaleX(1.25)}
+}
 @media(max-width:640px){
   #tvStandby{padding:6px 8px;gap:4px;font-size:10.5px;line-height:1.35}
   #tvStandby .tv-tag,#tvStandbyMsg small,#tvStandbyMsg br{display:none}
@@ -1014,6 +1095,17 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".55" stop-color="#ffab3d"/><stop offset="1" stop-color="#ffebb0"/></linearGradient>
   <linearGradient id="gWoodTv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c311a"/><stop offset="1" stop-color="#361b0c"/></linearGradient>
   <linearGradient id="gWoodStand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3b20"/><stop offset="1" stop-color="#422211"/></linearGradient>
+  <linearGradient id="gMugBody" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#b83622"/>
+    <stop offset=".26" stop-color="#eb6948"/>
+    <stop offset=".55" stop-color="#cf482f"/>
+    <stop offset="1" stop-color="#7c1f14"/>
+  </linearGradient>
+  <radialGradient id="gCocoaTop" cx="38%" cy="38%" r="65%">
+    <stop offset="0" stop-color="#7d4026"/>
+    <stop offset=".65" stop-color="#4c2113"/>
+    <stop offset="1" stop-color="#2c1008"/>
+  </radialGradient>
   <pattern id="pBrick" width="56" height="28" patternUnits="userSpaceOnUse"><rect width="56" height="28" fill="#864732"/><path d="M0 1H56M0 15H56M1 1V15M29 15V28" stroke="#562a1b" stroke-width="2"/></pattern>
   <clipPath id="winClip"><rect x="600" y="210" width="200" height="220"/></clipPath>
 </defs>
@@ -1189,15 +1281,33 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       <polygon points="746,640 826,640 808,592 764,592" fill="#ffe1a4" stroke="#d49b4b" stroke-width="3"/>
     </g>
 
-    <!-- Hot Cocoa Mug -->
+    <!-- Hot Cocoa Mug (dimensional shaded ceramic + coaster) -->
     <g id="inMug" class="tap" transform="translate(1048,648)" role="button" aria-label="แก้วโกโก้ร้อน">
-      <path class="steam" d="M18 -6 Q10 -24 22 -38" fill="none" stroke="#fff4e3" stroke-width="3" stroke-linecap="round"/>
-      <path class="steam" style="animation-delay:-2s" d="M32 -4 Q42 -22 28 -38" fill="none" stroke="#fff4e3" stroke-width="3" stroke-linecap="round"/>
-      <path d="M44 10 H56 A10 10 0 0 1 56 32 H44" fill="none" stroke="#cf482f" stroke-width="5"/>
-      <rect x="6" y="4" width="40" height="36" rx="6" fill="#cf482f"/>
-      <ellipse cx="26" cy="4" rx="20" ry="5" fill="#592a1a"/>
-      <circle cx="20" cy="4" r="3.6" fill="#fff6ea"/>
-      <circle cx="31" cy="5" r="3.2" fill="#fff6ea"/>
+      <!-- Wooden coaster stays on the table when you lift the mug -->
+      <ellipse cx="26" cy="41" rx="26" ry="7" fill="#230e06" opacity=".55"/>
+      <ellipse cx="26" cy="39" rx="23" ry="5.6" fill="#7c4423" stroke="#47220f" stroke-width="1.4"/>
+      <g id="inMugLift">
+        <path class="steam" d="M16 -6 Q8 -24 21 -40" fill="none" stroke="#fff4e3" stroke-width="2.8" stroke-linecap="round"/>
+        <path class="steam" style="animation-delay:-1.7s" d="M26 -8 Q34 -26 24 -44" fill="none" stroke="#ffe5bd" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="steam" style="animation-delay:-3.1s" d="M34 -4 Q44 -20 31 -38" fill="none" stroke="#fff4e3" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 3D sculpted handle -->
+        <path d="M43 10 H55 A10.5 10.5 0 0 1 55 32 H43" fill="none" stroke="#892216" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M43 10 H55 A10.5 10.5 0 0 1 55 32 H43" fill="none" stroke="#e45c3e" stroke-width="3.4" stroke-linecap="round"/>
+        <!-- Ceramic body with cylindrical shading -->
+        <path d="M6 6 L6 34 Q6 40 26 40 Q46 40 46 34 L46 6 Z" fill="url(#gMugBody)"/>
+        <!-- Soft fireplace specular highlight -->
+        <path d="M12 10 L12 34" stroke="#ffcab0" stroke-width="3.2" stroke-linecap="round" opacity=".34"/>
+        <!-- Thick ceramic rim & rich hot cocoa -->
+        <ellipse cx="26" cy="6" rx="20.5" ry="6.2" fill="#f7dec4"/>
+        <ellipse cx="26" cy="6.2" rx="18" ry="4.8" fill="url(#gCocoaTop)"/>
+        <path d="M14 6 Q26 10 38 6" fill="none" stroke="#9b5a3c" stroke-width="1.2" opacity=".55"/>
+        <!-- Dimensional marshmallows -->
+        <ellipse cx="19.5" cy="5.5" rx="4.2" ry="2.8" fill="#e9cfb4"/>
+        <ellipse cx="19.5" cy="4.4" rx="3.9" ry="2.3" fill="#fff9f0"/>
+        <ellipse cx="30.5" cy="6.4" rx="3.8" ry="2.5" fill="#e6c8aa"/>
+        <ellipse cx="30.5" cy="5.4" rx="3.5" ry="2.1" fill="#fff8ee"/>
+        <ellipse cx="25.5" cy="3.6" rx="2.8" ry="1.8" fill="#fff6ea"/>
+      </g>
       <circle id="inMugHint" class="hint" cx="26" cy="20" r="38" fill="none" stroke="#ffe7a8" stroke-width="3" style="display:none"/>
     </g>
 
@@ -1366,7 +1476,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 </svg>
 </div>
 
-<!-- ===== REAL HTML5 VIDEO PROJECTED PRECISELY INTO THE VINTAGE TV SCREEN ===== -->
+<!-- ===== CINEMA BACKDROP & REAL HTML5 VIDEO PROJECTED INTO THE VINTAGE TV ===== -->
+<div id="tvCinemaBackdrop" aria-hidden="true"></div>
 <div id="tvScreenOverlay" aria-label="หน้าจอโทรทัศน์ความทรงจำ">
   <video id="tvVideo" playsinline preload="metadata"></video>
   <div id="tvScanStartup"><div id="tvScanLine"></div></div>
@@ -1394,6 +1505,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     <button type="button" class="tv-ctrl-btn icon-only" id="tvMuteBtn" aria-label="ปิดหรือเปิดเสียงวิดีโอ" title="เสียงวิดีโอ"></button>
     <input type="range" id="tvVolRange" min="0" max="1" step="0.05" value="0.85" aria-label="ระดับเสียงวิดีโอ">
   </div>
+  <button type="button" class="tv-ctrl-btn icon-only" id="tvExitFsBtn" aria-label="ย่อกลับเข้าจอทีวี" title="ย่อกลับเข้าจอทีวี"></button>
   <button type="button" class="tv-ctrl-btn primary" id="tvPostcardBtn"></button>
   <span class="tv-ctrl-sep"></span>
   <button type="button" class="tv-ctrl-btn" id="tvBackHearthBtn"></button>
@@ -1464,6 +1576,91 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   <rect x="46" y="168" width="102" height="52" rx="10" fill="#a93028"/>
   <rect x="42" y="160" width="110" height="16" rx="6" fill="#fff4e3"/>
 </svg>
+
+
+<!-- First-person Dimensional Hot Cocoa Drinking Overlay -->
+<div id="cocoaWarmth" aria-hidden="true"></div>
+<div id="fpCocoaWrap" aria-hidden="true">
+  <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gFpMug" x1="0" y1="0" x2="1" y2="0.15">
+        <stop offset="0" stop-color="#8b2114"/>
+        <stop offset=".18" stop-color="#dc5235"/>
+        <stop offset=".36" stop-color="#f27a56"/>
+        <stop offset=".68" stop-color="#c93f27"/>
+        <stop offset="1" stop-color="#69160d"/>
+      </linearGradient>
+      <radialGradient id="gFpCocoa" cx="42%" cy="44%" r="62%">
+        <stop offset="0" stop-color="#844326"/>
+        <stop offset=".55" stop-color="#4f2213"/>
+        <stop offset="1" stop-color="#270e07"/>
+      </radialGradient>
+      <linearGradient id="gFpRim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff4e3"/>
+        <stop offset="1" stop-color="#dec1a2"/>
+      </linearGradient>
+      <linearGradient id="gFpSkin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f7cfb0"/>
+        <stop offset="1" stop-color="#d79b72"/>
+      </linearGradient>
+    </defs>
+    <!-- Layered Volumetric Steam -->
+    <path class="fp-steam s1" d="M126 84 Q102 44 134 10" fill="none" stroke="#fff6e8" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+    <path class="fp-steam s2" d="M174 78 Q198 36 164 -2" fill="none" stroke="#ffe5bf" stroke-width="6.5" stroke-linecap="round" opacity=".45"/>
+    <path class="fp-steam s3" d="M214 88 Q236 48 206 14" fill="none" stroke="#fff4e3" stroke-width="5.5" stroke-linecap="round" opacity=".4"/>
+
+    <!-- Back fingers behind handle -->
+    <g fill="#c98c63" stroke="#9e6642" stroke-width="2">
+      <rect x="242" y="138" width="52" height="22" rx="11" transform="rotate(6 268 149)"/>
+      <rect x="240" y="162" width="54" height="22" rx="11" transform="rotate(9 267 173)"/>
+      <rect x="236" y="186" width="50" height="21" rx="10.5" transform="rotate(11 261 196)"/>
+    </g>
+
+    <!-- 3D Ceramic Handle -->
+    <path d="M236 126 C296 122 308 214 236 226" fill="none" stroke="#6d180e" stroke-width="26" stroke-linecap="round"/>
+    <path d="M236 126 C294 122 305 212 236 226" fill="none" stroke="#df573a" stroke-width="18" stroke-linecap="round"/>
+    <path d="M242 130 C286 128 294 196 244 218" fill="none" stroke="#f79b7c" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+
+    <!-- Main Dimensional Ceramic Mug Body -->
+    <path d="M74 108 L82 246 C84 276 240 276 242 246 L250 108 Z" fill="url(#gFpMug)"/>
+    <!-- Subtle warm fireplace bounce-light & ceramic glaze highlight -->
+    <path d="M98 134 C96 178 99 224 105 246" fill="none" stroke="#ffd8be" stroke-width="11" stroke-linecap="round" opacity=".28"/>
+    <path d="M116 142 C115 178 117 216 121 236" fill="none" stroke="#fff3e2" stroke-width="3.5" stroke-linecap="round" opacity=".24"/>
+    <!-- Decorative cozy knit band around mug -->
+    <path d="M77 166 Q162 186 247 166" fill="none" stroke="#f7e3c4" stroke-width="5" stroke-dasharray="10 8" opacity=".45"/>
+    <path d="M79 208 Q162 228 245 208" fill="none" stroke="#f7e3c4" stroke-width="3" opacity=".32"/>
+
+    <!-- Thick Glossy Ceramic Rim & Inside Wall -->
+    <ellipse cx="162" cy="108" rx="88" ry="30" fill="url(#gFpRim)"/>
+    <ellipse cx="162" cy="110" rx="79" ry="24.5" fill="#d5b393"/>
+    <!-- Hot Cocoa Surface + Swirling Cream + 3D Marshmallows -->
+    <g id="fpCocoaLiquid">
+      <ellipse cx="162" cy="113" rx="76" ry="22" fill="url(#gFpCocoa)"/>
+      <path d="M104 114 Q142 126 184 118 Q210 113 224 108" fill="none" stroke="#a66242" stroke-width="3" stroke-linecap="round" opacity=".42"/>
+      <!-- Marshmallow 1 -->
+      <ellipse cx="128" cy="112" rx="14" ry="8.5" fill="#ddc0a2"/>
+      <ellipse cx="128" cy="108" rx="13.5" ry="7.4" fill="#fffaf2"/>
+      <ellipse cx="125" cy="106" rx="5" ry="2.2" fill="#ffffff" opacity=".8"/>
+      <!-- Marshmallow 2 -->
+      <ellipse cx="164" cy="118" rx="15" ry="8.8" fill="#d8b99b"/>
+      <ellipse cx="164" cy="114" rx="14.2" ry="7.8" fill="#fff8ee"/>
+      <ellipse cx="160" cy="112" rx="5.5" ry="2.4" fill="#ffffff" opacity=".75"/>
+      <!-- Marshmallow 3 -->
+      <ellipse cx="196" cy="109" rx="12.5" ry="7.5" fill="#d9bb9c"/>
+      <ellipse cx="196" cy="105.5" rx="11.8" ry="6.5" fill="#fffaf3"/>
+      <!-- Tiny cinnamon dusting dots -->
+      <circle cx="146" cy="106" r="1.4" fill="#a8643e" opacity=".7"/>
+      <circle cx="178" cy="105" r="1.2" fill="#a8643e" opacity=".6"/>
+      <circle cx="152" cy="122" r="1.3" fill="#a8643e" opacity=".55"/>
+    </g>
+
+    <!-- Front Thumb + Hand + Cozy Red Sweater Cuff Holding Mug -->
+    <path d="M276 142 C304 152 330 198 342 260 L264 282 C248 250 250 220 264 190 Z" fill="url(#gFpSkin)" stroke="#b87e55" stroke-width="2.5"/>
+    <path d="M236 144 C252 134 276 140 282 154 C288 168 272 180 254 176 C238 172 226 154 236 144 Z" fill="url(#gFpSkin)" stroke="#b87e55" stroke-width="2.5"/>
+    <path d="M262 248 L352 224 L362 320 L276 320 Z" fill="#a93028"/>
+    <path d="M254 240 L348 214 L354 236 L260 262 Z" fill="#fff4e3" stroke="#d9c2a3" stroke-width="2"/>
+  </svg>
+</div>
 
 <!-- Cozy knitted socks & blanket edge -->
 <div id="feetWrap">
@@ -1622,6 +1819,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     'lamp': '<path d="M8 2h8l4 10H4L8 2Z"/><path d="M12 12v6"/><path d="M8 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H8Z"/>'
   };
 
+  ICONS['minimize-2'] = '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>';
   ICONS['share-2'] = '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>';
 
   function ico(name, extraClass=''){
@@ -1682,6 +1880,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   setBtnContent(document.getElementById('tvToSkyBtn'), 'sparkles', 'ท้องฟ้า');
   document.getElementById('tvBackHearthBtn').title = 'กลับไปที่เตาผิง';
   document.getElementById('tvToSkyBtn').title = 'ออกไปดูท้องฟ้า';
+  setBtnContent(document.getElementById('tvExitFsBtn'), 'minimize-2', '');
   setBtnContent(document.getElementById('tvPostcardBtn'), 'mail', 'รับโปสการ์ด');
   setBtnContent(document.getElementById('tvStandbySkip'), 'mail', 'ข้ามไปรับโปสการ์ดส่งท้าย');
   setBtnContent(document.getElementById('btnSharePc'), 'share-2', 'แชร์โปสการ์ด');
@@ -2141,6 +2340,39 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
     osc.connect(g); g.connect(masterComp);
     osc.start(t); osc.stop(t + 1.55);
+  }
+
+  function playCocoaLift(){
+    if(muted || !actx || !masterComp) return;
+    playTone(620, 0.09, 'sine', 0.025);
+    setTimeout(()=>playTone(880, 0.08, 'triangle', 0.018), 55);
+  }
+  function playCocoaSip(){
+    if(muted || !actx || !masterComp || !sharedNoiseBuf) return;
+    const t = actx.currentTime;
+    const src = actx.createBufferSource(); src.buffer = sharedNoiseBuf;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(520, t);
+    bp.frequency.exponentialRampToValueAtTime(1150, t + 0.38);
+    bp.frequency.exponentialRampToValueAtTime(640, t + 0.92);
+    bp.Q.value = 3.2;
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.045, t + 0.16);
+    g.gain.setValueAtTime(0.038, t + 0.55);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.98);
+    src.connect(bp); bp.connect(g); g.connect(masterComp);
+    src.start(t, Math.random()*1.2, 1.05);
+    setTimeout(()=>playBellNote(587.33, 1.4, 0.036), 340);
+  }
+  function playCocoaSetDown(){
+    if(muted || !actx || !masterComp) return;
+    const t = actx.currentTime;
+    const o = actx.createOscillator(); const g = actx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(110, t + 0.12);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.055, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    o.connect(g); g.connect(masterComp); o.start(t); o.stop(t + 0.16);
+    setTimeout(()=>playTone(740, 0.07, 'sine', 0.022), 25);
   }
 
   function playCatPurr(){
@@ -2754,6 +2986,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   let fwAutoLaunch = true;     // auto fireworks / lanterns in the sky
   let extCamWalked = false;
   let hcOn = false;            // homecoming theme playing
+  let tvUnlocked = false;      // TV corner is locked until Countdown has been passed
+  let tvFullscreen = false;    // true while video is zoomed smoothly into fullscreen
   function clearShowTimers(){
     showTimers.forEach(id => clearTimeout(id));
     showTimers = [];
@@ -2798,8 +3032,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   function updateEdgeButtons(){
     const pcOn = document.getElementById('pcOv').classList.contains('on');
-    const insideFree = wIn.classList.contains('on') && !panel.classList.contains('on') && !clockOpen && !finaleBusy && !pcOn;
-    btnPanRight.classList.toggle('on', insideFree && !inTvCorner);
+    const insideFree = wIn.classList.contains('on') && !panel.classList.contains('on') && !clockOpen && !finaleBusy && !pcOn && !tvFullscreen;
+    btnPanRight.classList.toggle('on', insideFree && !inTvCorner && tvUnlocked);
     btnPanLeft.classList.toggle('on', insideFree && inTvCorner);
     document.body.classList.toggle('tv-mode', wIn.classList.contains('on') && inTvCorner);
   }
@@ -2980,12 +3214,13 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     if(skipIntro){
       inMugHint.style.display = 'block';
       inEnvHint.style.display = 'block';
-      setCaption('กลับมาอยู่ในบ้านไม้แสนอบอุ่น... ทางขวามือมีมุมทีวีและแผ่นความทรงจำรออยู่');
-      setButtons([
-        { label: 'จิบโกโก้', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
-        { label: 'ไปมุมทีวีความทรงจำ', icon: 'tv', cls: 'gold', onClick: panToTvCorner },
-        { label: 'เขียนจดหมายอีกครั้ง', icon: 'mail', cls: 'soft', onClick: pickUpLetter }
-      ], 350);
+      setCaption(tvUnlocked
+        ? 'กลับมาอยู่ในบ้านไม้แสนอบอุ่น... ทางขวามือมีมุมทีวีและแผ่นความทรงจำรออยู่'
+        : 'กลับมาอยู่ในบ้านไม้แสนอบอุ่น... นั่งพักหน้าเตาผิงก่อนได้เลย');
+      const btns2 = [{ label: 'จิบโกโก้', icon: 'coffee', cls: 'soft', onClick: sipCocoa }];
+      if(tvUnlocked) btns2.push({ label: 'ไปมุมทีวีความทรงจำ', icon: 'tv', cls: 'gold', onClick: panToTvCorner });
+      btns2.push({ label: 'เขียนจดหมายอีกครั้ง', icon: 'mail', cls: 'soft', onClick: pickUpLetter });
+      setButtons(btns2, 350);
       return;
     }
 
@@ -3015,14 +3250,60 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     'กลิ่นช็อกโกแลตกับมาร์ชเมลโลว์หอมฟุ้ง... ปีนี้ทำดีที่สุดแล้วจริงๆ',
     'ค่อยๆ จิบต่อไปก็ได้ เวลานี้ไม่มีใครเร่งเธอแล้วนะ'
   ];
-  function sipCocoa(){
-    if(!throttle('cocoa', 3200)) return;
-    initAudio();
-    playBellNote(587.33, 1.0, 0.045);
-    state.cocoaSips++;
-    showWhisper(pickLine(COCOA_LINES, state.cocoaSips - 1, ''), 4200, 'coffee');
+  const inMugEl = document.getElementById('inMug');
+  const fpCocoaWrap = document.getElementById('fpCocoaWrap');
+  const cocoaWarmth = document.getElementById('cocoaWarmth');
+  let cocoaBusy = false, cocoaToken = 0;
+
+  function cancelCocoaSip(){
+    cocoaToken++;
+    cocoaBusy = false;
+    inMugEl.classList.remove('lifted');
+    fpCocoaWrap.classList.remove('raise', 'sip', 'lower');
+    cocoaWarmth.classList.remove('on');
   }
-  document.getElementById('inMug').addEventListener('click', sipCocoa);
+
+  async function sipCocoa(){
+    if(cocoaBusy || !throttle('cocoa', 5600)) return;
+    if(!wIn.classList.contains('on') || inTvCorner || panel.classList.contains('on') || clockOpen || finaleBusy) return;
+    initAudio();
+    cocoaBusy = true;
+    const tk = ++cocoaToken;
+    const alive = ()=> tk === cocoaToken;
+
+    // 1) Lift mug off table coaster & bring it up in first-person
+    playCocoaLift();
+    inMugEl.classList.add('lifted');
+    fpCocoaWrap.classList.remove('raise', 'sip', 'lower');
+    void fpCocoaWrap.offsetWidth;
+    fpCocoaWrap.classList.add('raise');
+    await wait(950);
+    if(!alive()) return;
+
+    // 2) Tilt gently toward camera, sip warm cocoa & bloom cozy warmth
+    fpCocoaWrap.classList.remove('raise');
+    fpCocoaWrap.classList.add('sip');
+    cocoaWarmth.classList.add('on');
+    playCocoaSip();
+    state.cocoaSips++;
+    showWhisper(pickLine(COCOA_LINES, state.cocoaSips - 1, ''), 4400, 'coffee');
+    await wait(1650);
+    if(!alive()) return;
+
+    // 3) Lower mug smoothly back onto the wooden coaster
+    fpCocoaWrap.classList.remove('sip');
+    fpCocoaWrap.classList.add('lower');
+    cocoaWarmth.classList.remove('on');
+    await wait(780);
+    if(!alive()) return;
+    playCocoaSetDown();
+    inMugEl.classList.remove('lifted');
+    await wait(320);
+    if(!alive()) return;
+    fpCocoaWrap.classList.remove('lower');
+    cocoaBusy = false;
+  }
+  inMugEl.addEventListener('click', sipCocoa);
 
   const CAT_LINES = CFG_WHISP.cat || [
     'ครืด... ครืด... น้องแมวหลับตาพริ้ม รับความอบอุ่นข้างเตาผิง',
@@ -3112,13 +3393,16 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     setButtons([
       { label: 'จิบโกโก้อุ่นๆ', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
       { label: 'เขียนจดหมายต่อ', icon: 'mail', cls: 'gold', onClick: pickUpLetter },
-      { label: 'ไปมุมทีวี', icon: 'tv', cls: 'soft', onClick: panToTvCorner }
+      tvUnlocked
+        ? { label: 'ไปมุมทีวี', icon: 'tv', cls: 'soft', onClick: panToTvCorner }
+        : { label: 'ดูนาฬิกานับถอยหลัง', icon: 'clock', cls: 'soft', onClick: openThailandClockView }
     ], 400);
     updateEdgeButtons();
   }
 
   async function pickUpLetter(){
     if(scene !== 2) return;
+    cancelCocoaSip();
     inEnvHint.style.display = 'none';
     inMugHint.style.display = 'none';
     setButtons([]);
@@ -3688,6 +3972,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   /* ===== 9. MEMORY ROOM — RIGHT-SIDE TV & CD/DVD PLAYER SYSTEM ===== */
   const tvScreenOverlay = document.getElementById('tvScreenOverlay');
+  const tvCinemaBackdrop = document.getElementById('tvCinemaBackdrop');
+  const tvExitFsBtn = document.getElementById('tvExitFsBtn');
   const tvVideo = document.getElementById('tvVideo');
   const tvStandby = document.getElementById('tvStandby');
   const tvScanStartup = document.getElementById('tvScanStartup');
@@ -3752,7 +4038,113 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     return { tx, ty, scale };
   }
 
+  function computeTvScreenRectForCam(cam){
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const k = Math.max(vw / 1600, vh / 900);
+    const mapPt = (x, y) => ({
+      x: vw/2 + ((x - 1200) * cam.scale + cam.tx) * k,
+      y: vh/2 + ((y - 450) * cam.scale + cam.ty) * k
+    });
+    const s1 = mapPt(2118, 284);
+    const s2 = mapPt(2118 + 264, 284 + 186);
+    const left = Math.min(s1.x, s2.x), top = Math.min(s1.y, s2.y);
+    const width = Math.abs(s2.x - s1.x), height = Math.abs(s2.y - s1.y);
+    return { left, top, width, height, radius: Math.max(4, width * 0.042) };
+  }
+
+  let fsDelayTimer = null, fsCleanupTimer = null, fsIdleTimer = null;
+  function wakeFsControls(){
+    tvControls.classList.remove('fs-idle');
+    clearTimeout(fsIdleTimer);
+    if(tvFullscreen && !tvVideo.paused){
+      fsIdleTimer = setTimeout(()=>{
+        if(tvFullscreen && !tvVideo.paused) tvControls.classList.add('fs-idle');
+      }, 3400);
+    }
+  }
+
+  function enterTvFullscreen(){
+    if(tvFullscreen || !inTvCorner || !wIn.classList.contains('on')) return;
+    clearTimeout(fsCleanupTimer);
+    // Lock exact current CRT screen coordinates before animating outward to 100vw x 100vh
+    tvScreenOverlay.classList.remove('fs-anim', 'fullscreen');
+    syncTvOverlayRect();
+    void tvScreenOverlay.offsetWidth;
+
+    tvFullscreen = true;
+    document.body.classList.add('tv-fullscreen');
+    setCaption('');
+    updateEdgeButtons();
+
+    // Smoothly glide camera forward toward the TV glass center (x=2250, y=377)
+    const zoomScale = window.innerWidth < 680 ? 2.15 : 2.55;
+    const zTx = -(2250 - 1200) * zoomScale;
+    const zTy = -(377 - 450) * zoomScale;
+    animateCamera(camIn, zTx, zTy, zoomScale, 2000);
+
+    // Simultaneously expand the TV screen overlay smoothly into full viewport
+    tvCinemaBackdrop.classList.add('on');
+    tvScreenOverlay.classList.add('visible', 'fs-anim', 'fullscreen');
+    tvScreenOverlay.style.left = '0px';
+    tvScreenOverlay.style.top = '0px';
+    tvScreenOverlay.style.width = `${window.innerWidth}px`;
+    tvScreenOverlay.style.height = `${window.innerHeight}px`;
+    tvScreenOverlay.style.borderRadius = '0px';
+    wakeFsControls();
+  }
+
+  function exitTvFullscreen(immediate=false){
+    clearTimeout(fsDelayTimer);
+    clearTimeout(fsCleanupTimer);
+    clearTimeout(fsIdleTimer);
+    tvControls.classList.remove('fs-idle');
+    if(!tvFullscreen && !tvScreenOverlay.classList.contains('fs-anim') && !tvScreenOverlay.classList.contains('fullscreen')){
+      tvCinemaBackdrop.classList.remove('on');
+      document.body.classList.remove('tv-fullscreen');
+      return;
+    }
+    tvFullscreen = false;
+    document.body.classList.remove('tv-fullscreen');
+    tvCinemaBackdrop.classList.remove('on');
+    updateEdgeButtons();
+
+    if(immediate || !wIn.classList.contains('on') || !inTvCorner){
+      tvScreenOverlay.classList.remove('fs-anim', 'fullscreen');
+      syncTvOverlayRect();
+      return;
+    }
+
+    // Smoothly pull camera back to cozy TV corner & shrink overlay right back into CRT glass
+    const p = computeTvPanTarget();
+    const dst = computeTvScreenRectForCam(p);
+    animateCamera(camIn, p.tx, p.ty, p.scale, 1500);
+    tvScreenOverlay.classList.add('fs-anim');
+    tvScreenOverlay.classList.remove('fullscreen');
+    tvScreenOverlay.style.left = `${dst.left.toFixed(1)}px`;
+    tvScreenOverlay.style.top = `${dst.top.toFixed(1)}px`;
+    tvScreenOverlay.style.width = `${dst.width.toFixed(1)}px`;
+    tvScreenOverlay.style.height = `${dst.height.toFixed(1)}px`;
+    tvScreenOverlay.style.borderRadius = `${dst.radius.toFixed(1)}px`;
+
+    fsCleanupTimer = setTimeout(()=>{
+      if(!tvFullscreen){
+        tvScreenOverlay.classList.remove('fs-anim');
+        syncTvOverlayRect();
+      }
+    }, 1600);
+  }
+
   function syncTvOverlayRect(){
+    if(tvFullscreen){
+      tvScreenOverlay.style.left = '0px';
+      tvScreenOverlay.style.top = '0px';
+      tvScreenOverlay.style.width = `${window.innerWidth}px`;
+      tvScreenOverlay.style.height = `${window.innerHeight}px`;
+      tvScreenOverlay.style.borderRadius = '0px';
+      tvScreenOverlay.classList.add('visible');
+      return;
+    }
+    if(tvScreenOverlay.classList.contains('fs-anim')) return;
     if(!wIn.classList.contains('on')){
       tvScreenOverlay.classList.remove('visible');
       return;
@@ -3796,6 +4188,11 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   function panToTvCorner(){
+    if(!tvUnlocked){
+      showWhisper('รอเคานต์ดาวน์ข้ามปีก่อนนะ เดี๋ยวค่อยมานั่งดูวิดีโอด้วยกัน', 3800, 'clock');
+      return;
+    }
+    cancelCocoaSip();
     clearInterval(relaxTimer);
     clockOpen = false;
     cdEl.classList.remove('on');
@@ -3820,6 +4217,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   function panBackToHearth(){
+    exitTvFullscreen(true);
     inTvCorner = false;
     tvControls.classList.remove('on');
     if(!tvVideo.paused){
@@ -3831,15 +4229,12 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     animateCamera(camIn, 0, -18, 1.04, 2200);
     updateEdgeButtons();
     setCaption('กลับมาพักข้างเตาผิงที่คุ้นเคย...');
-    setButtons(finaleMode ? [
-      { label: 'จิบโกโก้อุ่นๆ', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
-      { label: 'ไปมุมทีวีความทรงจำ', icon: 'tv', cls: 'soft', onClick: panToTvCorner },
-      { label: 'รับโปสการ์ดส่งท้าย', icon: 'mail', cls: 'gold', onClick: ()=>showFinalePostcard(true) }
-    ] : [
-      { label: 'จิบโกโก้อุ่นๆ', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
-      { label: 'ไปมุมทีวีความทรงจำ', icon: 'tv', cls: 'gold', onClick: panToTvCorner },
-      { label: 'ดูนาฬิกานับถอยหลัง', icon: 'clock', cls: 'soft', onClick: openThailandClockView }
-    ], 550);
+    const backBtns = [{ label: 'จิบโกโก้อุ่นๆ', icon: 'coffee', cls: 'soft', onClick: sipCocoa }];
+    if(tvUnlocked) backBtns.push({ label: 'ไปมุมทีวีความทรงจำ', icon: 'tv', cls: finaleMode ? 'soft' : 'gold', onClick: panToTvCorner });
+    backBtns.push(finaleMode
+      ? { label: 'รับโปสการ์ดส่งท้าย', icon: 'mail', cls: 'gold', onClick: ()=>showFinalePostcard(true) }
+      : { label: 'ดูนาฬิกานับถอยหลัง', icon: 'clock', cls: 'soft', onClick: openThailandClockView });
+    setButtons(backBtns, 550);
   }
 
   btnPanRight.addEventListener('click', ()=>{ initAudio(); panToTvCorner(); });
@@ -3872,6 +4267,10 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   // Full 8-step tactile disc insertion sequence!
   async function runDiscInsertionSequence(){
+    if(!tvUnlocked){
+      showWhisper('รอเคานต์ดาวน์ข้ามปีก่อนนะ เดี๋ยวค่อยมานั่งดูวิดีโอด้วยกัน', 3800, 'clock');
+      return;
+    }
     if(discState !== 'on_coaster') return;
     if(!inTvCorner) panToTvCorner();
     discState = 'animating';
@@ -3989,9 +4388,11 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   function stopTvVideo(eject=false){
+    clearTimeout(fsDelayTimer);
     tvVideo.pause();
     syncMusicDuck();
     if(eject){
+      exitTvFullscreen(false);
       tvVideo.currentTime = 0;
       tvVideo.classList.remove('on');
       tvStandby.classList.remove('on');
@@ -4031,20 +4432,36 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     tvTapToPlay.classList.remove('on');
     dvdLcd.textContent = 'PLAY';
     syncTvControlsUI();
+    // Let the video light up inside the vintage CRT briefly, then glide smoothly into fullscreen
+    clearTimeout(fsDelayTimer);
+    if(!tvFullscreen && inTvCorner && wIn.classList.contains('on')){
+      fsDelayTimer = setTimeout(()=>{
+        if(!tvVideo.paused && !tvVideo.ended && inTvCorner && wIn.classList.contains('on')){
+          enterTvFullscreen();
+        }
+      }, 520);
+    } else if(tvFullscreen){
+      wakeFsControls();
+    }
   });
   tvVideo.addEventListener('pause', ()=>{
+    clearTimeout(fsDelayTimer);
     syncMusicDuck();
     if(discState === 'loaded' && tvSourceReady) dvdLcd.textContent = 'PAUSE';
+    if(tvFullscreen) wakeFsControls();
     syncTvControlsUI();
   });
   tvVideo.addEventListener('ended', ()=>{
+    clearTimeout(fsDelayTimer);
     syncMusicDuck();
     dvdLcd.textContent = 'END';
     syncTvControlsUI();
-    // Finale: when the recap video ends, the postcard arrives as the closing summary
+    const wasFs = tvFullscreen;
+    if(wasFs) exitTvFullscreen(false);
+    // Finale: pull gently back into the cozy room, then closing narration & postcard arrive
     if(finaleMode && scene === 9){
       const tk = walkToken;
-      setTimeout(()=>{ if(tk === walkToken && finaleMode && scene === 9) showFinalePostcard(false); }, 1800);
+      setTimeout(()=>{ if(tk === walkToken && finaleMode && scene === 9) showFinalePostcard(false); }, wasFs ? 2100 : 1600);
     }
   });
   tvVideo.addEventListener('timeupdate', ()=>{
@@ -4055,6 +4472,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   });
   tvVideo.addEventListener('error', ()=>{
     tvSourceReady = false;
+    exitTvFullscreen(true);
     tvVideo.classList.remove('on');
     tvStandby.classList.add('on');
     dvdLcd.textContent = 'NO FILE';
@@ -4065,11 +4483,13 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   memoryDisc.addEventListener('click', ()=>{ initAudio(); runDiscInsertionSequence(); });
   tvInsertBtn.addEventListener('click', ()=>{ initAudio(); runDiscInsertionSequence(); });
   document.getElementById('dvdBtnEject').addEventListener('click', ()=>{
+    if(!tvUnlocked) return;
     initAudio();
     if(discState === 'on_coaster') runDiscInsertionSequence();
     else if(discState === 'loaded') ejectDiscSequence();
   });
   document.getElementById('dvdBtnPlay').addEventListener('click', ()=>{
+    if(!tvUnlocked) return;
     initAudio();
     if(discState === 'on_coaster') runDiscInsertionSequence();
     else if(tvSourceReady){
@@ -4078,6 +4498,10 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     }
   });
   tvTapToPlay.addEventListener('click', ()=>{ initAudio(); startTvVideoPlayback(); });
+  tvExitFsBtn.addEventListener('click', ()=>{ initAudio(); exitTvFullscreen(false); });
+  tvVideo.addEventListener('click', ()=>{ if(tvFullscreen) wakeFsControls(); });
+  document.addEventListener('pointermove', ()=>{ if(tvFullscreen) wakeFsControls(); }, { passive:true });
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && tvFullscreen) exitTvFullscreen(false); });
   document.getElementById('tvPostcardBtn').addEventListener('click', ()=>{ initAudio(); showFinalePostcard(true); });
   document.getElementById('tvStandbySkip').addEventListener('click', ()=>{ initAudio(); showFinalePostcard(true); });
   tvPlayPauseBtn.addEventListener('click', ()=>{
@@ -4131,12 +4555,13 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       setCaption(RELAX_QUOTES[idx]);
     }, 8500);
 
-    setButtons([
+    const relaxBtns = [
       { label: 'หายใจช้าๆ ด้วยกัน', icon: 'wind', cls: 'soft', onClick: ()=>runSlowBreath(2) },
-      { label: 'จิบโกโก้', icon: 'coffee', cls: 'soft', onClick: sipCocoa },
-      { label: 'มุมทีวี', icon: 'tv', cls: 'soft', onClick: panToTvCorner },
-      { label: 'ดูนาฬิกาเวลาประเทศไทย', icon: 'clock', cls: 'gold', trailIcon: 'arrow-right', onClick: openThailandClockView }
-    ], 950);
+      { label: 'จิบโกโก้', icon: 'coffee', cls: 'soft', onClick: sipCocoa }
+    ];
+    if(tvUnlocked) relaxBtns.push({ label: 'มุมทีวี', icon: 'tv', cls: 'soft', onClick: panToTvCorner });
+    relaxBtns.push({ label: 'ดูนาฬิกาเวลาประเทศไทย', icon: 'clock', cls: 'gold', trailIcon: 'arrow-right', onClick: openThailandClockView });
+    setButtons(relaxBtns, 950);
   }
 
   // Subtle distant firework flashes inside the cabin window during pre-midnight anticipation
@@ -4156,8 +4581,10 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
 
   function openThailandClockView(){
+    cancelCocoaSip();
     clearInterval(relaxTimer);
-    if(inTvCorner){
+    if(inTvCorner || tvFullscreen){
+      exitTvFullscreen(true);
       inTvCorner = false;
       tvControls.classList.remove('on');
       stopTvVideo(false);
@@ -4238,6 +4665,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       nyState = 'MOMENT';
       if(finaleMode || finaleBusy) return; // already walking home / sitting at the TV
     }
+    tvUnlocked = true;
     cdEl.classList.remove('on');
     clockOpen = false;
     updateEdgeButtons();
@@ -4346,6 +4774,8 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     document.getElementById('pcOv').classList.remove('on');
     clearShowTimers();
     clearInterval(relaxTimer);
+    exitTvFullscreen(true);
+    cancelCocoaSip();
     stopTvVideo(false);
     scene = 8;
     inTvCorner = false;
@@ -4425,6 +4855,9 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   /* ===== 11b. FINALE — FIRST-PERSON WALK HOME → TV RECAP → POSTCARD ===== */
   function resetFinale(){
+    cancelCocoaSip();
+    exitTvFullscreen(true);
+    tvUnlocked = false;
     finaleMode = false; finaleBusy = false; finalePcPending = false; walkSkip = false; fwAutoLaunch = true;
     walkToken++;
     stopHomecomingMusic();
@@ -4493,6 +4926,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     initAudio();
     const token = ++walkToken;
     const alive = ()=> token === walkToken;
+    tvUnlocked = true;
     finaleBusy = true; finaleMode = true; walkSkip = false; fwAutoLaunch = false;
     document.body.classList.add('finale-mode');
     clearShowTimers();
@@ -4598,6 +5032,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     finalePcPending = true;
     finaleBusy = true;
     const tk = walkToken;
+    if(tvFullscreen) exitTvFullscreen(false);
     tvVideo.pause();
     tvControls.classList.remove('on');
     setButtons([]);
@@ -4877,7 +5312,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     fxCanvas.style.width = W + 'px';
     fxCanvas.style.height = H + 'px';
     fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if(inTvCorner && !finaleBusy && wIn.classList.contains('on')){
+    if(inTvCorner && !finaleBusy && !tvFullscreen && wIn.classList.contains('on')){
       const p = computeTvPanTarget();
       animateCamera(camIn, p.tx, p.ty, p.scale, 0);
     }
