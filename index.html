@@ -623,25 +623,49 @@ body.ambient-mode #lapCatWrap{
   color:#842b22;margin-bottom:.42em;font-weight:400;line-height:1.35;
 }
 .paper p{line-height:1.78;margin-bottom:.68em;font-size:clamp(14px,2vh,16.5px);color:#5c3720}
-.paper label{display:block;font-weight:600;margin:.85em 0 .4em;font-size:14px;color:#6c3b20}
+.paper label{display:block;font-weight:600;margin:.85em 0 .38em;font-size:14px;color:#6c3b20}
 .paper input,.paper textarea{
-  width:100%;border:none;border-bottom:1.5px dashed #c89d71;
-  background:rgba(255,255,255,.72);border-radius:4px;
-  padding:.68em .82em;font-size:15px;line-height:1.6;color:var(--ink);
-  outline:none;resize:none;transition:border-color .25s,background .25s;
+  width:100%;border:1px solid rgba(196,154,108,.42);border-bottom:1.5px dashed #c49263;
+  background:rgba(255,252,245,.74);border-radius:6px;
+  padding:.62em .88em;font-size:15.5px;line-height:1.65;color:var(--ink);
+  outline:none;transition:border-color .25s,background .25s,box-shadow .25s;
 }
-.paper input:focus,.paper textarea:focus{border-bottom-color:#9e3c28;background:rgba(255,255,255,.94)}
-.paper textarea{min-height:92px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{
-  border:1px solid #d4af84;background:#fff8eb;color:#6f3f22;
-  border-radius:6px;padding:6px 11px;font-size:12.5px;
+.paper input:focus,.paper textarea:focus{
+  border-color:rgba(158,60,40,.45);border-bottom-color:#9e3c28;
+  background:rgba(255,253,248,.96);
+  box-shadow:0 4px 16px rgba(138,68,28,.08);
+}
+.paper textarea{
+  min-height:152px;resize:vertical;line-height:30px;padding:6px 14px 10px;
+  background-color:rgba(255,252,245,.76);
+  background-image:repeating-linear-gradient(transparent 0 29px,rgba(145,96,52,.11) 29px 30px);
+  background-attachment:local;
+}
+.paper.paper-compact textarea{
+  min-height:56px;resize:none;line-height:1.6;padding:.65em .85em;background-image:none;
+}
+.paper input::placeholder,.paper textarea::placeholder{color:#a8825e;opacity:.88}
+.paper-extra{margin-top:6px}
+.paper-short-wrap{margin-bottom:4px}
+.paper-short-wrap label{margin:.45em 0 .32em;font-size:13.5px;color:#784425}
+.paper-short-wrap input{font-size:14.5px;padding:.54em .82em}
+.paper-prompt-row{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  margin-top:9px;min-height:28px;flex-wrap:wrap;
+}
+.paper-prompt-note{
+  flex:1 1 220px;font-size:12.8px;line-height:1.55;color:#8e5c34;
+  font-style:italic;padding-top:3px;transition:opacity .28s ease;
+}
+.paper-prompt-note.pulse{opacity:.25}
+.paper-spark-btn{
+  border:1px solid rgba(186,140,92,.48);background:rgba(255,248,235,.72);
+  color:#7a4522;border-radius:999px;padding:5px 12px;font-size:12.2px;font-weight:500;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
   transition:background .2s,border-color .2s,transform .15s;
 }
-.chip:hover{background:#ffeed1;border-color:#b57b42}
-.chip.picked{background:#8a2c24;color:#fff6e8;border-color:#8a2c24}
-.chip:active{transform:scale(.96)}
-.paper-extra{margin-top:8px}
+.paper-spark-btn:hover{background:#ffefd4;border-color:#b57b42}
+.paper-spark-btn:active{transform:scale(.96)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .row-right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
@@ -1172,6 +1196,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   }
   /* Keep modals & countdown cleanly below top-left clock pill & progress dots on all phones */
   #panel{padding-top:calc(env(safe-area-inset-top,0px) + 68px)}
+  .paper textarea{min-height:126px;font-size:15px}
   #pcOv{padding-top:calc(env(safe-area-inset-top,0px) + 68px);justify-content:flex-start}
   body.cat-on-lap.clock-open #cd{
     top:calc(env(safe-area-inset-top,0px) + 68px);
@@ -2400,7 +2425,10 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     <div class="paper-extra" id="pExtra"></div>
     <label id="pLabel" for="pInput"></label>
     <textarea id="pInput" placeholder=""></textarea>
-    <div class="chips" id="pChips"></div>
+    <div class="paper-prompt-row" id="pPromptRow">
+      <div class="paper-prompt-note" id="pPromptNote"></div>
+      <button type="button" class="paper-spark-btn" id="pSparkBtn"></button>
+    </div>
     <div class="row">
       <button type="button" class="btn soft" id="pBack" style="display:none;color:#6c3b20;border-color:#c89d71;background:transparent"></button>
       <div class="row-right">
@@ -2481,7 +2509,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   </div>
 </div>
 
-<script src="./config.js?v=2027-6"></script>
+<script src="./config.js?v=2027-7"></script>
 <script>
 (function(){
   'use strict';
@@ -2603,7 +2631,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   const CFG = window.COZY_CONFIG || {};
   const CFG_NARR = CFG.narration || {};
   const CFG_WHISP = CFG.whispers || {};
-  const CFG_CHOICE = CFG.choices || {};
+  const CFG_PROMPTS = CFG.letterPrompts || {};
 
   if(CFG.startHeadline){
     document.getElementById('startHeadline').textContent = CFG.startHeadline;
@@ -4029,11 +4057,11 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
   /* ===== 6. STORY STATE & JOURNEY ===== */
   const state = {
-    mood2026: (CFG_CHOICE.moods2026 && CFG_CHOICE.moods2026[0]) || 'ฝนปรอยหลังแดดออก · เติบโตเงียบๆ',
+    mood2026: '',
     reflectionNote: '',
     goodMemory: '',
     badMemory: '',
-    word2027: (CFG_CHOICE.words2027 && CFG_CHOICE.words2027[0]) || 'ใจดีกับตัวเอง',
+    word2027: '',
     wish2027: '',
     signerName: CFG.defaultSignerName || 'แด่ตัวฉันในปี 2027',
     postcardTheme: 'cream',
@@ -4076,7 +4104,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   const hasSaved = loadSaved();
   (function(){
     const b = document.getElementById('btnClearSaved');
-    if(hasSaved && (state.reflectionNote || state.goodMemory || state.badMemory || state.wish2027)) b.style.display = 'inline';
+    if(hasSaved && (state.mood2026 || state.reflectionNote || state.goodMemory || state.badMemory || state.word2027 || state.wish2027)) b.style.display = 'inline';
     b.addEventListener('click', ()=>{
       clearSaved();
       setBtnContent(b, 'check', 'ล้างข้อความที่บันทึกไว้แล้ว');
@@ -4140,7 +4168,10 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
   const pExtra = document.getElementById('pExtra');
   const pLabel = document.getElementById('pLabel');
   const pInput = document.getElementById('pInput');
-  const pChips = document.getElementById('pChips');
+  const pPromptRow = document.getElementById('pPromptRow');
+  const pPromptNote = document.getElementById('pPromptNote');
+  const pSparkBtn = document.getElementById('pSparkBtn');
+  setBtnContent(pSparkBtn, 'sparkles', 'สุ่มคำถามชวนนึก');
   const pSubmit = document.getElementById('pSubmit');
   const pBack = document.getElementById('pBack');
   const pBreathe = document.getElementById('pBreathe');
@@ -5183,77 +5214,116 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     openPaperStep(letterResumeStep);
   }
 
-  /* ===== 7. STORYTELLING LETTERS (REFLECTION, MEMORIES, LETTING GO, HOPE) ===== */
+  /* ===== 7. STORYTELLING LETTERS (OPEN FREE-WRITING STATIONERY + THOUGHT SPARKS) ===== */
+  const LETTER_PROMPTS = {
+    1: CFG_PROMPTS.step1 || [
+      'ถ้าปี 2026 เป็นฤดูหนึ่งหรือหนังสือสักเล่ม คุณจะเล่าถึงมันว่ายังไง?',
+      'มีเรื่องไหนในปีนี้ที่คุณภูมิใจกับตัวเองเงียบๆ โดยไม่เคยบอกใครไหม?',
+      'ถ้าได้กอดตัวเองเมื่อต้นปี 2026 คุณอยากกระซิบบอกเขาว่าอะไร?',
+      'บทเรียนไหนในปีนี้ที่ทำให้คุณเข้าใจตัวเองมากขึ้นอีกนิด?'
+    ],
+    2: CFG_PROMPTS.step2 || [
+      'มีวันธรรมดาวันไหนในปีนี้ ที่พอนึกถึงทีไรก็เผลอยิ้มออกมาทุกที?',
+      'ใครคือคนที่ทำให้ปีนี้ของคุณอบอุ่นขึ้น แม้จะเป็นแค่ช่วงเวลาสั้นๆ?',
+      'ช่วงเวลาไหนในปีนี้ที่คุณรู้สึกว่า "ดีจังที่ได้อยู่ตรงนี้"?',
+      'มีสถานที่ อาหาร หรือเพลงไหนที่ทำให้นึกถึงความทรงจำดีๆ ของปีนี้ไหม?'
+    ],
+    3: CFG_PROMPTS.step3 || [
+      'เรื่องไหนที่คุณแบกมาทั้งปี และอยากวางมันลงตรงนี้ก่อนเที่ยงคืน?',
+      'มีคำพูดหรือความคาดหวังของใคร ที่คุณอยากปล่อยให้มันจางไปกับกองไฟไหม?',
+      'ความกังวลไหนที่ค้างอยู่ในใจมานาน และถึงเวลาบอกลากันแล้ว?',
+      'ถ้าได้ขอโทษหรือให้อภัยตัวเองเรื่องหนึ่งในปี 2026 จะเป็นเรื่องไหน?'
+    ],
+    4: CFG_PROMPTS.step4 || [
+      'ปี 2027 นี้ คุณอยากเห็นตัวเองใช้ชีวิตในจังหวะแบบไหน?',
+      'มีเรื่องเล็กๆ เรื่องไหนที่คุณอยากลองทำ หรืออยากใจดีกับตัวเองให้มากขึ้น?',
+      'ถ้าตัวคุณในปลายปี 2027 กลับมาอ่านจดหมายฉบับนี้ คุณอยากฝากบอกเขาว่าอะไร?',
+      'ขอพรธรรมดาๆ สักข้อที่จะทำให้ทุกเช้าในปีหน้าของคุณสบายใจขึ้น...'
+    ]
+  };
+  const promptIdxByStep = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  let activeShortInput = null;
+
   function commitDraft(){
     const v = pInput.value.trim();
-    if(paperStep === 1) state.reflectionNote = v;
-    else if(paperStep === 2) state.goodMemory = v;
-    else if(paperStep === 3){ state.badMemory = v; badBurned = false; }
-    else if(paperStep === 4) state.wish2027 = v;
+    const sv = activeShortInput ? activeShortInput.value.trim() : null;
+    if(paperStep === 1){
+      state.reflectionNote = v;
+      if(sv !== null) state.mood2026 = sv;
+    } else if(paperStep === 2){
+      state.goodMemory = v;
+    } else if(paperStep === 3){
+      state.badMemory = v; badBurned = false;
+    } else if(paperStep === 4){
+      state.wish2027 = v;
+      if(sv !== null) state.word2027 = sv;
+    }
   }
   let draftTimer = null;
-  pInput.addEventListener('input', ()=>{
+  function scheduleDraftSave(){
     if(paperStep === 5) return;
     clearTimeout(draftTimer);
     draftTimer = setTimeout(()=>{ commitDraft(); saveState(); }, 350);
-  });
-
-  function populateChips(items, mode='append'){
-    pChips.innerHTML = '';
-    items.forEach(txt=>{
-      const c = document.createElement('button');
-      c.type = 'button';
-      c.className = 'chip';
-      c.textContent = (mode==='select' ? '' : '+ ') + txt;
-      if(mode === 'select' && txt === state.word2027) c.classList.add('picked');
-      c.addEventListener('click', ()=>{
-        initAudio();
-        playBellNote(587.33 + Math.random()*160, 0.7, 0.024);
-        if(mode === 'select'){
-          pChips.querySelectorAll('.chip').forEach(el=>el.classList.remove('picked'));
-          c.classList.add('picked');
-          state.word2027 = txt;
-        } else {
-          pInput.value = pInput.value ? (pInput.value + ' · ' + txt) : txt;
-          commitDraft();
-        }
-        saveState();
-      });
-      pChips.appendChild(c);
-    });
   }
+  pInput.addEventListener('input', scheduleDraftSave);
 
-  function renderMoodChips(options){
+  function renderFreeShortField(labelText, value, placeholders){
     const wrap = document.createElement('div');
-    wrap.className = 'chips';
-    const lbl = document.createElement('div');
-    lbl.style.cssText = 'font-size:13px;font-weight:600;color:#6c3b20;margin-bottom:4px;width:100%';
-    lbl.textContent = 'เลือกความรู้สึกที่ใกล้เคียงกับปี 2026 ของคุณ';
+    wrap.className = 'paper-short-wrap';
+    const lbl = document.createElement('label');
+    lbl.setAttribute('for', 'pShortInput');
+    lbl.textContent = labelText;
+    const inp = document.createElement('input');
+    inp.id = 'pShortInput';
+    inp.type = 'text';
+    inp.maxLength = 60;
+    inp.value = value || '';
+    const phList = Array.isArray(placeholders) && placeholders.length ? placeholders : ['พิมพ์ในแบบของคุณเองได้เลย (เว้นว่างได้)'];
+    inp.placeholder = phList[Math.floor(Math.random() * phList.length)];
+    inp.addEventListener('input', scheduleDraftSave);
     wrap.appendChild(lbl);
-    options.forEach(txt=>{
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip' + (state.mood2026 === txt ? ' picked' : '');
-      b.textContent = txt;
-      b.addEventListener('click', ()=>{
-        initAudio();
-        playBellNote(523.25, 0.7, 0.024);
-        wrap.querySelectorAll('.chip').forEach(x=>x.classList.remove('picked'));
-        b.classList.add('picked');
-        state.mood2026 = txt;
-        saveState();
-      });
-      wrap.appendChild(b);
-    });
+    wrap.appendChild(inp);
     pExtra.appendChild(wrap);
+    activeShortInput = inp;
   }
+
+  function applyStepPrompt(step, advance=false){
+    const list = LETTER_PROMPTS[step];
+    if(!list || !list.length){
+      pPromptRow.style.display = 'none';
+      return;
+    }
+    pPromptRow.style.display = 'flex';
+    if(advance) promptIdxByStep[step] = (promptIdxByStep[step] + 1) % list.length;
+    const q = list[promptIdxByStep[step] % list.length];
+    pInput.placeholder = q;
+    if(advance){
+      pPromptNote.classList.add('pulse');
+      setTimeout(()=>{
+        pPromptNote.textContent = `ลองนึกถึง: “${q}”`;
+        pPromptNote.classList.remove('pulse');
+      }, 150);
+    } else {
+      pPromptNote.textContent = 'เขียนได้อิสระตามใจเลยนะ (เว้นว่างก็ได้)';
+    }
+  }
+
+  pSparkBtn.addEventListener('click', ()=>{
+    if(paperStep < 1 || paperStep > 4) return;
+    initAudio();
+    playBellNote(587.33 + Math.random()*140, 0.8, 0.022);
+    applyStepPrompt(paperStep, true);
+    pInput.focus();
+  });
 
   function openPaperStep(step){
     setAmbientMode(false, true);
     letterBusy = false;
     paperStep = step;
+    activeShortInput = null;
     setCaption('');
     paperBox.style.visibility = '';
+    paperBox.classList.toggle('paper-compact', step === 5);
     pExtra.innerHTML = '';
     pBreathe.style.display = 'none';
     pBack.style.display = 'none';
@@ -5263,82 +5333,60 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     updateEdgeButtons();
 
     if(step === 1){
-      // Scene 2 — Reflection
+      // Scene 2 — Reflection (Free-writing)
       scene = 2.8;
       setChapter(2);
       pKicker.innerHTML = ico('mail', 'ico-sm') + '<span>ทบทวน · 2026</span>';
       pTitle.textContent = 'ถึงคุณ… ผู้เดินทางผ่านปี 2026';
-      pDesc.textContent = 'ตลอดหนึ่งปีที่ผ่านมา คุณคงได้พบเจอเรื่องราวมากมาย ทั้งวันที่ยิ้มได้ วันที่เหนื่อยล้า และวันที่ไม่เป็นอย่างใจหวัง ก่อนจะก้าวต่อไป ลองให้เวลาตัวเองได้ทบทวนเรื่องราวเหล่านั้นสักนิด';
-      renderMoodChips(CFG_CHOICE.moods2026 || [
-        'ฝนปรอยหลังแดดออก · เติบโตเงียบๆ',
-        'กาแฟอุ่นในวันเหนื่อยล้า',
-        'การเดินทางที่ยาวแต่คุ้มค่า',
-        'อ้อมกอดอุ่นๆ ที่ยังจำได้'
-      ]);
-      pLabel.textContent = 'ความรู้สึกหรือคำสั้นๆ ที่อยากฝากถึงปีนี้ (เว้นว่างได้)';
+      pDesc.textContent = 'ตลอดหนึ่งปีที่ผ่านมา คุณคงได้พบเจอเรื่องราวมากมาย ทั้งวันที่ยิ้มได้ วันที่เหนื่อยล้า และวันที่ไม่เป็นอย่างใจหวัง ก่อนจะก้าวต่อไป ลองเขียนเล่าให้ตัวเองฟังอย่างอิสระดูนะ';
+      renderFreeShortField(
+        'นิยามปี 2026 ด้วยคำหรือประโยคสั้นๆ ของคุณเอง (เว้นว่างได้)',
+        state.mood2026,
+        CFG_PROMPTS.mood2026Placeholders || ['เช่น ปีแห่งการเรียนรู้ที่จะใจเย็นลง, ฤดูฝนที่ค่อยๆ ผ่านไป...']
+      );
+      pLabel.textContent = 'ความรู้สึกหรือเรื่องราวที่อยากฝากถึงปีนี้';
       pInput.value = state.reflectionNote;
-      pInput.placeholder = 'เช่น ขอบคุณที่อดทน, ปีที่สอนให้ใจเย็นขึ้น...';
-      populateChips(CFG_CHOICE.reflectionChips || ['ขอบคุณที่อดทนนะ','ปีนี้เก่งมากแล้ว','ขอโทษที่เคยกดดันตัวเอง','ขอบคุณที่ยังไม่ยอมแพ้','ขอบคุณคนที่อยู่ข้างๆ กัน']);
+      applyStepPrompt(1, false);
       setBtnContent(pSubmit, '', 'ค่อยๆ เดินต่อไป', 'arrow-right');
     } else if(step === 2){
-      // Scene 3 — Memories
+      // Scene 3 — Memories (Free-writing)
       scene = 3;
       setChapter(3);
       pKicker.innerHTML = ico('star', 'ico-sm') + '<span>ความทรงจำ · 2026</span>';
       pTitle.textContent = 'ถ้าต้องเลือกหนึ่งความทรงจำจากปีนี้ คุณจะเลือกเรื่องไหน?';
-      pDesc.textContent = 'อาจเป็นเรื่องเล็กๆ ที่คนอื่นไม่ทันสังเกต แต่ยังคงมีความหมายสำหรับคุณ';
+      pDesc.textContent = 'อาจเป็นเรื่องเล็กๆ ที่คนอื่นไม่ทันสังเกต แต่ยังคงมีความหมายและอบอุ่นอยู่ในใจคุณ';
       pLabel.textContent = 'หนึ่งความทรงจำที่คุณอยากเก็บรักษาไว้';
       pInput.value = state.goodMemory;
-      pInput.placeholder = 'เช่น เช้าวันที่อากาศดี, บทสนทนาที่ทำให้สบายใจ...';
-      populateChips(CFG_CHOICE.goodMemoryChips || ['ได้ลองทำสิ่งใหม่ๆ','ผ่านช่วงยากๆ มาได้','มีคนใจดีอยู่ข้างๆ','ได้พักผ่อนเต็มที่','ภูมิใจในตัวเองเล็กๆ']);
+      applyStepPrompt(2, false);
       setBtnContent(pSubmit, '', 'เก็บความทรงจำนี้ไว้', 'arrow-right');
     } else if(step === 3){
-      // Scene 4 — Letting Go
+      // Scene 4 — Letting Go (Free-writing)
       scene = 4;
       setChapter(4);
       pKicker.innerHTML = ico('flame', 'ico-sm') + '<span>ปล่อยวาง · 2026</span>';
       pTitle.textContent = 'บางเรื่องราว ไม่จำเป็นต้องพาไปต่อ';
       pDesc.textContent = 'เราอาจเปลี่ยนแปลงอดีตไม่ได้ และบางความทรงจำก็อาจยังคงอยู่ แต่เราเลือกได้ว่าจะไม่ปล่อยให้มันกำหนดทุกก้าวต่อจากนี้';
-      pLabel.textContent = 'สิ่งที่อยากเขียนปล่อยวางลงหน้าเตาผิงคืนนี้';
+      pLabel.textContent = 'สิ่งที่อยากเขียนปล่อยวางลงหน้าเตาผิงคืนนี้ (ซ่อนไว้บนโปสการ์ดโดยอัตโนมัติ)';
       if(badBurned){ state.badMemory = ''; badBurned = false; }
       pInput.value = state.badMemory;
-      pInput.placeholder = 'พิมพ์สิ่งที่อยากวางลงที่นี่ (ซ่อนไว้บนโปสการ์ดโดยอัตโนมัติ)...';
-      populateChips(CFG_CHOICE.burnChips || ['ความกดดันตัวเอง','ความเหนื่อยสะสม','คำพูดที่ยังติดค้างในใจ','เรื่องที่คิดมากเกินไป','ความผิดหวังที่ผ่านมา']);
+      applyStepPrompt(3, false);
       pBreathe.style.display = 'inline-flex';
       setBtnContent(pSubmit, 'flame', 'ขยำและปล่อยลงเตาผิง');
     } else if(step === 4){
-      // Scene 5 — Hope
+      // Scene 5 — Hope (Free-writing)
       scene = 5;
       setChapter(5);
       pKicker.innerHTML = ico('sprout', 'ico-sm') + '<span>ความหวัง · 2027</span>';
       pTitle.textContent = 'ถึงตัวฉันในปี 2027';
-      pDesc.textContent = 'ฝากถ้อยคำอ่อนโยนหรือความหวังเล็กๆ ให้กับตัวเองในปีหน้า ไม่จำเป็นต้องยิ่งใหญ่ แค่จริงใจและอบอุ่นก็เพียงพอแล้ว';
-      const wLbl = document.createElement('div');
-      wLbl.style.cssText = 'font-size:13px;font-weight:600;color:#6c3b20;margin-top:4px;margin-bottom:4px';
-      wLbl.textContent = 'เลือกคำนำทางเล็กๆ สำหรับปี 2027';
-      pExtra.appendChild(wLbl);
-      const wRow = document.createElement('div');
-      wRow.className = 'chips';
-      (CFG_CHOICE.words2027 || ['ใจดีกับตัวเอง','เติบโตช้าๆ','สงบ','กล้าลอง','อบอุ่น','สุขภาพใจดี']).forEach(txt=>{
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chip' + (state.word2027 === txt ? ' picked' : '');
-        b.textContent = txt;
-        b.addEventListener('click', ()=>{
-          initAudio();
-          playBellNote(587.33 + Math.random()*140, 0.7, 0.024);
-          wRow.querySelectorAll('.chip').forEach(x=>x.classList.remove('picked'));
-          b.classList.add('picked');
-          state.word2027 = txt;
-          saveState();
-        });
-        wRow.appendChild(b);
-      });
-      pExtra.appendChild(wRow);
-      pLabel.textContent = 'จดหมายสั้นๆ ถึงตัวฉันในปี 2027';
+      pDesc.textContent = 'ฝากถ้อยคำอ่อนโยนหรือความหวังเล็กๆ ให้กับตัวเองในปีหน้า ไม่จำเป็นต้องยิ่งใหญ่ แค่จริงใจและอบอุ่นในแบบของคุณก็เพียงพอแล้ว';
+      renderFreeShortField(
+        'คำสั้นๆ ที่อยากพกติดตัวไปในปี 2027 (เว้นว่างได้)',
+        state.word2027,
+        CFG_PROMPTS.word2027Placeholders || ['เช่น ค่อยเป็นค่อยไป, สงบ, กล้าลอง, ใจดีกับตัวเอง...']
+      );
+      pLabel.textContent = 'จดหมายถึงตัวฉันในปี 2027';
       pInput.value = state.wish2027;
-      pInput.placeholder = 'เช่น ขอให้หลับสบายขึ้น มีเวลาฟังใจตัวเอง...';
-      populateChips(CFG_CHOICE.wishChips || ['สุขภาพกายและใจแข็งแรง','ยิ้มได้ง่ายขึ้นทุกวัน','เจอโอกาสและผู้คนที่ใจดี','มีเวลาให้ตัวเองได้พัก']);
+      applyStepPrompt(4, false);
       setBtnContent(pSubmit, '', 'พับจดหมายเก็บไว้', 'arrow-right');
     } else if(step === 5){
       // Edit postcard signer name
@@ -5348,7 +5396,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       pLabel.textContent = 'ชื่อที่จะแสดงมุมขวาล่างของการ์ด';
       pInput.value = state.signerName;
       pInput.placeholder = 'แด่ตัวฉันในปี 2027';
-      pChips.innerHTML = '';
+      pPromptRow.style.display = 'none';
       pBack.style.display = 'inline-flex';
       setBtnContent(pSubmit, '', 'อัปเดตโปสการ์ด', 'arrow-right');
     }
@@ -5679,6 +5727,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
 
     if(paperStep === 1){
       // Reflection → Memories
+      commitDraft();
       state.reflectionNote = val;
       saveState();
       panel.classList.remove('on');
@@ -5723,6 +5772,7 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       });
     } else if(paperStep === 4){
       // Hope → Countdown/Relax
+      commitDraft();
       state.wish2027 = val;
       saveState();
       letterDone = true;
@@ -7000,12 +7050,14 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
       : 'เรื่องที่หนักใจบางอย่างได้วางไว้หน้าเตาผิง และสลายกลายเป็นแสงอุ่นๆ แล้ว';
     const wishTxt = state.wish2027 || 'ขอให้ปี 2027 เป็นปีที่ใจดี อบอุ่น และค่อยๆ เติบโตในแบบที่อยากเป็น';
 
+    const moodTxt = (state.mood2026 || '').trim();
+    const wordTxt = (state.word2027 || '').trim();
     const sections = [];
-    if(noteTxt) sections.push({ title: 'สิ่งที่อยากบอกปี 2026', body: noteTxt, y: 274 });
+    if(noteTxt) sections.push({ title: moodTxt ? `สิ่งที่อยากบอกปี 2026  ·  ${moodTxt}` : 'สิ่งที่อยากบอกปี 2026', body: noteTxt, y: 274 });
     sections.push(
-      { title: `ความทรงจำจากปี 2026  ·  ${state.mood2026}`, body: goodTxt, y: 274 + extra },
+      { title: (!noteTxt && moodTxt) ? `ความทรงจำจากปี 2026  ·  ${moodTxt}` : 'ความทรงจำจากปี 2026', body: goodTxt, y: 274 + extra },
       { title: 'สิ่งที่เลือกวางไว้หน้าเตาผิง', body: burnTxt, y: 454 + extra },
-      { title: `ถึงตัวฉันในปี 2027  ·  คำนำทาง: “${state.word2027}”`, body: wishTxt, y: 634 + extra }
+      { title: wordTxt ? `ถึงตัวฉันในปี 2027  ·  “${wordTxt}”` : 'ถึงตัวฉันในปี 2027', body: wishTxt, y: 634 + extra }
     );
 
     sections.forEach(sec=>{
@@ -7076,7 +7128,16 @@ body.tv-mode #caption{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4vh + 68px
     openPaperStep(5);
   });
   document.getElementById('btnCopyWish').addEventListener('click', async ()=>{
-    const msg = `${NY_TITLE} (พ.ศ. ๒๕๗๐)\n${NY_SUB}\n${state.reflectionNote ? 'ฝากถึงปี 2026: ' + state.reflectionNote + '\n' : ''}คำนำทางปีใหม่: ${state.word2027}\nคำอธิษฐาน: ${state.wish2027 || 'ขอให้ปีนี้ใจดี อบอุ่น และมีพื้นที่ให้ความหวังเสมอ'}\n— ${state.signerName}`;
+    const msgLines = [
+      `${NY_TITLE} (พ.ศ. ๒๕๗๐)`,
+      NY_SUB,
+      state.mood2026 ? `นิยามปี 2026: ${state.mood2026}` : '',
+      state.reflectionNote ? `ฝากถึงปี 2026: ${state.reflectionNote}` : '',
+      state.word2027 ? `คำพกติดตัวปี 2027: ${state.word2027}` : '',
+      `คำอธิษฐาน: ${state.wish2027 || 'ขอให้ปีนี้ใจดี อบอุ่น และมีพื้นที่ให้ความหวังเสมอ'}`,
+      `— ${state.signerName}`
+    ].filter(Boolean);
+    const msg = msgLines.join('\n');
     try{
       await navigator.clipboard.writeText(msg);
       showWhisper('คัดลอกข้อความอวยพรเรียบร้อยแล้ว', 3000, 'check');
